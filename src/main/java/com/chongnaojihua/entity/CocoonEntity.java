@@ -85,14 +85,14 @@ public class CocoonEntity extends AnimalEntity {
     }
 
     @Override
-    protected void readCustomDataFromNbt(NbtCompound nbt) {
+    public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
         cocoonType = CocoonType.valueOf(nbt.getString("CocoonType"));
         hatchTicks = nbt.getInt("HatchTicks");
     }
 
     @Override
-    protected void writeCustomDataToNbt(NbtCompound nbt) {
+    public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
         nbt.putString("CocoonType", cocoonType.name());
         nbt.putInt("HatchTicks", hatchTicks);

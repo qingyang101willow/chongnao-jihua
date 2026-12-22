@@ -1,5 +1,6 @@
 package com.chongnaojihua;
 
+import com.chongnaojihua.block.ModBlocks;
 import com.chongnaojihua.entity.ModEntities;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;

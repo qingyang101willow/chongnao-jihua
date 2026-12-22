@@ -2,7 +2,6 @@ package com.chongnaojihua;
 
 import com.chongnaojihua.entity.BroodMotherEntity;
 import com.chongnaojihua.entity.ModEntities;
-import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
@@ -22,12 +21,9 @@ public class BroodMotherEggItem extends Item {
             return TypedActionResult.success(stack);
         }
 
-        BroodMotherEntity mother = ModEntities.BROOD_MOTHER.create(
-                serverWorld, null, null, player.getBlockPos().up(), SpawnReason.SPAWN_EGG, true, false);
-        if (mother == null) {
-            return TypedActionResult.fail(stack);
-        }
-
+        BroodMotherEntity mother = new BroodMotherEntity(ModEntities.BROOD_MOTHER, serverWorld);
+        mother.refreshPositionAndAngles(
+                player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0f);
         serverWorld.spawnEntity(mother);
         if (!player.getAbilities().creativeMode) {
             stack.decrement(1);
