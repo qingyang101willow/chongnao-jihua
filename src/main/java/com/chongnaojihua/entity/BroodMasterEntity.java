@@ -53,18 +53,6 @@ public class BroodMasterEntity extends AnimalEntity {
             if (this.age % 100 == 0) {
                 enforceMasterLimit();
             }
-
-            @Override
-            protected void readCustomDataFromNbt(NbtCompound nbt) {
-                super.readCustomDataFromNbt(nbt);
-                summonCooldown = nbt.getInt("SummonCooldown");
-            }
-
-            @Override
-            protected void writeCustomDataToNbt(NbtCompound nbt) {
-                super.writeCustomDataToNbt(nbt);
-                nbt.putInt("SummonCooldown", summonCooldown);
-            }
             if (--summonCooldown <= 0) {
                 summonCooldown = 800;
                 if (!enforceMasterLimit()) return;
@@ -89,6 +77,18 @@ public class BroodMasterEntity extends AnimalEntity {
                     world.spawnEntity(cocoon);
                 }
             }
+        }
+
+        @Override
+        protected void readCustomDataFromNbt(NbtCompound nbt) {
+            super.readCustomDataFromNbt(nbt);
+            summonCooldown = nbt.getInt("SummonCooldown");
+        }
+
+        @Override
+        protected void writeCustomDataToNbt(NbtCompound nbt) {
+            super.writeCustomDataToNbt(nbt);
+            nbt.putInt("SummonCooldown", summonCooldown);
         }
     }
 

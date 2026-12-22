@@ -52,19 +52,19 @@ public class BroodMotherEntity extends AnimalEntity {
                         : CocoonEntity.CocoonType.CARRIER));
                 this.getWorld().spawnEntity(cocoon);
             }
-
-            @Override
-            protected void readCustomDataFromNbt(NbtCompound nbt) {
-                super.readCustomDataFromNbt(nbt);
-                eggCooldown = nbt.getInt("EggCooldown");
-            }
-
-            @Override
-            protected void writeCustomDataToNbt(NbtCompound nbt) {
-                super.writeCustomDataToNbt(nbt);
-                nbt.putInt("EggCooldown", eggCooldown);
-            }
         }
+    }
+
+    @Override
+    protected void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        eggCooldown = nbt.getInt("EggCooldown");
+    }
+
+    @Override
+    protected void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        nbt.putInt("EggCooldown", eggCooldown);
     }
 
     @Override
