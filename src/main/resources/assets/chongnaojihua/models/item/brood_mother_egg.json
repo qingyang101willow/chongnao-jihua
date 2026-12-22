@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "chongnaojihua:item/brood_mother_egg"
+  }
+}

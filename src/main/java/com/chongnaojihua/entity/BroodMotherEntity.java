@@ -10,6 +10,7 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
@@ -50,6 +51,18 @@ public class BroodMotherEntity extends AnimalEntity {
                         ? CocoonEntity.CocoonType.HUNTER
                         : CocoonEntity.CocoonType.CARRIER));
                 this.getWorld().spawnEntity(cocoon);
+            }
+
+            @Override
+            protected void readCustomDataFromNbt(NbtCompound nbt) {
+                super.readCustomDataFromNbt(nbt);
+                eggCooldown = nbt.getInt("EggCooldown");
+            }
+
+            @Override
+            protected void writeCustomDataToNbt(NbtCompound nbt) {
+                super.writeCustomDataToNbt(nbt);
+                nbt.putInt("EggCooldown", eggCooldown);
             }
         }
     }

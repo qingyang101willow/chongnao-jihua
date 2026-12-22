@@ -9,12 +9,15 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class BroodMasterEntity extends AnimalEntity {
+    private int summonCooldown = 400;
+
     public BroodMasterEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
     }
@@ -46,8 +49,46 @@ public class BroodMasterEntity extends AnimalEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient && this.age % 100 == 0) {
-            enforceMasterLimit();
+        if (!this.getWorld().isClient) {
+            if (this.age % 100 == 0) {
+                enforceMasterLimit();
+            }
+
+            @Override
+            protected void readCustomDataFromNbt(NbtCompound nbt) {
+                super.readCustomDataFromNbt(nbt);
+                summonCooldown = nbt.getInt("SummonCooldown");
+            }
+
+            @Override
+            protected void writeCustomDataToNbt(NbtCompound nbt) {
+                super.writeCustomDataToNbt(nbt);
+                nbt.putInt("SummonCooldown", summonCooldown);
+            }
+            if (--summonCooldown <= 0) {
+                summonCooldown = 800;
+                if (!enforceMasterLimit()) return;
+
+                ServerWorld world = (ServerWorld) this.getWorld();
+                Box nearby = this.getBoundingBox().expand(32.0);
+                int hunters = world.getEntitiesByType(ModEntities.HUNTER_BEE, nearby, bee -> true).size();
+                int carriers = world.getEntitiesByType(ModEntities.CARRIER_BEE, nearby, bee -> true).size();
+                CocoonEntity.CocoonType type =
+                        hunters <= carriers ? CocoonEntity.CocoonType.HUNTER : CocoonEntity.CocoonType.CARRIER;
+
+                CocoonEntity cocoon = ModEntities.COCOON.create(world);
+                if (cocoon != null) {
+                    cocoon.setCocoonType(type);
+                    cocoon.refreshPositionAndAngles(
+                            this.getX() + (this.getRandom().nextDouble() - 0.5) * 4.0,
+                            this.getY(),
+                            this.getZ() + (this.getRandom().nextDouble() - 0.5) * 4.0,
+                            this.getRandom().nextFloat() * 360.0f,
+                            0.0f);
+                    cocoon.setPersistent();
+                    world.spawnEntity(cocoon);
+                }
+            }
         }
     }
 

@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.Box;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,6 +42,33 @@ public final class ModMain implements ModInitializer {
                             source.sendFeedback(() -> Text.literal("Spawned brood mother."), false);
                             return 1;
                         })));
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+                dispatcher.register(CommandManager.literal("brood")
+                        .then(CommandManager.literal("status")
+                                .executes(context -> {
+                                    var source = context.getSource();
+                                    var player = source.getPlayer();
+                                    if (player == null || !(player.getWorld() instanceof ServerWorld world)) {
+                                        source.sendFeedback(() -> Text.literal("This command requires a player in a server world."), false);
+                                        return 0;
+                                    }
+
+                                    Box range = player.getBoundingBox().expand(512.0);
+                                    int mothers = world.getEntitiesByType(ModEntities.BROOD_MOTHER, range, entity -> true).size();
+                                    int masters = world.getEntitiesByType(ModEntities.BROOD_MASTER, range, entity -> true).size();
+                                    int hunters = world.getEntitiesByType(ModEntities.HUNTER_BEE, range, entity -> true).size();
+                                    int carriers = world.getEntitiesByType(ModEntities.CARRIER_BEE, range, entity -> true).size();
+                                    int cocoons = world.getEntitiesByType(ModEntities.COCOON, range, entity -> true).size();
+                                    source.sendFeedback(() -> Text.literal(
+                                            "虫族生态状态: 母虫=" + mothers
+                                                    + " 指挥虫=" + masters
+                                                    + "/4 狩猎虫=" + hunters
+                                                    + " 工虫=" + carriers
+                                                    + " 虫卵=" + cocoons),
+                                            false);
+                                    return 1;
+                                }))));
 
         ServerWorldEvents.LOAD.register((server, world) ->
                 LOGGER.info("虫族生态世界已加载: {}", world.getRegistryKey().getValue()));

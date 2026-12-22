@@ -41,8 +41,20 @@ public class CocoonEntity extends AnimalEntity {
     public void tick() {
         super.tick();
         if (!this.getWorld().isClient) {
-            if (this.getWorld().getBlockState(this.getBlockPos().down()).isOf(com.chongnaojihua.block.ModBlocks.HIVE_BLOCK)) {
-                hatchTicks -= 2;
+            boolean nearHive = false;
+            for (int dx = -1; dx <= 1 && !nearHive; dx++) {
+                for (int dz = -1; dz <= 1 && !nearHive; dz++) {
+                    for (int dy = -1; dy <= 1; dy++) {
+                        if (this.getWorld().getBlockState(this.getBlockPos().add(dx, dy, dz))
+                                .isOf(com.chongnaojihua.block.ModBlocks.HIVE_BLOCK)) {
+                            nearHive = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (nearHive) {
+                hatchTicks -= 3;
             }
             if (--hatchTicks <= 0) {
                 hatch();

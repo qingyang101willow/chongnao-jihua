@@ -25,7 +25,7 @@ public final class ModItems {
     public static final Item BROOD_EGG = Registry.register(
             Registries.ITEM,
             Identifier.of(ModMain.MOD_ID, "brood_mother_egg"),
-            new Item(new Item.Settings()));
+            new BroodMotherEggItem(new Item.Settings().maxCount(16)));
 
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries ->

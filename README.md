@@ -19,6 +19,7 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew build
 ```
 
 游戏内使用 `/spawnbrood` 生成野生母虫。
+使用 `/brood status` 查看母虫、指挥虫、狩猎虫、工虫和虫卵数量。
 
 ## 快速开始
 
