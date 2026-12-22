@@ -15,9 +15,6 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
-minecraft {
-}
-
 repositories {
     mavenCentral()
     maven { url = 'https://maven.fabricmc.net/' }
