@@ -1,0 +1,1469 @@
+{
+  "entries": {
+    "src/main/java/com/chongnaojihua/ModItems.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/ModItems.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 13,
+            "line_start": 13,
+            "name": "ModItems",
+            "qualified_name": "ModItems",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes and registers the mod's custom item instances. This routine is responsible for setting up any static item objects and ensuring they are made available to the game/mod loading system.\n",
+              "returns_summary": null
+            },
+            "signature": "def ModItems():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 18,
+            "name": "BlockItem",
+            "qualified_name": "BlockItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates a BlockItem instance that represents the ModBlocks.HIVE_BLOCK as an in-game item using the provided Item.Settings. This ties the block to its item form so it can be held, placed, and appear in inventories.\n",
+              "returns_summary": "Returns a BlockItem object that wraps the specified block and applies the given Item.Settings so the block can be used as an item."
+            },
+            "signature": "def BlockItem(ModBlocks.HIVE_BLOCK, new Item.Settings():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 23,
+            "name": "Item",
+            "qualified_name": "Item",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructs or provides an Item using a freshly created Item.Settings object. In other words, this function initializes an Item with default or specified settings by calling it with new Item.Settings().\n",
+              "returns_summary": null
+            },
+            "signature": "def Item(new Item.Settings():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 28,
+            "name": "Item",
+            "qualified_name": "Item",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates or initializes an Item instance using the provided Item.Settings configuration. The function uses the supplied Item.Settings to configure properties of the new Item.\n",
+              "returns_summary": null
+            },
+            "signature": "def Item(new Item.Settings():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 30,
+            "name": "register",
+            "qualified_name": "register",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Registers the mod's items. This function is responsible for performing the registration steps needed to add the items defined in ModItems.java to the application's or game's item registry.\n",
+              "returns_summary": "None (the function does not return a value)."
+            },
+            "signature": "def register():"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Create Item and BlockItem instances that represent the mod's items and block-based items.",
+            "Register items into Minecraft's Registry using Identifier keys so they become available in the game.",
+            "Add registered items into appropriate ItemGroups using ItemGroupEvents to make them appear in creative tabs.",
+            "Reference block definitions from ModBlocks when creating BlockItem instances to ensure block items correspond to their block counterparts."
+          ],
+          "notable_patterns": [
+            "Uses registry-based registration via net.minecraft.registry.Registry and net.minecraft.util.Identifier.",
+            "Creates BlockItem wrappers for blocks defined in a separate ModBlocks module.",
+            "Integrates with Fabric API item group events (net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents) to populate creative tabs."
+          ],
+          "summary": "This source file centralizes the declaration and registration of mod items for the project. It constructs Item and BlockItem objects (including BlockItem wrappers for blocks exposed from ModBlocks), registers those instances with the Minecraft Registry using Identifiers, and places items into Minecraft item groups via the Fabric ItemGroupEvents API. The file therefore acts as the single place where item creation and integration with Minecraft's registries and UI groups occurs.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1351,
+        "tokens_output": 1266
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:36Z",
+      "model": "gpt-5-mini",
+      "source_sha": "97bfd8779c4a7a87a916c6e3ec65ee10dbc9c3f5"
+    },
+    "src/main/java/com/chongnaojihua/ModMain.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/ModMain.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 49,
+            "line_start": 18,
+            "name": "onInitialize",
+            "qualified_name": "onInitialize",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Called when the mod is initialized; performs startup registration and setup tasks required when the application or mod loader initializes this module. It serves as the entry point for initialization logic tied to the lifecycle start of the mod.\n",
+              "returns_summary": null
+            },
+            "signature": "def onInitialize():"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide the mod identifier as the MOD_ID constant for use throughout the mod.",
+            "Provide a module-level SLF4J LOGGER configured with the mod id for logging during initialization and runtime.",
+            "Implement onInitialize to run startup tasks such as registering mod entities and wiring into Fabric server lifecycle events.",
+            "Register server-side command handlers and server world event listeners via the Fabric API during mod initialization."
+          ],
+          "notable_patterns": [
+            "Uses Fabric API hooks (CommandRegistrationCallback, ServerWorldEvents) to integrate with Minecraft server lifecycle and command registration.",
+            "Centralizes mod-level configuration with constants (MOD_ID, LOGGER) for consistent identification and logging.",
+            "Imports a dedicated ModEntities class, indicating separation of entity definitions into a distinct module."
+          ],
+          "summary": "This source file defines the mod entry point for a Fabric-based Minecraft mod identified by the MOD_ID \"chongnaojihua\". It exposes a single module-level function onInitialize that is intended to perform mod initialization tasks at startup. The file imports Fabric API hooks for command registration and server world events, the ModEntities class from the mod's entity package, Minecraft server command utilities, and logging through SLF4J, indicating initialization logic likely registers entities, server lifecycle listeners, and commands when the server starts.\n\nThe file declares two module-level constants: MOD_ID which names the mod, and LOGGER which is an SLF4J logger obtained from that mod id. The presence of imports such as CommandRegistrationCallback, ServerWorldEvents, and CommandManager shows the initializer interacts with server-side lifecycle and command systems, while the ModEntities import indicates entity registration or setup is performed during initialization.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 659,
+        "tokens_output": 563
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:29Z",
+      "model": "gpt-5-mini",
+      "source_sha": "b03665e11f76cbe397b792b7c8c4db891907be7e"
+    },
+    "src/main/java/com/chongnaojihua/block/HiveBlock.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 39,
+            "line_start": 15,
+            "name": "HiveBlock",
+            "qualified_name": "HiveBlock",
+            "response": {
+              "purpose": "HiveBlock represents a block type named HiveBlock within the com.chongnaojihua.block package. It encapsulates the concept and identity of a hive-style block used by the module.\n",
+              "responsibilities": [
+                "Serve as the concrete class representing a hive block entity or block type in the codebase.",
+                "Provide the central point for behavior and configuration related to the hive block within the block package.",
+                "Integrate the hive block into the module's block collection so other parts of the module can reference and use it."
+              ],
+              "role_in_module": "HiveBlock is a domain class within the block package responsible for modeling a specific block (a hive). It fits into the module as the definition and holder of hive-related block functionality so other components can register, instantiate, or interact with that block type."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/block/HiveBlock.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 18,
+            "line_start": 16,
+            "name": "HiveBlock",
+            "qualified_name": "HiveBlock",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructs a new HiveBlock instance using the provided Settings. It initializes the block object with configuration supplied through the Settings parameter.\n",
+              "returns_summary": null
+            },
+            "signature": "def HiveBlock(Settings settings):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 30,
+            "line_start": 21,
+            "name": "randomTick",
+            "qualified_name": "randomTick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Called on a random block tick to perform the block's periodic, nondeterministic update logic at the given position in the world. It uses the supplied BlockState and Random to decide and apply any state changes or side effects (for example growth, decay, spawning, or other per-tick behavior) for this HiveBlock.\n",
+              "returns_summary": null
+            },
+            "signature": "def randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 38,
+            "line_start": 33,
+            "name": "onUse",
+            "qualified_name": "onUse",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handles a player interaction (use) with this block at a given position in the world. It is invoked when a player attempts to use or activate the block (for example, right-clicks it) and implements the block's response to that interaction.\n",
+              "returns_summary": "Returns a value indicating the outcome of the interaction (for example whether the use succeeded, failed, or should be passed on to other handlers)."
+            },
+            "signature": "def onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Construct instances of the custom HiveBlock type via its constructor.",
+            "Perform world-update behavior when the block receives a random tick through randomTick(ServerWorld, BlockPos, BlockState, Random).",
+            "Handle player interaction events via onUse(BlockState, World, BlockPos, PlayerEntity, Hand, BlockHitResult) and return an ActionResult indicating the outcome.",
+            "Reference and potentially utilize mod-defined entities via ModEntities during block behavior or reactions."
+          ],
+          "notable_patterns": [
+            "Subclassing or implementation of a game Block with overrides for lifecycle and interaction methods (constructor, randomTick, onUse).",
+            "Integration with a server/world tick model (ServerWorld and Random) for probabilistic or periodic behavior.",
+            "Use of player interaction handler pattern returning an ActionResult to signal the result of onUse."
+          ],
+          "summary": "This file defines a HiveBlock class that represents a custom block type in a Minecraft-like world. The class is tied to game interactions and world updates: it provides a constructor to create the block instance and implements behavior for random ticking in the world as well as player interaction handling. The block integrates with game systems such as server world ticking and player actions, using Minecraft API types like BlockState, ServerWorld, PlayerEntity, World, BlockPos, Hand, and BlockHitResult.\n\nThe HiveBlock exposes a randomTick method that is called by the world to perform periodic or stochastic updates (for example to spawn or modify entities or change block state) and an onUse method that is invoked when a player interacts with the block. These methods operate with server-side world context and return results consistent with the game's action response model (ActionResult). The class also references a ModEntities symbol, indicating it may create or otherwise involve mod-defined entities during its behavior.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1299,
+        "tokens_output": 1473
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:38Z",
+      "model": "gpt-5-mini",
+      "source_sha": "d85fe88588ee64459823e8c9843c7e693146cd2a"
+    },
+    "src/main/java/com/chongnaojihua/block/ModBlocks.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/block/ModBlocks.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 12,
+            "line_start": 12,
+            "name": "ModBlocks",
+            "qualified_name": "ModBlocks",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes and registers mod-specific block instances for the mod. This function likely sets up the custom blocks (their properties and registration with the game) so they are available during gameplay or mod loading.\n",
+              "returns_summary": null
+            },
+            "signature": "def ModBlocks():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 23,
+            "line_start": 17,
+            "name": "HiveBlock",
+            "qualified_name": "HiveBlock",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates and initializes a HiveBlock using the provided AbstractBlock.Settings configuration. It encapsulates the construction of a hive-type block with the supplied block settings.\n",
+              "returns_summary": "Returns a newly constructed HiveBlock instance configured with the given AbstractBlock.Settings."
+            },
+            "signature": "def HiveBlock(AbstractBlock.Settings.create():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 23,
+            "line_start": 22,
+            "name": "register",
+            "qualified_name": "register",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Registers the mod's block instances with the game's registry so they become available during runtime. This function is intended to be called during the mod initialization phase to ensure all custom blocks defined in ModBlocks are registered with the framework.\n",
+              "returns_summary": null
+            },
+            "signature": "def register():"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a ModBlocks entry point for initializing or grouping the mod's block definitions.",
+            "Construct a HiveBlock instance with specific AbstractBlock settings and BlockSoundGroup sound properties.",
+            "Register block instances with the Minecraft Registry using Identifiers and the mod's namespace via the register function."
+          ],
+          "notable_patterns": [
+            "Interacts directly with Minecraft's Registry and Identifier APIs for registering game content.",
+            "Creates Block instances using AbstractBlock configuration and BlockSoundGroup to specify behavior and audio."
+          ],
+          "summary": "This source file groups functionality for creating and registering custom blocks for a Minecraft mod. It declares three module-level functions: ModBlocks (likely an initializer container for block setup), HiveBlock (which constructs or represents a specific custom block with material and sound properties), and register (which performs registration of blocks with Minecraft's global registry using Identifiers). The file imports Minecraft classes such as Block, AbstractBlock, BlockSoundGroup, Registry, and Identifier and therefore focuses on building block instances and adding them to the game registry under the mod's namespace.\n\nThe code coordinates the construction of block instances (using AbstractBlock properties and sound groups) and their registration via Registry.register with Identifiers tied to the mod's ID. Overall, the file centralizes block creation logic for this mod and exposes a registration entry point so these blocks become available to the game runtime.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 946,
+        "tokens_output": 838
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:32Z",
+      "model": "gpt-5-mini",
+      "source_sha": "f68939b6d5eb4314e42fbd1bc61c21c9065d8b92"
+    },
+    "src/main/java/com/chongnaojihua/client/ModClient.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/client/ModClient.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 25,
+            "line_start": 12,
+            "name": "onInitializeClient",
+            "qualified_name": "onInitializeClient",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs client-side initialization for the mod when the client starts. It sets up any client-only registrations such as renderers, client event handlers, and other visual or input-related components required by the mod.\n",
+              "returns_summary": null
+            },
+            "signature": "def onInitializeClient():"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a client initialization entrypoint via onInitializeClient to run when the Fabric client starts.",
+            "Register a renderer for a mod-defined entity from ModEntities using EntityRendererRegistry.",
+            "Construct a MobEntityRenderer that uses Minecraft's PigEntityModel and the EntityModelLayers.PIG layer for rendering the entity on the client."
+          ],
+          "notable_patterns": [
+            "implements Fabric ClientModInitializer entrypoint",
+            "registers entity renderers with EntityRendererRegistry",
+            "reuses built-in Minecraft entity model (PigEntityModel and EntityModelLayers.PIG) for a custom entity"
+          ],
+          "summary": "This source file defines the client-side initialization entrypoint for a Fabric-based mod. It implements a single module-level function, onInitializeClient, which runs during the client initialization phase and ties a mod-defined entity type from the ModEntities registry to a concrete renderer. The renderer registration uses Fabric's EntityRendererRegistry and constructs a MobEntityRenderer with Minecraft's built-in PigEntityModel and the standard EntityModelLayers.PIG model layer, ensuring the custom entity is drawn using the pig model on the client.\n\nThe file therefore centralizes client-only rendering setup for the mod's entities: when the client starts, it establishes how the specific mod entity will be rendered by mapping it to an existing entity model and renderer implementation provided by the Minecraft client and Fabric rendering API.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 603,
+        "tokens_output": 566
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:29Z",
+      "model": "gpt-5-mini",
+      "source_sha": "fed3865d7c63d3dd04ddb1d2c029bb8a6139fe88"
+    },
+    "src/main/java/com/chongnaojihua/entity/BroodMasterEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 64,
+            "line_start": 17,
+            "name": "BroodMasterEntity",
+            "qualified_name": "BroodMasterEntity",
+            "response": {
+              "purpose": "BroodMasterEntity is a domain entity class representing a 'brood master' within the com.chongnaojihua.entity package. It serves as the data carrier for brood master information used by other parts of the module.\n",
+              "responsibilities": [
+                "Model and encapsulate brood master data as a single cohesive object.",
+                "Act as a transferable data container between layers (e.g., persistence, service, and presentation).",
+                "Provide a clear, typed representation of brood master state for use throughout the module."
+              ],
+              "role_in_module": "This class functions as the primary domain object for brood master information in the module, providing a centralized representation that other components can consume or persist. It anchors brood-master-related data structures within the com.chongnaojihua.entity package."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/BroodMasterEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 20,
+            "line_start": 18,
+            "name": "BroodMasterEntity",
+            "qualified_name": "BroodMasterEntity",
+            "response": {
+              "parameters_summary": "type specifies the EntityType (a subtype of AnimalEntity) that defines this entity's characteristics and behavior; world is the game World instance where the entity will exist and interact.",
+              "purpose": "Creates and initializes a new BroodMasterEntity instance for the given entity type within the specified world. It sets up the entity's base AnimalEntity state using the provided type and world context.\n",
+              "returns_summary": null
+            },
+            "signature": "def BroodMasterEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 33,
+            "line_start": 30,
+            "name": "initGoals",
+            "qualified_name": "initGoals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes the goal-related state for a BroodMasterEntity instance, setting up or resetting any internal goal fields or collections the entity uses to track its goals. This prepares the entity to start with a known default or empty set of goals.\n",
+              "returns_summary": null
+            },
+            "signature": "def initGoals():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 44,
+            "line_start": 35,
+            "name": "enforceMasterLimit",
+            "qualified_name": "enforceMasterLimit",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Ensures that the BroodMasterEntity complies with the configured or business-rule limit on the number (or status) of masters. When invoked, it applies checks and adjustments needed to enforce that limit for this entity instance.\n",
+              "returns_summary": null
+            },
+            "signature": "def enforceMasterLimit():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 52,
+            "line_start": 47,
+            "name": "tick",
+            "qualified_name": "tick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs the periodic update for a BroodMasterEntity each game tick. This method advances internal timers, updates entity state, and handles any per-tick behavior such as movement, AI decisions, or interactions with the world relevant to the BroodMaster.\n",
+              "returns_summary": null
+            },
+            "signature": "def tick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 58,
+            "line_start": 56,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates a child entity in the supplied ServerWorld using the provided PassiveEntity as the reference or parent. This method handles instantiation and placement of the child related to this BroodMasterEntity within the given world.\n",
+              "returns_summary": null
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 63,
+            "line_start": 61,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determines whether the provided ItemStack qualifies as a breeding item for the BroodMaster entity. It checks the given item stack against whatever criteria the entity uses to identify items that can be used for breeding.\n",
+              "returns_summary": "Returns a boolean indicating whether the supplied ItemStack is considered a valid breeding item (true) or not (false)."
+            },
+            "signature": "def isBreedingItem(ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Initialize and register AI behavior goals for the BroodMasterEntity via initGoals.",
+            "Perform per-tick updates and world-aware behavior through the tick method.",
+            "Determine whether a given ItemStack qualifies as a breeding item with isBreedingItem.",
+            "Create offspring entities when breeding conditions are met using createChild.",
+            "Limit the population of master brood entities in an area by enforcing counts with enforceMasterLimit."
+          ],
+          "notable_patterns": [
+            "Extends game entity classes (AnimalEntity/PassiveEntity) and composes AI goals (LookAtEntityGoal, WanderAroundFarGoal).",
+            "Interacts with both client/world and server contexts (World, ServerWorld) and uses spatial queries (Box) to manage nearby entities.",
+            "Encapsulates breeding lifecycle responsibilities: item checks, child creation, and population control."
+          ],
+          "summary": "This Java source defines a single entity class, BroodMasterEntity, intended for use in a Minecraft-like environment. The class extends the game\u001fs passive/animal entity model and encapsulates behavior related to AI goals, ticking updates, breeding and child creation, and enforcement of population limits for master brood entities. The entity integrates with the game world and server-side contexts (ServerWorld), inspects nearby entities via Box queries, and interacts with players and ItemStack instances for breeding checks.\n\nThe class provides initialization of AI goals (initGoals), per-tick behavior (tick), and breeding-related operations including detecting valid breeding items (isBreedingItem), creating offspring (createChild), and enforcing a cap on the number of master brood entities within an area (enforceMasterLimit). It also references default attribute configuration and entity attribute types through DefaultAttributeContainer and EntityAttributes, and uses common AI goals such as LookAtEntityGoal and WanderAroundFarGoal to govern behavior in the world context.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1810,
+        "tokens_output": 1722
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "13c818282f8df03352a0a6c4774ebe14537d6b1e"
+    },
+    "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 75,
+            "line_start": 17,
+            "name": "BroodMotherEntity",
+            "qualified_name": "BroodMotherEntity",
+            "response": {
+              "purpose": "BroodMotherEntity is a domain entity class that represents a brood mother record within the application. It is intended to model the persistent data and state related to a brood mother for use throughout the module.\n",
+              "responsibilities": [
+                "Encapsulate the data fields that describe a brood mother (identity, attributes, and state) within the application domain.",
+                "Provide a structured data object that can be transferred between layers (persistence, service, and presentation) of the module.",
+                "Serve as the primary type for persistence mapping and retrieval operations related to brood mother records."
+              ],
+              "role_in_module": "This class functions as the domain model for brood mother information in the module, acting as the canonical data structure used by repositories, services, and controllers when working with brood mother data. It centralizes the representation of brood mother state for the file and surrounding package."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 22,
+            "line_start": 20,
+            "name": "BroodMotherEntity",
+            "qualified_name": "BroodMotherEntity",
+            "response": {
+              "parameters_summary": "type specifies the specific EntityType (a subtype of AnimalEntity) being constructed, and world is the World instance in which the entity will exist and operate.",
+              "purpose": "Constructs a new BroodMotherEntity instance for the game world. It initializes the entity with the provided entity type and the world context so the entity is properly created and registered within that world.\n",
+              "returns_summary": null
+            },
+            "signature": "def BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 35,
+            "line_start": 32,
+            "name": "initGoals",
+            "qualified_name": "initGoals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes the entity's AI goal and target selectors for the BroodMotherEntity, setting up the behavior tasks and priorities the entity will use during gameplay. This typically registers movement, attack, look, and target acquisition goals so the entity can act autonomously.\n",
+              "returns_summary": null
+            },
+            "signature": "def initGoals():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 55,
+            "line_start": 38,
+            "name": "tick",
+            "qualified_name": "tick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Called once per game tick to update the BroodMotherEntity's internal state and behaviour. This method advances time-dependent logic such as AI tasks, movement, animation progress, cooldowns, and other per-tick updates required to keep the entity functioning correctly in the world.\n",
+              "returns_summary": null
+            },
+            "signature": "def tick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 63,
+            "line_start": 58,
+            "name": "onDeath",
+            "qualified_name": "onDeath",
+            "response": {
+              "parameters_summary": "source is the DamageSource that caused the death, providing context about how the entity was killed (for example, by another entity, environmental damage, or a specific attack).",
+              "purpose": "Called when the BroodMotherEntity dies; handles the entity's death event and performs any necessary cleanup or death-related logic such as playing death effects, dropping loot, updating state, or notifying other systems.\n",
+              "returns_summary": null
+            },
+            "signature": "def onDeath(DamageSource source):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 69,
+            "line_start": 67,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates a child (offspring) associated with this BroodMotherEntity in the given server world, using the provided PassiveEntity as the parent, mate, or template for the new child. This method is responsible for instantiating and placing the child entity into the specified ServerWorld.\n",
+              "returns_summary": null
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 74,
+            "line_start": 72,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks whether the given ItemStack can be used as a breeding item for the BroodMotherEntity. It tests the provided item stack against the entity's accepted breeding items and returns true when it is a valid breeding item.\n",
+              "returns_summary": null
+            },
+            "signature": "def isBreedingItem(ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Construct and represent a BroodMother entity instance within a World (constructor BroodMotherEntity).",
+            "Register and configure AI behavior for the entity via initGoals, including look and wandering goals.",
+            "Perform regular per-tick updates for the entity's state via tick.",
+            "React to death events and any associated logic using onDeath, integrating with DamageSource.",
+            "Support breeding mechanics by identifying valid breeding items (isBreedingItem) and creating offspring in the server world (createChild)."
+          ],
+          "notable_patterns": [
+            "Integrates with Minecraft entity attribute system (DefaultAttributeContainer, EntityAttributes).",
+            "Registers AI goals using goal classes (LookAtEntityGoal, WanderAroundFarGoal).",
+            "Uses lifecycle hooks common to game entities: constructor, tick, onDeath, and child-creation methods.",
+            "Interacts with player and item APIs (PlayerEntity, ItemStack) and server/world contexts (ServerWorld, World)."
+          ],
+          "summary": "BroodMotherEntity is a custom Minecraft entity implementation that models a passive, breedable animal with AI goals, lifecycle handling, and child-creation behavior. The class exposes a constructor and overrides or provides methods to initialize AI goals (initGoals), perform per-tick updates (tick), handle death events (onDeath), spawn offspring (createChild), and determine valid breeding items (isBreedingItem). The implementation ties into Minecraft systems such as entity attributes, damage sources, player interaction, item stacks, and server/world contexts.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1829,
+        "tokens_output": 1955
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "c721bf250bac6c7c9c0a9da49d8dd77ddae66ad9"
+    },
+    "src/main/java/com/chongnaojihua/entity/CarrierBeeEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 56,
+            "line_start": 16,
+            "name": "CarrierBeeEntity",
+            "qualified_name": "CarrierBeeEntity",
+            "response": {
+              "purpose": "CarrierBeeEntity is a domain entity class that represents a carrier-bee concept within the module. It serves as the in-code representation of carrier-bee data used by the surrounding application layers.\n",
+              "responsibilities": [
+                "Hold and represent carrier-bee related data as a single cohesive object.",
+                "Provide a stable data structure for use by persistence, service, and presentation layers.",
+                "Act as the canonical data carrier when transferring carrier-bee information between parts of the application.",
+                "Serve as the unit of data that can be mapped to storage or serialized for communication."
+              ],
+              "role_in_module": "This class functions as the primary data model for carrier-bee information in the file, providing the structured representation other components in the module rely on for processing and persistence."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/CarrierBeeEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 21,
+            "line_start": 19,
+            "name": "CarrierBeeEntity",
+            "qualified_name": "CarrierBeeEntity",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructor that creates a new CarrierBeeEntity instance, initializing the entity with the provided EntityType and World context. It sets up the underlying AnimalEntity state and any default entity behavior by passing these parameters to the superclass initialization.\n",
+              "returns_summary": null
+            },
+            "signature": "def CarrierBeeEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 32,
+            "line_start": 30,
+            "name": "initGoals",
+            "qualified_name": "initGoals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes the AI goal and behavior tasks for the CarrierBee entity by registering the goals this entity should follow (such as movement, targeting, and interactions). This method sets up the entity's behavioral priorities and how it will act in the game world.\n",
+              "returns_summary": null
+            },
+            "signature": "def initGoals():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 44,
+            "line_start": 35,
+            "name": "tick",
+            "qualified_name": "tick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Runs the per-tick update for the CarrierBeeEntity, performing the entity's regular logic such as updating movement, AI goals, state transitions, counters, and any time-based animation or interaction behavior each game tick.\n",
+              "returns_summary": null
+            },
+            "signature": "def tick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 50,
+            "line_start": 48,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates a new child entity in the given server world using the provided passive entity as the parent or template. This method instantiates and initializes the offspring so it exists and is tracked in the supplied ServerWorld.\n",
+              "returns_summary": "Returns the newly created child PassiveEntity instance representing the offspring created in the given ServerWorld."
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 55,
+            "line_start": 53,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": "stack is the ItemStack to test; it represents the item (and its count/metadata) that may be used to initiate breeding behavior.",
+              "purpose": "Determines whether the provided ItemStack can be used as a breeding item for a CarrierBeeEntity. It checks the given stack against the entity's allowed breeding items and returns a boolean result.\n",
+              "returns_summary": "Returns true if the ItemStack is a valid breeding item for the CarrierBeeEntity, otherwise returns false."
+            },
+            "signature": "def isBreedingItem(ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Construct and represent a Carrier Bee passive animal entity in the world (CarrierBeeEntity constructor).",
+            "Register and initialize AI goals that control the entity's autonomous behavior (initGoals).",
+            "Run per-tick update logic for the entity (tick).",
+            "Handle breeding mechanics by creating child entities server-side (createChild) and by checking valid breeding items (isBreedingItem)."
+          ],
+          "notable_patterns": [
+            "Extends Minecraft passive/animal entity types (AnimalEntity / PassiveEntity)",
+            "Uses goal-based AI by registering WanderAroundFarGoal and similar goals",
+            "Implements server-side child creation using ServerWorld",
+            "References attribute setup via DefaultAttributeContainer and EntityAttributes"
+          ],
+          "summary": "This Java source defines a CarrierBeeEntity class that represents a custom passive animal entity in the game world. The class provides entity lifecycle and behavior hooks: a constructor to instantiate the entity, an initGoals method to register AI movement or behavior goals (such as wandering), a tick method to update per-tick logic, createChild to produce offspring when breeding occurs on the server, and isBreedingItem to determine which items allow breeding. The entity integrates with game systems through imports such as WanderAroundFarGoal for AI, DefaultAttributeContainer and EntityAttributes for attribute setup, and interacts with the mod's block set (ModBlocks) as well as Minecraft core types like ItemStack, ServerWorld, World and BlockPos.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1618,
+        "tokens_output": 1757
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:40Z",
+      "model": "gpt-5-mini",
+      "source_sha": "5de80abd7890981e606ae2cfa3c160ec2070a3c0"
+    },
+    "src/main/java/com/chongnaojihua/entity/CocoonEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 99,
+            "line_start": 14,
+            "name": "CocoonEntity",
+            "qualified_name": "CocoonEntity",
+            "response": {
+              "purpose": "CocoonEntity is a plain Java entity class that models a cocoon concept within the com.chongnaojihua.entity package. It serves as a typed representation of cocoon-related data used by the surrounding module.\n",
+              "responsibilities": [
+                "Provide a structured data container for cocoon-related attributes used across the module.",
+                "Act as a transfer object between persistence, service, and presentation layers.",
+                "Enable consistent handling and passing of cocoon data within application workflows.",
+                "Serve as the canonical in-memory representation of a cocoon record for business logic and data access code."
+              ],
+              "role_in_module": "As an entity class in src/main/java/com/chongnaojihua/entity, CocoonEntity defines the data shape that other components in the module rely on for cocoon information. It centralizes the cocoon data model so that repositories, services, and controllers can operate against a consistent type."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/CocoonEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 24,
+            "line_start": 22,
+            "name": "CocoonEntity",
+            "qualified_name": "CocoonEntity",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructor that creates and initializes a new CocoonEntity instance of the specified entity type within the given world context. It sets up the entity with the provided EntityType (a subtype of AnimalEntity) and associates it with the supplied World object.\n",
+              "returns_summary": null
+            },
+            "signature": "def CocoonEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 34,
+            "line_start": 32,
+            "name": "setCocoonType",
+            "qualified_name": "setCocoonType",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Sets the cocoon type for this CocoonEntity instance by assigning the provided CocoonType value to the entity's cocoon type field.\n",
+              "returns_summary": null
+            },
+            "signature": "def setCocoonType(CocoonType cocoonType):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 38,
+            "line_start": 36,
+            "name": "getCocoonType",
+            "qualified_name": "getCocoonType",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the cocoonType property of this CocoonEntity instance. It provides access to the stored cocoon type value for the entity.\n",
+              "returns_summary": null
+            },
+            "signature": "def getCocoonType():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 51,
+            "line_start": 41,
+            "name": "tick",
+            "qualified_name": "tick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs the per-tick update for this CocoonEntity. This method advances the entity's internal state each game tick (for example handling aging, behavior updates, movement, animation, or interactions with the world).\n",
+              "returns_summary": null
+            },
+            "signature": "def tick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 73,
+            "line_start": 53,
+            "name": "hatch",
+            "qualified_name": "hatch",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs the hatch operation for a CocoonEntity, triggering the transition of the entity from a cocoon state to its hatched state. This likely updates internal state and any related properties or side effects associated with hatching.\n",
+              "returns_summary": null
+            },
+            "signature": "def hatch():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 80,
+            "line_start": 76,
+            "name": "readCustomDataFromNbt",
+            "qualified_name": "readCustomDataFromNbt",
+            "response": {
+              "parameters_summary": "nbt: an NbtCompound containing the serialized data for the entity; the method extracts relevant keys from this compound to restore the entity's custom state.",
+              "purpose": "Reads and applies the entity's custom serialized state from the given NBT compound. This method restores any custom fields or properties of the CocoonEntity from the provided NBT data when the entity is being loaded or deserialized.\n",
+              "returns_summary": null
+            },
+            "signature": "def readCustomDataFromNbt(NbtCompound nbt):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 87,
+            "line_start": 83,
+            "name": "writeCustomDataToNbt",
+            "qualified_name": "writeCustomDataToNbt",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Serializes this entity's custom state and writes it into the provided NbtCompound so the entity's data can be saved to disk or transferred over the network. The method adds any custom fields (such as timers, flags, or other entity-specific values) into the given NbtCompound for persistent storage.\n",
+              "returns_summary": null
+            },
+            "signature": "def writeCustomDataToNbt(NbtCompound nbt):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 93,
+            "line_start": 91,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": "world is the server-side world context where the child will be spawned; entity is the PassiveEntity used as the parent or template for the child (providing properties or relations for the new entity).",
+              "purpose": "Creates a child entity associated with this cocoon in the provided server world, using the supplied passive entity as the parent or template for the new child. This method performs the in-world spawning and initialization of that child.\n",
+              "returns_summary": null
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 98,
+            "line_start": 96,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determines whether the provided ItemStack can be used as a breeding item for this CocoonEntity. It checks the given item stack and returns true if it qualifies as a breeding item for the entity, false otherwise.\n",
+              "returns_summary": null
+            },
+            "signature": "def isBreedingItem(ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Construct and initialize a CocoonEntity instance via the CocoonEntity constructor.",
+            "Store and expose a cocoon type through setCocoonType and getCocoonType accessors.",
+            "Drive per-tick behavior and lifecycle progression in the tick method and perform the hatch transition in hatch.",
+            "Serialize and deserialize cocoon state to persistent storage using writeCustomDataToNbt and readCustomDataFromNbt.",
+            "Support breeding logic by creating offspring with createChild and accepting breeding items via isBreedingItem."
+          ],
+          "notable_patterns": [
+            "Implements a game-entity lifecycle with per-tick updates and server-side actions (tick, hatch, ServerWorld usage).",
+            "Uses NBT serialization methods to persist entity state (readCustomDataFromNbt, writeCustomDataToNbt).",
+            "Provides simple getter/setter accessors for internal state (setCocoonType, getCocoonType).",
+            "Includes breeding/offspring creation pattern common to passive animal entities (createChild, isBreedingItem)."
+          ],
+          "summary": "CocoonEntity is a game entity class representing a cocoon-like passive animal in the world. It provides construction and state management for a cocoon instance (including an internal cocoon type), updates its behavior each tick, and can transition from its cocoon state into a hatched state. The class exposes methods to read and write its persistent state to NBT so instances can be saved and loaded, and it integrates with server-side world logic for hatching behavior and child creation when breeding occurs.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2410,
+        "tokens_output": 2111
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:56Z",
+      "model": "gpt-5-mini",
+      "source_sha": "ab106ab97ac485015725d768e7ab13722176d571"
+    },
+    "src/main/java/com/chongnaojihua/entity/CommonWormEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 44,
+            "line_start": 16,
+            "name": "CommonWormEntity",
+            "qualified_name": "CommonWormEntity",
+            "response": {
+              "purpose": "CommonWormEntity is a domain/entity class used to represent a common worm record within the application. It serves as a data container for persistence and transfer of worm-related information between layers of the module.\n",
+              "responsibilities": [
+                "Model the persistent state for a common worm as a Java object.",
+                "Provide a structure for mapping worm data to and from storage or transmission formats.",
+                "Act as a simple data carrier between the persistence layer and other parts of the application.",
+                "Support serialization and deserialization of worm records when interacting with APIs or databases."
+              ],
+              "role_in_module": "This class functions as the module's entity representation for common worm data, forming the bridge between the application's business logic and its storage/transfer mechanisms. It is a foundational data object used wherever worm records need to be created, read, updated, or passed between components."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/CommonWormEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 19,
+            "line_start": 17,
+            "name": "CommonWormEntity",
+            "qualified_name": "CommonWormEntity",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructor that creates a new CommonWormEntity object initializing it with the provided entity type and the world (world context) in which the entity will exist. It ties this worm entity instance to its specific EntityType and World so it can be used and simulated by the game engine.\n",
+              "returns_summary": null
+            },
+            "signature": "def CommonWormEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 32,
+            "line_start": 29,
+            "name": "initGoals",
+            "qualified_name": "initGoals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes the entity's AI or behavioral goal components. This function sets up whatever goal tasks or selectors the CommonWormEntity should use during its lifecycle.\n",
+              "returns_summary": null
+            },
+            "signature": "def initGoals():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 38,
+            "line_start": 36,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates and spawns a child entity in the provided server world that is associated with the given passive entity. It handles constructing the child instance and initializing any necessary relationship or state between the parent (the provided PassiveEntity) and the new child.\n",
+              "returns_summary": null
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 43,
+            "line_start": 41,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determines whether the given ItemStack is considered a valid breeding item for this CommonWormEntity. It is used to check if the supplied item can trigger breeding behavior for the entity.\n",
+              "returns_summary": "Returns true if the provided ItemStack qualifies as a breeding item for the entity, otherwise returns false."
+            },
+            "signature": "def isBreedingItem(net.minecraft.item.ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a concrete entity type implementation named CommonWormEntity with a matching constructor for game instantiation.",
+            "Register AI goals and behavior via initGoals, using goal classes like WanderAroundFarGoal and LookAtEntityGoal to control movement and attention.",
+            "Support breeding interactions by exposing isBreedingItem to check valid breeding items and createChild to produce a new CommonWormEntity offspring.",
+            "Integrate with Minecraft attribute and entity systems so the worm can be added to server and world environments and have appropriate attributes set."
+          ],
+          "notable_patterns": [
+            "Uses Minecraft entity API classes (e.g., PathAwareEntity, PassiveEntity, EntityType) to implement a game entity.",
+            "Registers AI goals via methods from net.minecraft.entity.ai.goal (WanderAroundFarGoal, LookAtEntityGoal).",
+            "Separates breeding logic into isBreedingItem and createChild to support multiplayer/server contexts (ServerWorld import).",
+            "Uses attribute registration types (DefaultAttributeContainer, EntityAttributes) to define entity capabilities."
+          ],
+          "summary": "This Java source file defines a CommonWormEntity, a custom Minecraft mob entity that integrates with the game's entity and AI systems. The class exposes a constructor for instantiation, an initGoals method to register AI goals such as wandering and looking at other entities, a createChild method to produce offspring when breeding, and an isBreedingItem method to determine which item(s) trigger breeding behavior. The entity works with Minecraft server and world types and references attribute registration helpers so it can be given movement and other attributes compatible with PathAwareEntity/PassiveEntity behavior.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1463,
+        "tokens_output": 1431
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:46Z",
+      "model": "gpt-5-mini",
+      "source_sha": "6a89ad877a65185f72ee9adc9e5a5cd803214056"
+    },
+    "src/main/java/com/chongnaojihua/entity/HunterBeeEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 50,
+            "line_start": 19,
+            "name": "HunterBeeEntity",
+            "qualified_name": "HunterBeeEntity",
+            "response": {
+              "purpose": "Represents a domain entity named HunterBee within the com.chongnaojihua.entity package. It serves as a data carrier for information related to a hunter bee concept inside the module.\n",
+              "responsibilities": [
+                "Encapsulate state related to a HunterBee domain object.",
+                "Provide a clear type for passing HunterBee data across application layers.",
+                "Serve as a persistence/transfer object within the entity package."
+              ],
+              "role_in_module": "This class acts as one of the core entity types in the module, providing a structured representation of HunterBee data for use by services, repositories, and other components. It fits into the package as a model object that other parts of the application can depend on."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/HunterBeeEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 22,
+            "line_start": 20,
+            "name": "HunterBeeEntity",
+            "qualified_name": "HunterBeeEntity",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructor for the HunterBeeEntity class that creates and initializes a new HunterBeeEntity instance with the given entity type and world context. It sets up the entity so it exists within the provided game world and is associated with the specified EntityType.\n",
+              "returns_summary": null
+            },
+            "signature": "def HunterBeeEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 38,
+            "line_start": 33,
+            "name": "initGoals",
+            "qualified_name": "initGoals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes the AI goals and behavior tasks for the HunterBeeEntity, registering the various movement, targetting, and action goals that control how the entity behaves in the world. It configures the entity's goal selectors so it will perform its intended behaviors (such as wandering, attacking, following, or reacting) during game ticks.\n",
+              "returns_summary": null
+            },
+            "signature": "def initGoals():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 44,
+            "line_start": 42,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates and initializes a child entity of this HunterBeeEntity in the provided server world, using the given PassiveEntity as the other parent or mating partner. The method handles spawning/configuring the newborn entity so it exists within the specified ServerWorld context.\n",
+              "returns_summary": null
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 49,
+            "line_start": 47,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks whether the provided ItemStack is considered a valid breeding item for the HunterBeeEntity. It determines if the given item can be used to breed or induce breeding behavior in that entity.\n",
+              "returns_summary": "Returns true if the supplied ItemStack is a valid breeding item for the entity, otherwise returns false."
+            },
+            "signature": "def isBreedingItem(ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Define a HunterBeeEntity type that integrates with Minecraft entity hierarchies (MobEntity, AnimalEntity, PassiveEntity, Monster as implied by imports).",
+            "Initialize AI and behavior goals for the entity via initGoals, using goal implementations such as MeleeAttackGoal, WanderAroundFarGoal, and ActiveTargetGoal.",
+            "Provide breeding support by creating offspring through createChild and recognizing valid breeding items with isBreedingItem(ItemStack).",
+            "Expose the entity constructor/registration entry point (HunterBeeEntity) so it can be instantiated with the standard EntityType and LivingEntity context."
+          ],
+          "notable_patterns": [
+            "Uses Minecraft entity and AI goal classes (MeleeAttackGoal, WanderAroundFarGoal, ActiveTargetGoal) to configure behavior.",
+            "Follows the Mob/Animal entity pattern with breeding methods (createChild, isBreedingItem) to participate in in-game reproduction.",
+            "References attribute container and entity attributes (DefaultAttributeContainer, EntityAttributes) indicating attribute registration for the custom entity."
+          ],
+          "summary": "This file defines HunterBeeEntity, a custom mob entity class for the Minecraft codebase. The class is implemented as a Mob/Animal-style entity and integrates with Minecraft's entity systems: it declares AI goal initialization through initGoals, supports creating offspring via createChild, and recognizes breeding items via isBreedingItem. The entity also exposes a constructor-like module-level function (named HunterBeeEntity in the extraction) and includes attribute setup via DefaultAttributeContainer and EntityAttributes imports, indicating the entity participates in attribute registration and behavior systems.\n\nThe class is focused on entity behavior rather than rendering or item logic: initGoals configures the entity's goal stack, using goal types such as MeleeAttackGoal, WanderAroundFarGoal, and ActiveTargetGoal. Breeding-related behavior is provided by createChild and isBreedingItem so the entity can reproduce with other animals or passive entities when presented with matching ItemStack input. The file interacts with standard Minecraft entity types and the mob/monster/animal interfaces to integrate with the game's spawn, targeting, and attribute subsystems.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1455,
+        "tokens_output": 1468
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "d05fc8278b4f569a9ff6355818e22e2ab5c76b13"
+    },
+    "src/main/java/com/chongnaojihua/entity/ModEntities.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/ModEntities.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 14,
+            "line_start": 14,
+            "name": "ModEntities",
+            "qualified_name": "ModEntities",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "No-argument constructor for the ModEntities class. It initializes a new instance of ModEntities.\n",
+              "returns_summary": null
+            },
+            "signature": "def ModEntities():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 51,
+            "line_start": 44,
+            "name": "register",
+            "qualified_name": "register",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Registers all custom entity types used by the mod with the game's entity registry. This method centralizes entity registration so they are created and available during mod initialization.\n",
+              "returns_summary": null
+            },
+            "signature": "def register():"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Create and configure EntityType instances using FabricEntityTypeBuilder and EntityDimensions for custom entities used by the mod.",
+            "Register created EntityType instances with the Minecraft Registry using Identifiers tied to the mod's namespace.",
+            "Register default attribute providers for custom entities through the FabricDefaultAttributeRegistry.",
+            "Provide an entry point (register function) to perform all entity/attribute registrations at mod initialization."
+          ],
+          "notable_patterns": [
+            "Uses Fabric API entity builders (FabricEntityTypeBuilder) to construct EntityType definitions.",
+            "Registers game objects with net.minecraft.registry.Registry and net.minecraft.util.Identifier using the mod's namespace.",
+            "Separates entity type creation and attribute registration into module-level functions for initialization sequencing."
+          ],
+          "summary": "This source file defines module-level functionality to register custom entity types and their default attributes for a Fabric-based Minecraft mod. It imports Fabric API builders and Minecraft registry utilities and exposes two module-level functions: ModEntities and register. The code coordinates creation of EntityType instances (using FabricEntityTypeBuilder and EntityDimensions), registers them with the game Registry via Identifiers, and associates default attribute sets for those entities with the FabricDefaultAttributeRegistry.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 790,
+        "tokens_output": 564
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-22T10:21:34Z",
+      "model": "gpt-5-mini",
+      "source_sha": "d26840f132b5ae945479fb8c022ef3d0dca5c11f"
+    }
+  },
+  "schema_version": "1.0.0"
+}
