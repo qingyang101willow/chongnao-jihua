@@ -1,0 +1,114 @@
+<details><summary>Directory Metadata (for smart change detection)</summary>
+
+```json
+{
+  "doc_type": "directory_index",
+  "directory_path": "_docs/src/main/java/com/chongnaojihua",
+  "directory_hash": "0b5839582409dfd0384b2d2dd76826e59018b8b827d32526bdc137f56e7ceeca",
+  "file_count": 2,
+  "file_hashes": {
+    "ModItems.java": "6bde5298cb0231be",
+    "ModMain.java": "6b9eb3f0c25845ed"
+  }
+}
+```
+
+</details>
+
+[Documentation Home](../../../../../README.md) > [src](../../../../README.md) > [main](../../../README.md) > [java](../../README.md) > [com](../README.md) > [chongnaojihua](./README.md) > **chongnaojihua**
+
+---
+
+# 📁 chongnaojihua
+
+> **Purpose:** Holds the mod's core Java entry point and centralized item registration code, plus packages that define blocks, client initialization, and entities for the Fabric-based mod.
+> 
+
+![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
+
+## 📑 Table of Contents
+
+
+- [Overview](#overview)
+- [Subdirectories](#subdirectories)
+- [All Files](#all-files)
+- [Dependencies](#dependencies)
+- [Architecture Notes](#architecture-notes)
+
+---
+
+## Overview
+
+At the root of this package there are two primary Java source files: ModMain.java, which defines the mod entry point for a Fabric-based Minecraft mod identified by MOD_ID "chongnaojihua", and ModItems.java, which centralizes declaration and registration of the mod's items. These root files provide the startup wiring and the canonical place to add or change item registrations used across the mod.
+
+Below the root are three focused subpackages. The block/ subdirectory contains block implementations and their registration entry points (including HiveBlock.java and ModBlocks.java) used to build the mod's block set. The client/ subdirectory contains the client-side initialization entrypoint (ModClient.java) responsible for registering client-only behavior during Fabric mod startup. The entity/ subdirectory holds custom entity classes and a central registration module for passive and breedable mobs (including BroodMasterEntity, BroodMotherEntity, CarrierBeeEntity, CocoonEntity, CommonWormEntity, HunterBeeEntity and a registration module). Together these components provide the runtime entrypoints (ModMain.java and client entrypoint), data registries (ModItems.java and ModBlocks.java), and behavioral implementations (entity classes and block classes) necessary to integrate the mod's game content into Fabric's lifecycle.
+
+
+### File Organization
+
+Root-level files provide global entrypoints and central registries (ModMain.java for mod startup and ModItems.java for item registration). Feature-specific code is grouped into subpackages: block/ for blocks, client/ for client-only initialization, and entity/ for custom mob implementations and registration. This keeps startup/registration logic separate from feature implementations.
+
+## 📂 Subdirectories
+
+This directory contains the following subdirectories:
+
+### [📁 block](./block/README.md)
+
+**Purpose:** Holds source code for custom block definitions and their registration for the mod, providing block implementations and the registration entry points used to compose the game's block set.
+
+![Files: 2](https://img.shields.io/badge/Files-2-blue)
+
+---
+
+### [📁 client](./client/README.md)
+
+**Purpose:** Contains the client-side initialization entrypoint for the mod, responsible for registering client-only behavior during Fabric mod startup.
+
+![Files: 1](https://img.shields.io/badge/Files-1-blue)
+
+---
+
+### [📁 entity](./entity/README.md)
+
+**Purpose:** Holds entity class implementations and a central registration module for custom passive and breedable game mobs used by the mod.
+
+![Files: 7](https://img.shields.io/badge/Files-7-blue)
+
+---
+## 📂 All Files
+
+| File | Type |
+| --- | --- |
+| [ModItems.java](./ModItems.java.md) | 📄 JAVA |
+| [ModMain.java](./ModMain.java.md) | 📄 JAVA |
+
+## Dependencies
+
+### External Dependencies
+
+| Dependency | Usage |
+| --- | --- |
+| `Fabric API` | Used by ModMain and client entrypoint to integrate with Fabric mod lifecycle and registration systems (explicitly mentioned for Fabric-based mod). |
+
+### Internal Dependencies
+
+| Dependency | Usage |
+| --- | --- |
+| `block package` | block/ provides block implementations and registration that ModMain and item registrations reference to expose blocks in the game. |
+| `entity package` | entity/ contains custom entity implementations and registration modules referenced during mod initialization. |
+
+## Architecture Notes
+
+- Root-level files separate global startup and registry responsibilities from feature implementations located in subpackages.
+- Client-only initialization is isolated in the client/ subpackage to avoid mixing client/server responsibilities and to prevent classloading issues on dedicated servers.
+
+---
+
+## Navigation
+
+**↑ Parent Directory:** [Go up](../README.md)
+**🔗 Related:** [block](./block/README.md) • [client](./client/README.md) • [entity](./entity/README.md)
+
+---
+
+*Generated by Woden Docbot*

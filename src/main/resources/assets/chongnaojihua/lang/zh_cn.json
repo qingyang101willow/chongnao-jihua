@@ -1,0 +1,11 @@
+{
+  "entity.chongnaojihua.common_worm": "普通虫",
+  "entity.chongnaojihua.brood_mother": "野生母虫",
+  "entity.chongnaojihua.brood_master": "指挥虫",
+  "entity.chongnaojihua.hunter_bee": "狩猎虫",
+  "entity.chongnaojihua.carrier_bee": "工虫",
+  "entity.chongnaojihua.cocoon": "虫卵",
+  "block.chongnaojihua.hive_block": "虫巢方块",
+  "item.chongnaojihua.hive_sample": "虫巢样本",
+  "item.chongnaojihua.brood_mother_egg": "母虫卵"
+}

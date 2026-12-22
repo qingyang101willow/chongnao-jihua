@@ -1,0 +1,11 @@
+{
+  "entity.chongnaojihua.common_worm": "Common Worm",
+  "entity.chongnaojihua.brood_mother": "Brood Mother",
+  "entity.chongnaojihua.brood_master": "Brood Master",
+  "entity.chongnaojihua.hunter_bee": "Hunter Bee",
+  "entity.chongnaojihua.carrier_bee": "Carrier Bee",
+  "entity.chongnaojihua.cocoon": "Cocoon",
+  "block.chongnaojihua.hive_block": "Hive Block",
+  "item.chongnaojihua.hive_sample": "Hive Sample",
+  "item.chongnaojihua.brood_mother_egg": "Brood Mother Egg"
+}
