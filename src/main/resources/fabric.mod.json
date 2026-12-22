@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "虫巢计划",
+  "id": "chongnaojihua",
   "version": "${version}",
   "name": "虫巢计划",
-  "description": "A Fabric mod implementing a hive mind AI system for Minecraft - 虫巢计划模组",
+  "description": "A Fabric mod implementing the insect ecosystem of 虫巢计划.",
   "authors": [
     "虫巢计划团队"
   ],
@@ -12,11 +12,13 @@
     "sources": "https://github.com/fabricmc/fabric-example-mod"
   },
   "license": "MIT",
-  "icon": "assets/虫巢计划/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.虫巢计划.ChongNaoJiHuaMod"
+      "com.chongnaojihua.ModMain"
+    ],
+    "client": [
+      "com.chongnaojihua.client.ModClient"
     ]
   },
   "depends": {

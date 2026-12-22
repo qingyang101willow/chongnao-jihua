@@ -19,7 +19,8 @@ minecraft {
 }
 
 repositories {
-    // Add repositories where dependencies can be found
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
 }
 
 dependencies {

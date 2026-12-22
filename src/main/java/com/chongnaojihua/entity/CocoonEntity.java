@@ -1,0 +1,99 @@
+package com.chongnaojihua.entity;
+
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.passive.AnimalEntity;
+import net.minecraft.entity.passive.PassiveEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
+
+public class CocoonEntity extends AnimalEntity {
+    public enum CocoonType {
+        MASTER, HUNTER, CARRIER
+    }
+
+    private CocoonType cocoonType = CocoonType.HUNTER;
+    private int hatchTicks = 300;
+
+    public CocoonEntity(EntityType<? extends AnimalEntity> type, World world) {
+        super(type, world);
+    }
+
+    public static DefaultAttributeContainer.Builder createAttributes() {
+        return AnimalEntity.createMobAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 8.0)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.0);
+    }
+
+    public void setCocoonType(CocoonType cocoonType) {
+        this.cocoonType = cocoonType;
+    }
+
+    public CocoonType getCocoonType() {
+        return cocoonType;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.getWorld().isClient) {
+            if (this.getWorld().getBlockState(this.getBlockPos().down()).isOf(com.chongnaojihua.block.ModBlocks.HIVE_BLOCK)) {
+                hatchTicks -= 2;
+            }
+            if (--hatchTicks <= 0) {
+                hatch();
+            }
+        }
+    }
+
+    private void hatch() {
+        if (!(this.getWorld() instanceof ServerWorld world)) return;
+
+        net.minecraft.entity.Entity hatchling = switch (cocoonType) {
+            case MASTER -> {
+                if (world.getEntitiesByType(ModEntities.BROOD_MASTER,
+                        this.getBoundingBox().expand(512.0), master -> true).size() >= 4) {
+                    yield ModEntities.COMMON_WORM.create(world);
+                }
+                yield ModEntities.BROOD_MASTER.create(world);
+            }
+            case HUNTER -> ModEntities.HUNTER_BEE.create(world);
+            case CARRIER -> ModEntities.CARRIER_BEE.create(world);
+        };
+
+        if (hatchling != null) {
+            hatchling.refreshPositionAndAngles(this.getX(), this.getY(), this.getZ(), this.getYaw(), 0.0f);
+            world.spawnEntity(hatchling);
+        }
+        this.discard();
+    }
+
+    @Override
+    protected void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        cocoonType = CocoonType.valueOf(nbt.getString("CocoonType"));
+        hatchTicks = nbt.getInt("HatchTicks");
+    }
+
+    @Override
+    protected void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        nbt.putString("CocoonType", cocoonType.name());
+        nbt.putInt("HatchTicks", hatchTicks);
+    }
+
+    @Nullable
+    @Override
+    public PassiveEntity createChild(ServerWorld world, PassiveEntity entity) {
+        return null;
+    }
+
+    @Override
+    public boolean isBreedingItem(ItemStack stack) {
+        return false;
+    }
+}

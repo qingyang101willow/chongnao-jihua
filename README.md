@@ -1,6 +1,24 @@
-# 虫巢计划 - GitHub Actions 配置示例
+# 虫族设想模组 - 虫巢计划 v1.1.0.1
 
-本项目演示如何在 GitHub Actions 中配置 Fabric Minecraft 模组构建流程。
+Fabric 1.21.1 虫族生态模组。
+
+## 包含内容
+
+- 野生母虫：自动产卵并掉落母虫卵资源
+- 指挥虫：全世界最多保留 4 只
+- 狩猎虫：自动攻击敌对生物
+- 工虫：在地面建造虫巢方块
+- 虫卵：按类型孵化成指挥虫、狩猎虫或工虫
+- 虫巢方块：加速虫卵孵化并提供方块交互
+
+## 使用
+
+```bash
+chmod +x gradlew
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew build
+```
+
+游戏内使用 `/spawnbrood` 生成野生母虫。
 
 ## 快速开始
 
