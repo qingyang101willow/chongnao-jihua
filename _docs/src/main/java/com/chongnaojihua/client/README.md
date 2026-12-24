@@ -4,10 +4,12 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua/client",
-  "directory_hash": "9493a41fa8d5b63349725ba8c9ddfe7b34cd4f8af98317dd396954b1a69e0b51",
-  "file_count": 1,
+  "directory_hash": "0c93c1297f86a48d5759217d3e533ec831d990e5bfee5af700f2f4438bc608cf",
+  "file_count": 3,
   "file_hashes": {
-    "ModClient.java": "27be3651faa73002"
+    "InsectEntityRenderer.java": "d74c5d15f563d5aa",
+    "InsectModel.java": "441d622c353c1433",
+    "ModClient.java": "f2701cbb12022864"
   }
 }
 ```
@@ -20,7 +22,7 @@
 
 # 📁 client
 
-> **Purpose:** Contains the client-side initialization entrypoint for the mod, responsible for registering client-only behavior during Fabric mod startup.
+> **Purpose:** Contains client-side Java classes responsible for initializing the mod on the Minecraft client and providing the insect entity's model and renderer for client rendering.
 > 
 
 ![Organization: Flat](https://img.shields.io/badge/Organization-Flat-blue)
@@ -37,19 +39,21 @@
 
 ## Overview
 
-This directory holds the client-side entrypoint for the mod. At the root it contains ModClient.java, which is described as the client-side initialization entrypoint for a Fabric-based mod. That file is the primary artifact in this directory and provides the code that runs on the client when the mod is initialized.
+This directory holds the client-side components for a mod that introduces an insect-style mob into a Minecraft client environment. At the root level there are three Java source files: ModClient.java (the client-side initialization entry point), InsectModel.java (the runtime model definition used for rendering the insect entity), and InsectEntityRenderer.java (the renderer component that ties the model to the entity and handles client rendering specifics). Together, these files implement the visual representation and client startup wiring required to display the custom insect entity in-game.
 
-Because this directory contains only the client entrypoint source file, its role in the larger project is focused and limited: it encapsulates client-only startup logic (renderers, client event handlers, keybindings, or other client-specific registrations) and separates those concerns from server or common code. Other directories in the repository (not listed here) would hold shared or server-side code; this client directory is where implementers should place client initialization and client-only integrations when expanding the mod.
+There are no subdirectories listed under this path. The files work together as a small, focused client package: ModClient.java is the primary entry point for client initialization and registration, InsectModel.java defines the geometry and animations used by the insect entity on the client, and InsectEntityRenderer.java registers and uses the model to render the entity with the Minecraft client rendering system. This directory's role in the larger project is limited to client-only rendering and initialization concerns for the insect entity; it does not contain server-side logic or other gameplay code.
 
 
 ### File Organization
 
-The directory currently contains a single Java source file, ModClient.java, which serves as the client initialization entrypoint. Files related to client initialization would be placed here to keep client-side startup code isolated from server and common code.
+All client-related Java sources are placed at the package root for this module. Files are separated by responsibility: a single entry-point initializer (ModClient.java), a model class (InsectModel.java), and a renderer class (InsectEntityRenderer.java). This flat organization keeps the client rendering components together and easy to locate.
 
 ## 📂 All Files
 
 | File | Type |
 | --- | --- |
+| [InsectEntityRenderer.java](./InsectEntityRenderer.java.md) | 📄 JAVA |
+| [InsectModel.java](./InsectModel.java.md) | 📄 JAVA |
 | [ModClient.java](./ModClient.java.md) | 📄 JAVA |
 
 ## Dependencies
@@ -58,11 +62,12 @@ The directory currently contains a single Java source file, ModClient.java, whic
 
 | Dependency | Usage |
 | --- | --- |
-| `Fabric (runtime/framework)` | Used as the modding framework referenced by the client entrypoint (ModClient.java) for client-side initialization and registrations. |
+| `Minecraft client rendering classes` | Used by InsectModel.java and InsectEntityRenderer.java to define model geometry and perform client-side rendering of the insect entity. |
 
 ## Architecture Notes
 
-- Client initialization is isolated to a single entrypoint class so client-only code does not leak into common/server code and can be loaded only on the client.
+- Client responsibilities are isolated in a single package: one entry point for client initialization and separate classes for model and renderer to keep rendering concerns decoupled.
+- The renderer uses the model class rather than embedding geometry directly, which keeps visual definitions separate from render logic.
 
 ---
 
