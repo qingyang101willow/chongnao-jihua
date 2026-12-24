@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Holds the project's primary source roots and resource trees for the mod implementation, serving as the canonical location for language sources and supporting assets used by the mod.
+> **Purpose:** Top-level source root that contains the project's main source roots and resource assets used at build and runtime for the mod implementation.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory is the top-level source tree for the project and is intended to contain the primary code and asset roots used by the mod implementation. At the root of src there are no direct source files listed; instead this directory organizes code and resources into well-scoped subdirectories. The primary listed subdirectory is main/, which is described as the canonical location for Java sources and supporting assets used by the mod implementation.
+The src directory serves as the container for the project's main source roots and resource assets. At the repository root level there are no direct source files; instead this directory holds subdirectories that organize the mod's Java package hierarchy and accompanying resources used during build and runtime. The information provided shows that code and assets are kept under a dedicated subdirectory rather than at src's root.
 
-The main/ subdirectory acts as the central source root under src and is where language source roots (for example java/) and asset/resource directories should be placed. Together, src and its main/ subtree form the implementation-area for the mod: src provides the top-level organization and main/ provides the concrete source roots and resource trees that the build system and developers will consume. Developers should navigate into main/ to find language-specific source folders and supporting assets; at the src root there are no files to modify directly according to the provided listing.
+Currently the primary subdirectory is main/, which functions as the source root for the mod implementation and resource assets. The main/ directory contains further organized containers (for example a documented java/ source root and resource folders) that separate Java sources from runtime assets. Together src and its main/ subdirectory form the canonical location for implementation and resources that the build process will consume, with src acting as the top-level grouping for those roots.
 
 
 ### File Organization
 
-Files and code are organized into source-root subdirectories under src (not flat at the root). The src directory delegates actual sources and assets to its subdirectories such as main/, which then contains language-specific roots (e.g., java/) and asset/resource folders. This keeps the top-level directory clean and groups implementation artifacts where build tools expect them.
+This directory uses a hierarchical organization where src is a top-level container and actual source roots and assets live in subdirectories (notably main/). There are no files at src's root; instead main/ provides the organized source and resource sub-roots such as the documented java/ source root and accompanying asset folders.
 
 ## 📂 Subdirectories
 
@@ -35,15 +35,15 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Holds the project's primary source roots for code and resources used by the mod implementation and serves as the canonical location for Java sources and supporting assets.
+**Purpose:** Holds the project's main source roots: the Java package hierarchy for the mod implementation and accompanying resource assets used at build/runtime.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- The src directory functions as a delegating source tree: it contains subdirectories (not root-level files) that act as canonical source roots for the implementation.
-- main/ is the established canonical subtree for project sources and assets, so tooling and conventions should prefer placing language roots and resources under main/ rather than directly in src.
+- src is a top-level container with no direct source files; actual implementation and assets are organized inside subdirectories such as main/.
+- main/ is designated as the project's source root and groups Java sources (documented java/) and runtime assets together.
 
 ---
 
