@@ -56,17 +56,30 @@ public final class ModMain implements ModInitializer {
                                     }
 
                                     Box range = player.getBoundingBox().expand(512.0);
-                                    int mothers = world.getEntitiesByType(ModEntities.BROOD_MOTHER, range, entity -> true).size();
+                                    var motherEntities = world.getEntitiesByType(
+                                            ModEntities.BROOD_MOTHER,
+                                            range,
+                                            entity -> true
+                                    );
+                                    int mothers = motherEntities.size();
                                     int masters = world.getEntitiesByType(ModEntities.BROOD_MASTER, range, entity -> true).size();
                                     int hunters = world.getEntitiesByType(ModEntities.HUNTER_BEE, range, entity -> true).size();
                                     int carriers = world.getEntitiesByType(ModEntities.CARRIER_BEE, range, entity -> true).size();
                                     int cocoons = world.getEntitiesByType(ModEntities.COCOON, range, entity -> true).size();
+                                    float totalSaturation = 0.0f;
+                                    int totalTasks = 0;
+                                    for (var mother : motherEntities) {
+                                        totalSaturation += mother.getSaturationSystem().getSaturation();
+                                        totalTasks += mother.getTaskManager().size();
+                                    }
                                     source.sendFeedback(() -> Text.literal(
                                             "虫族生态状态: 母虫=" + mothers
                                                     + " 指挥虫=" + masters
                                                     + "/4 狩猎虫=" + hunters
                                                     + " 工虫=" + carriers
-                                                    + " 虫卵=" + cocoons),
+                                                    + " 虫卵=" + cocoons
+                                                    + " 饱食度=" + String.format(java.util.Locale.ROOT, "%.1f", totalSaturation)
+                                                    + " 活跃任务=" + totalTasks),
                                             false);
                                     return 1;
                                 }))));
