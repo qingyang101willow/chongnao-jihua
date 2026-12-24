@@ -9,9 +9,12 @@ import net.minecraft.client.model.ModelTransform;
 import net.minecraft.client.model.TexturedModelData;
 import net.minecraft.client.render.entity.model.EntityModel;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
 
 public final class InsectModel<T extends Entity> extends EntityModel<T> {
     public static final EntityModelLayer LAYER = new EntityModelLayer(
@@ -23,6 +26,7 @@ public final class InsectModel<T extends Entity> extends EntityModel<T> {
             "textures/entity/insect.png"
     );
 
+    private final ModelPart root;
     private final ModelPart thorax;
     private final ModelPart abdomen;
     private final ModelPart head;
@@ -30,12 +34,24 @@ public final class InsectModel<T extends Entity> extends EntityModel<T> {
     private final ModelPart rightLeg;
 
     public InsectModel(ModelPart root) {
-        super(root);
+        super(RenderLayer::getEntityCutoutNoCull);
+        this.root = root;
         thorax = root.getChild("thorax");
         abdomen = root.getChild("abdomen");
         head = root.getChild("head");
         leftLeg = root.getChild("left_leg");
         rightLeg = root.getChild("right_leg");
+    }
+
+    @Override
+    public void render(
+            MatrixStack matrices,
+            VertexConsumer vertices,
+            int light,
+            int overlay,
+            int color
+    ) {
+        root.render(matrices, vertices, light, overlay, color);
     }
 
     public static TexturedModelData getTexturedModelData() {
