@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/client/ModClient.java", "source_sha": "fed3865d7c63d3dd04ddb1d2c029bb8a6139fe88", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-22T10:21:56Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/client/ModClient.java", "source_sha": "b71a020918f1559560b1659620f33572c813bbea", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-24T23:35:45Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,19 +6,18 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/client/ModClient.java",
-  "source_hash": "fe05078ceff8ee5a2a7632f50df0b2bc1c8ea74fe8ca46471b9cb81bfd325948",
-  "last_updated": "2026-12-22T10:21:29.696378+00:00",
-  "git_sha": "fed3865d7c63d3dd04ddb1d2c029bb8a6139fe88",
-  "tokens_used": 1169,
+  "source_hash": "c646f9b9440916bba8588281fa9bb16acc4a7926fa87475df934792a4e2b49f9",
+  "last_updated": "2026-12-24T23:35:40.656996+00:00",
+  "git_sha": "b71a020918f1559560b1659620f33572c813bbea",
+  "tokens_used": 1117,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
+    "import com.chongnaojihua.ModMain;",
     "import com.chongnaojihua.entity.ModEntities;",
     "import net.fabricmc.api.ClientModInitializer;",
-    "import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;",
-    "import net.minecraft.client.render.entity.MobEntityRenderer;",
-    "import net.minecraft.client.render.entity.model.EntityModelLayers;",
-    "import net.minecraft.client.render.entity.model.PigEntityModel;"
+    "import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;",
+    "import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;"
   ]
 }
 ```
@@ -48,9 +47,9 @@
 
 ## Overview
 
-This source file defines the client-side initialization entrypoint for a Fabric-based mod. It implements a single module-level function, onInitializeClient, which runs during the client initialization phase and ties a mod-defined entity type from the ModEntities registry to a concrete renderer. The renderer registration uses Fabric's EntityRendererRegistry and constructs a MobEntityRenderer with Minecraft's built-in PigEntityModel and the standard EntityModelLayers.PIG model layer, ensuring the custom entity is drawn using the pig model on the client.
+This source file provides the client-side initialization entry point for the mod. It integrates with the Fabric client lifecycle by implementing a client initializer function (onInitializeClient) that runs when the mod is loaded on the client. The initializer references the mod's main class and its entity registry to set up client-only rendering and model layer registrations using Fabric's client rendering APIs.
 
-The file therefore centralizes client-only rendering setup for the mod's entities: when the client starts, it establishes how the specific mod entity will be rendered by mapping it to an existing entity model and renderer implementation provided by the Minecraft client and Fabric rendering API.
+The file imports Fabric client rendering utilities (EntityRendererRegistry and EntityModelLayerRegistry) and the mod's entity and main classes (ModEntities and ModMain). Its responsibility is limited to establishing client-side rendering behavior for the mod's entities when the client initializes.
 
 ## Dependencies
 
@@ -58,12 +57,11 @@ The file therefore centralizes client-only rendering setup for the mod's entitie
 
 | Module | Usage |
 | --- | --- |
+| `import com.chongnaojihua.ModMain;` | import com.chongnaojihua.ModMain; |
 | `import com.chongnaojihua.entity.ModEntities;` | import com.chongnaojihua.entity.ModEntities; |
 | `import net.fabricmc.api.ClientModInitializer;` | import net.fabricmc.api.ClientModInitializer; |
+| `import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;` | import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry; |
 | `import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;` | import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry; |
-| `import net.minecraft.client.render.entity.MobEntityRenderer;` | import net.minecraft.client.render.entity.MobEntityRenderer; |
-| `import net.minecraft.client.render.entity.model.EntityModelLayers;` | import net.minecraft.client.render.entity.model.EntityModelLayers; |
-| `import net.minecraft.client.render.entity.model.PigEntityModel;` | import net.minecraft.client.render.entity.model.PigEntityModel; |
 
 ## 📁 Directory
 
@@ -71,16 +69,16 @@ This file is part of the **client** directory. View the [directory index](./READ
 
 ## Architecture Notes
 
-- implements Fabric ClientModInitializer entrypoint
-- registers entity renderers with EntityRendererRegistry
-- reuses built-in Minecraft entity model (PigEntityModel and EntityModelLayers.PIG) for a custom entity
+- Uses Fabric client APIs (EntityRendererRegistry and EntityModelLayerRegistry) for rendering setup.
+- Separates client-only initialization logic into a dedicated client initializer function.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Provide a client initialization entrypoint via onInitializeClient to run when the Fabric client starts.
-- Register a renderer for a mod-defined entity from ModEntities using EntityRendererRegistry.
-- Construct a MobEntityRenderer that uses Minecraft's PigEntityModel and the EntityModelLayers.PIG layer for rendering the entity on the client.
+- Provide a client-side initialization entry point via onInitializeClient.
+- Register entity renderers using Fabric's EntityRendererRegistry.
+- Register entity model layers via EntityModelLayerRegistry to prepare models for rendering.
+- Reference the mod's main class (ModMain) and entity registry (ModEntities) during client setup.
 
 
 ---
@@ -102,7 +100,7 @@ def onInitializeClient():
 
 Performs client-side initialization for the mod when the client starts.
 
-It sets up any client-only registrations such as renderers, client event handlers, and other visual or input-related components required by the mod.
+It contains setup logic that configures client-only components, event handlers, or render-related registration specific to the ModClient class.
 
 #### Complexity
 
