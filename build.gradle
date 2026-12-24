@@ -61,3 +61,13 @@ publishing {
         // Add repositories to publish to here.
     }
 }
+
+tasks.register("testSystems", JavaExec) {
+    dependsOn "testClasses"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.chongnaojihua.system.SystemSmokeTest"
+}
+
+tasks.named("check") {
+    dependsOn "testSystems"
+}
