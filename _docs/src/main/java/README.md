@@ -4,7 +4,7 @@
 
 # 📁 java
 
-> **Purpose:** Top-level Java source root that hosts the project's Java package hierarchy; it serves as the package root for the mod implementation under the com/ package directory.
+> **Purpose:** Holds the project's Java source package hierarchy (top-level 'com' package) for the mod implementation and organizes subpackages for core mod code and feature modules.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -14,21 +14,20 @@
 
 - [Overview](#overview)
 - [Subdirectories](#subdirectories)
-- [Dependencies](#dependencies)
 - [Architecture Notes](#architecture-notes)
 
 ---
 
 ## Overview
 
-This directory is the source root for all Java code in the project. At the root level there are no Java source files; instead the directory contains a single top-level package directory (com/) which holds the actual mod implementation. The README here explains that this directory is the canonical Java package root and points developers to the package subdirectory where code lives.
+This directory is the source root for Java code and contains the top-level package structure used by the mod. At the root level there are no direct Java source files; instead this directory provides the package container for the 'com' namespace which in turn hosts the mod implementation. The provided subdirectory 'com' acts as the entry point for organizing Java packages under the mod's namespace and is intended to hold the concrete code, such as the 'chongnaojihua' subpackage, where the core mod entry point and item registration are implemented.
 
-The com/ subdirectory is the top-level Java package for the project and, according to the provided metadata, contains a package (chongnaojihua) that holds a Fabric-based mod implementation. Together, the empty root and the com package form the standard Java source layout: build tools and IDEs treat src/main/java as the source root while the com/ directory contains the compilable Java packages. This directory therefore plays the role of organizing Java packages and serving as the entry place for any new Java packages or classes related to the mod implementation.
+The structure emphasizes package-based organization rather than placing code at the src/main/java root. Developers should navigate into the 'com' subdirectory to find the actual implementation packages. In this repository the 'com' package currently contains no files at its top level (0 files) and delegates implementation to its subpackages (for example, 'chongnaojihua' as described). Overall, this directory functions as the canonical Java source tree root and defines where all mod-related Java source packages live within the larger build layout.
 
 
 ### File Organization
 
-This directory follows the conventional Java source-root layout: src/main/java is empty at the root and contains package directories (here com/) that mirror Java package names. All Java packages and classes are placed inside the com/ subtree so build tools and IDEs can compile from this known source root.
+The directory serves as the Java source root and is organized by package hierarchy. There are no direct files at this level; the 'com' subdirectory contains the top-level package namespace and further subpackages (for example 'chongnaojihua') where implementation resides. This layout follows a standard Java package-per-directory convention so source is grouped by namespace and feature package beneath 'com'.
 
 ## 📂 Subdirectories
 
@@ -36,23 +35,14 @@ This directory contains the following subdirectories:
 
 ### [📁 com](./com/README.md)
 
-**Purpose:** Holds Java packages for the mod's codebase; this directory is the top-level Java package directory containing the mod package and its implementation.
+**Purpose:** Holds the top-level Java package for the mod; organizes the core mod implementation and feature packages under the 'chongnaojihua' namespace for a Fabric-based Minecraft mod.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
-## Dependencies
-
-### External Dependencies
-
-| Dependency | Usage |
-| --- | --- |
-| `Fabric (mentioned in package description)` | The subdirectory description indicates the mod implementation targets Fabric; code under com/ will reference Fabric APIs and runtime (see actual source files under com/ for details). |
-
 ## Architecture Notes
 
-- src/main/java is used strictly as the Java source root; package directories (like com/) mirror Java package names and contain all source files.
-- The repository separates source root (empty at this level) from package contents to align with standard Java build tools and IDE conventions.
+- This directory is arranged as the Java source root using a package-based hierarchy; implementation is grouped under the top-level 'com' package and then by mod-specific namespace (chongnaojihua).
 
 ---
 
