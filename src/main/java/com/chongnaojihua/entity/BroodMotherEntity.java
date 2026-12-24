@@ -3,6 +3,7 @@ package com.chongnaojihua.entity;
 import com.chongnaojihua.brain.BrainSnapshot;
 import com.chongnaojihua.brain.MotherBrainThread;
 import com.chongnaojihua.brain.SensoryFrameEncoder;
+import com.chongnaojihua.agent.TaskManager;
 import com.chongnaojihua.system.EggType;
 import com.chongnaojihua.system.RelationMode;
 import com.chongnaojihua.system.SaturationSystem;
@@ -26,7 +27,9 @@ public class BroodMotherEntity extends AnimalEntity {
     private int eggCooldown = 400;
     private final MotherBrainThread motherBrain = new MotherBrainThread();
     private final SaturationSystem saturationSystem = new SaturationSystem();
+    private final TaskManager taskManager = new TaskManager();
     private int sensoryFrameCooldown;
+    private long dispatchedBrainTick = -1L;
 
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
@@ -55,6 +58,14 @@ public class BroodMotherEntity extends AnimalEntity {
             sensoryFrameCooldown = 20;
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
             motherBrain.offer(SensoryFrameEncoder.encode(serverWorld, this));
+        }
+        if (!this.getWorld().isClient) {
+            BrainSnapshot snapshot = motherBrain.readSnapshot();
+            if (snapshot.tick() != dispatchedBrainTick) {
+                dispatchedBrainTick = snapshot.tick();
+                taskManager.dispatch(snapshot.intent(), this.getWorld().getTime());
+            }
+            taskManager.expireTasks(this.getWorld().getTime());
         }
         if (!this.getWorld().isClient && --eggCooldown <= 0) {
             eggCooldown = 600 + this.getRandom().nextInt(400);
@@ -98,6 +109,10 @@ public class BroodMotherEntity extends AnimalEntity {
 
     public SaturationSystem getSaturationSystem() {
         return saturationSystem;
+    }
+
+    public TaskManager getTaskManager() {
+        return taskManager;
     }
 
     public BrainSnapshot getBrainSnapshot() {
