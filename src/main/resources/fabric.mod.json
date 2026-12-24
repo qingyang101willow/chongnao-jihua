@@ -16,6 +16,9 @@
   "entrypoints": {
     "main": [
       "com.chongnaojihua.ModMain"
+    ],
+    "client": [
+      "com.chongnaojihua.client.ModClient"
     ]
   },
   "depends": {
