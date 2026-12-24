@@ -3,6 +3,9 @@ package com.chongnaojihua.entity;
 import com.chongnaojihua.brain.BrainSnapshot;
 import com.chongnaojihua.brain.MotherBrainThread;
 import com.chongnaojihua.brain.SensoryFrameEncoder;
+import com.chongnaojihua.system.EggType;
+import com.chongnaojihua.system.RelationMode;
+import com.chongnaojihua.system.SaturationSystem;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
@@ -22,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
 public class BroodMotherEntity extends AnimalEntity {
     private int eggCooldown = 400;
     private final MotherBrainThread motherBrain = new MotherBrainThread();
+    private final SaturationSystem saturationSystem = new SaturationSystem();
     private int sensoryFrameCooldown;
 
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
@@ -44,6 +48,9 @@ public class BroodMotherEntity extends AnimalEntity {
     @Override
     public void tick() {
         super.tick();
+        if (!this.getWorld().isClient) {
+            saturationSystem.tick();
+        }
         if (!this.getWorld().isClient && --sensoryFrameCooldown <= 0) {
             sensoryFrameCooldown = 20;
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
@@ -51,19 +58,46 @@ public class BroodMotherEntity extends AnimalEntity {
         }
         if (!this.getWorld().isClient && --eggCooldown <= 0) {
             eggCooldown = 600 + this.getRandom().nextInt(400);
-            CocoonEntity cocoon = ModEntities.COCOON.create((ServerWorld) this.getWorld());
-            if (cocoon != null) {
-                cocoon.refreshPositionAndAngles(this.getX() + (this.getRandom().nextDouble() - 0.5) * 3,
-                        this.getY(), this.getZ() + (this.getRandom().nextDouble() - 0.5) * 3,
-                        this.getRandom().nextFloat() * 360.0f, 0.0f);
-                cocoon.setCocoonType(this.getWorld().getRandom().nextFloat() < 0.25f
-                        ? CocoonEntity.CocoonType.MASTER
-                        : (this.getWorld().getRandom().nextBoolean()
-                        ? CocoonEntity.CocoonType.HUNTER
-                        : CocoonEntity.CocoonType.CARRIER));
-                this.getWorld().spawnEntity(cocoon);
+            EggType eggType = chooseEggType();
+            if (saturationSystem.consumeEgg(eggType)) {
+                CocoonEntity cocoon = ModEntities.COCOON.create((ServerWorld) this.getWorld());
+                if (cocoon != null) {
+                    cocoon.refreshPositionAndAngles(this.getX() + (this.getRandom().nextDouble() - 0.5) * 3,
+                            this.getY(), this.getZ() + (this.getRandom().nextDouble() - 0.5) * 3,
+                            this.getRandom().nextFloat() * 360.0f, 0.0f);
+                    cocoon.setCocoonType(toCocoonType(eggType));
+                    this.getWorld().spawnEntity(cocoon);
+                }
             }
         }
+    }
+
+    private EggType chooseEggType() {
+        float roll = this.getWorld().getRandom().nextFloat();
+        if (roll < 0.10f) {
+            return EggType.COMMAND;
+        }
+        if (roll < 0.45f) {
+            return EggType.HUNTER;
+        }
+        return EggType.WORKER;
+    }
+
+    private CocoonEntity.CocoonType toCocoonType(EggType eggType) {
+        return switch (eggType) {
+            case COMMAND -> CocoonEntity.CocoonType.MASTER;
+            case HUNTER -> CocoonEntity.CocoonType.HUNTER;
+            case WORKER -> CocoonEntity.CocoonType.CARRIER;
+            case MOTHER -> CocoonEntity.CocoonType.MASTER;
+        };
+    }
+
+    public void feedMother(float nutrition) {
+        saturationSystem.feed(nutrition);
+    }
+
+    public SaturationSystem getSaturationSystem() {
+        return saturationSystem;
     }
 
     public BrainSnapshot getBrainSnapshot() {
@@ -80,12 +114,35 @@ public class BroodMotherEntity extends AnimalEntity {
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
         eggCooldown = nbt.getInt("EggCooldown");
+        if (nbt.contains("MotherSaturation")) {
+            saturationSystem.setSaturation(nbt.getFloat("MotherSaturation"));
+        }
+        if (nbt.contains("MotherDecay")) {
+            saturationSystem.setDecayPerTick(nbt.getFloat("MotherDecay"));
+        }
+        try {
+            saturationSystem.setRelationMode(RelationMode.valueOf(nbt.getString("MotherRelationMode")));
+        } catch (IllegalArgumentException | NullPointerException invalidMode) {
+            saturationSystem.setRelationMode(RelationMode.SYMBIOTIC);
+        }
+        float foodConversion = nbt.contains("MotherFoodConversion")
+                ? nbt.getFloat("MotherFoodConversion")
+                : 1.0f;
+        float influence = nbt.contains("MotherInfluence")
+                ? nbt.getFloat("MotherInfluence")
+                : 1.0f;
+        saturationSystem.setCustomFactors(foodConversion, influence);
     }
 
     @Override
     public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
         nbt.putInt("EggCooldown", eggCooldown);
+        nbt.putFloat("MotherSaturation", saturationSystem.getSaturation());
+        nbt.putFloat("MotherDecay", saturationSystem.getDecayPerTick());
+        nbt.putString("MotherRelationMode", saturationSystem.getRelationMode().name());
+        nbt.putFloat("MotherFoodConversion", saturationSystem.getFoodConversionRate());
+        nbt.putFloat("MotherInfluence", saturationSystem.getInfluenceStrength());
     }
 
     @Override
