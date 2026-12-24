@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Top-level source root that contains the project's main source roots and resource assets used at build and runtime for the mod implementation.
+> **Purpose:** Top-level source root that organizes the project's build inputs: source code and non-code resources used by the build and runtime.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory serves as the container for the project's main source roots and resource assets. At the repository root level there are no direct source files; instead this directory holds subdirectories that organize the mod's Java package hierarchy and accompanying resources used during build and runtime. The information provided shows that code and assets are kept under a dedicated subdirectory rather than at src's root.
+The src directory serves as the central organization point for all source inputs and associated resources that feed the project's build. At the root level there are no documented standalone source files in the provided context; instead the directory primarily groups content into subdirectories that hold the actual assets used by the build. The documented root-level role is to act as the src root and to host subtrees that separate build inputs from test inputs and other resource categories.
 
-Currently the primary subdirectory is main/, which functions as the source root for the mod implementation and resource assets. The main/ directory contains further organized containers (for example a documented java/ source root and resource folders) that separate Java sources from runtime assets. Together src and its main/ subdirectory form the canonical location for implementation and resources that the build process will consume, with src acting as the top-level grouping for those roots.
+Within the provided context, src/main is the primary documented subtree: it is described as the top-level build source directory that organizes the project's Java source tree and non-code resources used by the build and runtime. That implies a hierarchical organization where compiled sources and packaged resources are collated under src/main, and other subtrees (for example test) are present in the repository structure but their internal contents were not documented here. Overall, src coordinates these components so build tools and developers can find source files and resources in predictable locations under the project tree.
 
 
 ### File Organization
 
-This directory uses a hierarchical organization where src is a top-level container and actual source roots and assets live in subdirectories (notably main/). There are no files at src's root; instead main/ provides the organized source and resource sub-roots such as the documented java/ source root and accompanying asset folders.
+Files and resources are organized into subdirectories (not at the root) with src acting as the root for build inputs. The documented approach groups code and non-code assets under src/main; test inputs are present as a separate subtree. This layout supports separating runtime/build resources from test sources and keeps the repository structured for build tools that expect source roots.
 
 ## 📂 Subdirectories
 
@@ -35,15 +35,15 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Holds the project's main source roots: the Java package hierarchy for the mod implementation and accompanying resource assets used at build/runtime.
+**Purpose:** Top-level build source directory that organizes the project's Java source tree and non-code resources used by the build and runtime.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- src is a top-level container with no direct source files; actual implementation and assets are organized inside subdirectories such as main/.
-- main/ is designated as the project's source root and groups Java sources (documented java/) and runtime assets together.
+- The directory follows a hierarchical source-root organization: src is the root and subtrees (for example src/main) contain the actual source code and resources used by the build.
+- Separation between main (build/runtime sources) and test (test inputs) is implied to keep production and test assets distinct.
 
 ---
 
