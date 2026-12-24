@@ -1,57 +1,116 @@
-[Documentation Home](README.md)
+# 📚 chongnao-jihua Documentation
+
+Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
+
+![Files Documented: 46](https://img.shields.io/badge/Files_Documented-46-blue) ![Coverage: 100%](https://img.shields.io/badge/Coverage-100%-green) ![Last Updated: 2026-12-24](https://img.shields.io/badge/Last_Updated-2026--12--24-gray)
+
+## 🔗 Quick Links
+
+[📂 src](./src/README.md)
+
 
 ---
 
-# 📁 _docs
-
-> **Purpose:** Top-level repository directory holding project build files, project metadata, and source and configuration subdirectories for the mod implementation.
-> 
-
-![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
-
-## 📑 Table of Contents
+> A Fabric-based Minecraft mod that implements a hive-mind AI system, provided as a Java/Gradle project.
 
 
-- [Overview](#overview)
-- [Subdirectories](#subdirectories)
-- [Architecture Notes](#architecture-notes)
+
+## 📖 Overview
+
+chongnao-jihua is a Fabric mod project (虫巢计划) that implements a hive-mind AI system for Minecraft. The repository holds the mod's runtime sources and companion tests under a standard src layout.
+
+The primary code lives under src/main where a java/ package root and the top-level com package implement the Fabric-based mod entry point and core game object registration. A src/test tree is present for tests. The project is implemented in Java and built with Gradle; shell artifacts are present in the tree for auxiliary scripting.
+
+
+### 🧩 Key Components
+
+| Component | Purpose | Technologies |
+| --- | --- | --- |
+| **src** | Primary source root containing runtime and test code for the mod. | `Java`, `Gradle`, `Shell` |
+| **src/main** | Runtime source tree and resources for the Fabric-based mod implementation. | `Java`, `Gradle` |
+| **src/test** | Test sources intended to verify and validate the mod's behavior. | `Java`, `Gradle` |
+| **src/main/java (package root: com)** | Java package root and top-level com package that implement the mod entry point and game object registration. | `Java` |
+
+
+
+
+**Component Architecture:**
+
+```mermaid
+graph TD
+    C0[src]
+    C1[src/main]
+    C2[src/test]
+    C3[src/main/java (package root: com)]
+    C0 --> C1
+    C1 --> C2
+    C2 --> C3
+```
+
+### 🏗️ Architecture
+
+A Gradle-built Java mod laid out under src with src/main/java (com) implementing the Fabric mod entry point and registrations, and src/test containing supporting tests.
+
+### 💡 Use Cases
+
+- ✦ A Fabric mod for Minecraft that implements a hive-mind AI system
+- ✦ Development and testing of the mod's runtime behavior via the src/main and src/test trees
+
+
+
+### 🔧 Technologies
+
+
+**Languages:** ![Java: ](https://img.shields.io/badge/Java--blue)
+![Gradle: ](https://img.shields.io/badge/Gradle--blue) ![Shell: ](https://img.shields.io/badge/Shell--blue)
 
 ---
 
-## Overview
+## 📑 Documentation Sections
 
-This repository root contains the high-level files and folders that define, build, and document the project. At the root there are project metadata and build-related files (for example: build.gradle, gradle.properties, gradlew, settings.gradle), administrative files (LICENSE, .gitignore), and additional artifacts (AI文件.zip). These root-level files provide the project entry points for developers and the CI/build system, and README.md provides the top-level introduction to the repository.
+### [src](./src/README.md)
+Source root for the mod implementation containing the primary runtime source tree and companion test sources used by the Fabric-based mod implementation.
 
-The primary source tree for the mod implementation lives in the src/ subdirectory, which is documented here and holds the runtime source tree and companion test sources used by the Fabric-based mod implementation. Several other configuration and support subdirectories exist at the root (for example .devcontainer, .github, docs, gradle) that provide environment, CI, documentation and Gradle support; these are present alongside the described src/ directory. Together, the root-level build and metadata files coordinate how the src/ implementation is built, documented, and integrated into developer workflows and CI pipelines.
 
-
-### File Organization
-
-Top-level build, configuration, and metadata files live in the repository root while implementation code and tests are placed under the src/ subdirectory. Support and tooling directories (CI, docs, Gradle helper files, devcontainer) are sibling directories at the root to keep environment and documentation separate from source code.
-
-## 📂 Subdirectories
-
-This directory contains the following subdirectories:
-
-### [📁 src/](./src//README.md)
-
-**Purpose:** Source root for the mod implementation containing the primary runtime source tree and companion test sources used by the Fabric-based mod implementation.
-
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
-
----
-## Architecture Notes
-
-- The src/ directory is explicitly described as the primary source root for a Fabric-based mod implementation and contains both runtime sources and companion test sources.
-- Build and project configuration are handled at repository root via Gradle-related files (build.gradle, gradle.properties, settings.gradle) and a Gradle wrapper (gradlew).
+The src directory is the primary source root for the mod implementation.
 
 ---
 
-## Navigation
+## 📊 Documentation Statistics
 
-**↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [src/](./src//README.md)
+- **Files Documented**: 46
+- **Directories**: 12
+- **Coverage**: 100%
+- **Eligible Source Files**: 35
+- **Last Updated**: 2026-12-24
 
 ---
 
-*Generated by Woden Docbot*
+## 🧭 How to Navigate
+
+> ℹ️ **INFO**
+> Each directory has its own README.md with detailed information about that section. Use the breadcrumb navigation at the top of each page to navigate back to parent directories.
+
+### Navigation Features
+
+- **Breadcrumbs** - At the top of each page, showing your current location
+- **Directory READMEs** - Each folder has a comprehensive overview
+- **File Documentation** - Click through to individual file documentation
+- **Search** - Use GitHub's search or your IDE's search functionality
+
+---
+
+## 🤖 About Woden DocBot
+
+This documentation is automatically generated and kept up-to-date by Woden DocBot, an AI-powered documentation assistant. DocBot analyzes code on every pull request and updates documentation to reflect changes.
+
+### Features
+
+- **Automatic Updates** - Documentation updates on every PR
+- **Comprehensive Coverage** - Files, functions, classes, and directories
+- **Smart Navigation** - Breadcrumbs, related files, and parent links
+- **AI-Powered** - Uses Azure GPT models for intelligent documentation generation
+
+---
+
+*Generated by Woden DocBot for chongnao-jihua*
