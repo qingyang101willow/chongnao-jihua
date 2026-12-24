@@ -4,7 +4,7 @@
 
 # 📁 main
 
-> **Purpose:** Holds the project's primary source roots for code and resources used by the mod implementation and serves as the canonical location for Java sources and supporting assets.
+> **Purpose:** Holds the project's main source roots: the Java package hierarchy for the mod implementation and accompanying resource assets used at build/runtime.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-This directory acts as the main source tree for the project, containing language source roots and asset/resource directories required by the mod implementation. At the top level there are no direct source files listed here; instead the directory organizes content into subdirectories such as java/ (the top-level Java source root) and a resources subtree. The java/ subdirectory is the canonical Java source root and contains the project's package hierarchy (with a top-level com/ package holding the mod implementation). The README inside java/ is noted to explain that this directory is the canonical Java source root.
+This directory functions as the source root for the mod's implementation and assets. At the root level there are no direct Java source files; instead the directory provides container subdirectories that organize the mod's code and resource assets. The documented java/ subdirectory is the source root for the top-level 'com' package and organizes subpackages for core mod code and feature modules. The resources subdirectory (listed but not documented in detail) contains non-code assets that are packaged with the mod.
 
-Together these subdirectories separate implementation (java/) from packaged data and assets (resources). Developers working in src/main should navigate into java/ to find and modify Java package code and into resources for non-code assets. This directory functions as the bridge between source code and build tooling: build systems will treat src/main as the main input location for compiling Java sources and packaging resources into the final artifact.
+Together, these subdirectories form the complete source set for the mod: java/ provides the package hierarchy and actual Java source files (organized under the 'com' namespace), while resources/ holds configuration, data, and other resource files consumed by the code. This directory acts as the bridge between raw source code and build tooling: code in java/ implements features and modules, and resources/ supplies assets that the code references at runtime or during packaging. New developers should treat src/main as the canonical location for production code and assets for the mod implementation.
 
 
 ### File Organization
 
-Top-level organization is by artifact type: a java/ source root for Java package hierarchies (the com/ package hosts the mod implementation) and a resources subtree for non-code assets. Files and packages are grouped under those subdirectories rather than at the src/main root to match standard source-root conventions.
+The directory is organized into conventional source roots: a java/ subdirectory that hosts the package hierarchy (top-level 'com' package) and a resources/ subdirectory for non-code assets. There are no direct Java files at the src/main root; all code lives under java/ in package-structured subfolders. This keeps code and resources separated and aligns with common source-layout expectations.
 
 ## 📂 Subdirectories
 
@@ -35,7 +35,7 @@ This directory contains the following subdirectories:
 
 ### [📁 java](./java/README.md)
 
-**Purpose:** Top-level Java source root that hosts the project's Java package hierarchy; it serves as the package root for the mod implementation under the com/ package directory.
+**Purpose:** Holds the project's Java source package hierarchy (top-level 'com' package) for the mod implementation and organizes subpackages for core mod code and feature modules.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
@@ -43,15 +43,15 @@ This directory contains the following subdirectories:
 
 ### [📁 resources](./resources/README.md)
 
-**Purpose:** []
+**Purpose:** Contains resource assets (configuration, data, and other non-code files) that are packaged with the mod and consumed by the Java implementation.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- src/main is structured as a source-root container: implementation code lives under java/ (package root), while resources live under a separate resources subtree to keep code and assets separated.
-- The java/ directory is the authoritative Java package root and is expected to contain the com/ package that holds the mod implementation; build tools will treat this as the compile-time source root.
+- Source is arranged with separate roots for Java source (java/) and non-code assets (resources/), enabling clear separation between implementation and data.
+- The java/ directory is structured around the top-level 'com' package which serves as the canonical namespace container for the mod's code and feature modules.
 
 ---
 
