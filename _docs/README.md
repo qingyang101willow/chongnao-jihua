@@ -1,72 +1,118 @@
-[Documentation Home](README.md)
+# 📚 chongnao-jihua Documentation
+
+Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
+
+![Files Documented: 41](https://img.shields.io/badge/Files_Documented-41-blue) ![Coverage: 100%](https://img.shields.io/badge/Coverage-100%-green) ![Last Updated: 2026-12-24](https://img.shields.io/badge/Last_Updated-2026--12--24-gray)
+
+## 🔗 Quick Links
+
+[📂 src](./src/README.md)
+
 
 ---
 
-# 📁 _docs
-
-> **Purpose:** Repository root: coordinates build scripts, licensing, and metadata and contains the top-level source container and supporting project files for building and initializing the module.
-> 
-
-![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
-
-## 📑 Table of Contents
+> A Fabric mod that implements a hive-mind AI system for Minecraft, organized as a Java project with Gradle build and supporting resources.
 
 
-- [Overview](#overview)
-- [Subdirectories](#subdirectories)
-- [Dependencies](#dependencies)
-- [Architecture Notes](#architecture-notes)
 
----
+## 📖 Overview
 
-## Overview
+chongnao-jihua is a Fabric mod project implementing a hive-mind AI system for Minecraft (虫巢计划). The repository hosts Java source code and runtime resources for the mod and includes a test tree for development verification.
 
-This directory is the repository root and holds the primary project metadata, build entry points, licensing, and an organized top-level source container. At the root you will find administrative and build-related files such as README.md (project overview and developer entry point), ARCHITECTURE.md (high-level architectural documentation), LICENSE, build.gradle and gradlew (Gradle build orchestration), gradle.properties and settings.gradle (Gradle configuration), init_git.sh (repository initialization helper), .gitignore, and an archive AI文件.zip. These files serve as the first stop for developers: README.md for orientation, build.gradle/gradlew for building, and ARCHITECTURE.md for design rationale.
-
-Below the root-level files the src/ subdirectory is the designated top-level source directory that organizes the module's primary deliverable source artifacts and test sources for build and runtime. The provided src/ description indicates that source trees are organized into subdirectories (for example a main/ subtree for primary source files and test trees), and that deliverables are grouped at that level rather than as loose root files. Together, the root files and the src/ container define the project's structure: root files drive build, configuration, and onboarding, while src/ houses the actual code and tests used during build and execution.
+The source layout follows a standard Java module structure: production code and assets live under src/main (with Java sources and resources), while test artifacts are under src/test. The project is built with Gradle and contains shell artifacts detected in the tree for scripting or wrappers.
 
 
-### File Organization
+### 🧩 Key Components
 
-Root-level files supply documentation, licensing, build scripts, and repository initialization helpers. The src/ directory is the primary container for source trees and test sources; it organizes deliverables into subdirectories (e.g., main/) rather than scattering source files at the repository root.
+| Component | Purpose | Technologies |
+| --- | --- | --- |
+| **src** | Top-level source container organizing the module's production and test trees used by the build and runtime. | `Java`, `Gradle` |
+| **src/main** | Holds the module's deliverable inputs: compiled Java sources and runtime resources that form the mod. | `Java` |
+| **src/main/java** | Primary Java source root for the mod's implementation code. | `Java` |
+| **src/main/resources** | Runtime resources and assets packaged with the mod (configuration, data, and other non-code files). | `Java` |
+| **src/test** | Test sources and fixtures used to validate the mod's behavior during development. | `Java` |
 
-## 📂 Subdirectories
 
-This directory contains the following subdirectories:
 
-### [📁 src/](./src//README.md)
 
-**Purpose:** Top-level source directory that organizes the module's primary deliverable source artifacts and test sources for build and runtime.
+**Component Architecture:**
 
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
+```mermaid
+graph TD
+    C0[src]
+    C1[src/main]
+    C2[src/main/java]
+    C3[src/main/resources]
+    C4[src/test]
+    C0 --> C1
+    C1 --> C2
+    C2 --> C3
+```
 
----
-## Dependencies
+### 🏗️ Architecture
 
-### External Dependencies
+Standard Java project layout: src contains main (java + resources) for the mod and test for verification; Gradle drives the build and shell scripts may be present for tooling.
 
-| Dependency | Usage |
-| --- | --- |
-| `Gradle (build files present)` | Used to configure and execute the project build via build.gradle, gradlew, settings.gradle, and gradle.properties. |
+### 💡 Use Cases
 
-### Internal Dependencies
+- ✦ Implementing and packaging a Fabric-based hive-mind AI mod for Minecraft
+- ✦ Developing and testing the mod's Java code and resources using a Gradle build
 
-| Dependency | Usage |
-| --- | --- |
-| [src/](../src/.md) | Hosts the project's source trees and test sources used by the build and runtime. |
 
-## Architecture Notes
 
-- High-level architecture and design rationale are documented in ARCHITECTURE.md; source artifacts are organized into subtrees under src/ (for example a main/ subtree) rather than at the repository root.
-- Build and configuration are centralized in Gradle files at the root (build.gradle, settings.gradle, gradle.properties) and executed via the Gradle wrapper (gradlew).
+### 🔧 Technologies
+
+
+**Languages:** ![Java: ](https://img.shields.io/badge/Java--blue)
+![Gradle: ](https://img.shields.io/badge/Gradle--blue) ![Shell: ](https://img.shields.io/badge/Shell--blue)
 
 ---
 
-## Navigation
+## 📑 Documentation Sections
 
-**↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [src/](./src//README.md)
+### [src](./src/README.md)
+Top-level source directory that organizes the module's primary deliverable source artifacts and test sources for build and runtime.
+
+
+The src directory is the container for the module's source trees and testing sources.
 
 ---
 
-*Generated by Woden Docbot*
+## 📊 Documentation Statistics
+
+- **Files Documented**: 41
+- **Directories**: 11
+- **Coverage**: 100%
+- **Eligible Source Files**: 32
+- **Last Updated**: 2026-12-24
+
+---
+
+## 🧭 How to Navigate
+
+> ℹ️ **INFO**
+> Each directory has its own README.md with detailed information about that section. Use the breadcrumb navigation at the top of each page to navigate back to parent directories.
+
+### Navigation Features
+
+- **Breadcrumbs** - At the top of each page, showing your current location
+- **Directory READMEs** - Each folder has a comprehensive overview
+- **File Documentation** - Click through to individual file documentation
+- **Search** - Use GitHub's search or your IDE's search functionality
+
+---
+
+## 🤖 About Woden DocBot
+
+This documentation is automatically generated and kept up-to-date by Woden DocBot, an AI-powered documentation assistant. DocBot analyzes code on every pull request and updates documentation to reflect changes.
+
+### Features
+
+- **Automatic Updates** - Documentation updates on every PR
+- **Comprehensive Coverage** - Files, functions, classes, and directories
+- **Smart Navigation** - Breadcrumbs, related files, and parent links
+- **AI-Powered** - Uses Azure GPT models for intelligent documentation generation
+
+---
+
+*Generated by Woden DocBot for chongnao-jihua*
