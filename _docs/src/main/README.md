@@ -4,7 +4,7 @@
 
 # 📁 main
 
-> **Purpose:** Holds the mod's primary source roots: the top-level Java package source tree and runtime resources used by the mod project.
+> **Purpose:** Top-level build source directory that organizes the project's Java source tree and non-code resources used by the build and runtime.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -14,20 +14,21 @@
 
 - [Overview](#overview)
 - [Subdirectories](#subdirectories)
+- [Dependencies](#dependencies)
 - [Architecture Notes](#architecture-notes)
 
 ---
 
 ## Overview
 
-This directory is the central source root for the mod project and is organized to separate compiled Java sources from non-code resources. At the root level there are no individual Java source files; instead this directory contains subdirectories that host the actual implementation and assets. The java/ subdirectory is the top-level Java source directory and, as documented, contains the package root directory (com/) which houses the mod's packages and classes. Additionally, a resources subdirectory is present at this level to hold runtime assets and configuration used by the mod.
+This directory serves as the src/main root for the project and primarily organizes source and resource inputs for the build. At the root level there are no documented source files included in the provided context; instead the directory groups content into subdirectories that hold the actual assets used by the project. The documented java/ subdirectory is the root of the Java source tree and contains the top-level package hierarchy, while an additional resources subdirectory (listed but not documented here) holds non-code assets required at runtime or build time.
 
-Together, the java/ and resources directories form the complete source inputs for building the mod: java/ provides the package hierarchy and Java source code (the compile-time inputs), while resources provides non-code files packaged alongside the compiled classes. Developers should navigate into java/ to find and edit implementation code inside the package root (for example the com/ package root referenced in the java/ description) and into resources/ to add or modify assets. This directory functions as the main entry point for source editing within the larger project structure and is intended to be consumed by the build system that compiles Java sources and packages resources.
+The java/ subdirectory contains the project's package hierarchy and specifically includes the chongnaojihua subpackage which implements the Fabric mod entry point and item registration; it is the location where mod initialization and item registration code lives. The resources subdirectory (present but not described in detail in the provided context) is where configuration files, assets, or other resource files that accompany the Java code are kept. Together, these subdirectories separate compiled source code from non-code resources and form the inputs the build system will compile and package for the final artifact.
 
 
 ### File Organization
 
-Source code and assets are separated into subdirectories: java/ is the top-level Java source root containing the package root (com/), and resources/ holds non-code assets. There are no loose source files at this directory's root; all work is organized under these subdirectories.
+Content is organized into language- and purpose-specific subdirectories rather than flat files at the root. The java/ directory is the root of the Java package hierarchy (no top-level Java files are present at src/main itself). A resources subdirectory is present to hold non-code assets used by the Java code and the build.
 
 ## 📂 Subdirectories
 
@@ -35,7 +36,7 @@ This directory contains the following subdirectories:
 
 ### [📁 java](./java/README.md)
 
-**Purpose:** Top-level Java source directory that holds the mod's package hierarchy and serves as the root for all Java packages and classes in the mod project.
+**Purpose:** Holds the project's Java source tree root, organizing the package hierarchy and containing the chongnaojihua subpackage that implements the Fabric mod entry point and item registration.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
@@ -43,14 +44,24 @@ This directory contains the following subdirectories:
 
 ### [📁 resources](./resources/README.md)
 
-**Purpose:** Contains runtime assets and configuration files used by the mod (non-code resources packaged with the build).
+**Purpose:** Contains non-code assets and build/runtime resources used by the project (configuration, assets, etc.).
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
+## Dependencies
+
+### Internal Dependencies
+
+| Dependency | Usage |
+| --- | --- |
+| [java/](../java/.md) | Contains the project's Java source and package hierarchy; primary code dependency for compilation. |
+| [resources/](../resources/.md) | Holds non-code assets that the Java code expects at runtime or that must be packaged into the artifact. |
+
 ## Architecture Notes
 
-- Separation of concerns: Java source files are kept under java/ while non-code assets live in resources/ to allow build systems to treat them differently.
+- Source and resources are separated into language- and purpose-specific subdirectories (java/ for code, resources/ for assets) to keep compilation inputs clear.
+- The java/ subtree follows a package-hierarchy layout; the chongnaojihua subpackage within it contains the Fabric mod entry point and item registration responsibilities.
 
 ---
 
