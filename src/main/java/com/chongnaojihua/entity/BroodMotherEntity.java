@@ -1,6 +1,10 @@
 package com.chongnaojihua.entity;
 
+import com.chongnaojihua.brain.BrainSnapshot;
+import com.chongnaojihua.brain.MotherBrainThread;
+import com.chongnaojihua.brain.SensoryFrameEncoder;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
@@ -17,6 +21,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class BroodMotherEntity extends AnimalEntity {
     private int eggCooldown = 400;
+    private final MotherBrainThread motherBrain = new MotherBrainThread();
+    private int sensoryFrameCooldown;
 
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
@@ -38,6 +44,11 @@ public class BroodMotherEntity extends AnimalEntity {
     @Override
     public void tick() {
         super.tick();
+        if (!this.getWorld().isClient && --sensoryFrameCooldown <= 0) {
+            sensoryFrameCooldown = 20;
+            ServerWorld serverWorld = (ServerWorld) this.getWorld();
+            motherBrain.offer(SensoryFrameEncoder.encode(serverWorld, this));
+        }
         if (!this.getWorld().isClient && --eggCooldown <= 0) {
             eggCooldown = 600 + this.getRandom().nextInt(400);
             CocoonEntity cocoon = ModEntities.COCOON.create((ServerWorld) this.getWorld());
@@ -53,6 +64,16 @@ public class BroodMotherEntity extends AnimalEntity {
                 this.getWorld().spawnEntity(cocoon);
             }
         }
+    }
+
+    public BrainSnapshot getBrainSnapshot() {
+        return motherBrain.readSnapshot();
+    }
+
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        motherBrain.close();
+        super.remove(reason);
     }
 
     @Override
