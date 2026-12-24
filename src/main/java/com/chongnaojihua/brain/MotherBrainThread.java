@@ -116,7 +116,7 @@ public final class MotherBrainThread implements AutoCloseable {
                 command,
                 intent,
                 intent.priority(),
-                System.currentMillis()
+                System.currentTimeMillis()
         );
     }
 
