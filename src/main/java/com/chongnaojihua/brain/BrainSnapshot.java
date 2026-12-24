@@ -13,7 +13,7 @@ public record BrainSnapshot(
                 MotorCommand.idle(),
                 Intent.idle(tick),
                 0.0f,
-                System.currentMillis()
+                System.currentTimeMillis()
         );
     }
 }
