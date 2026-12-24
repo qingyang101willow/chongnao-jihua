@@ -4,7 +4,7 @@
 
 # 📁 java
 
-> **Purpose:** Holds the Java source root for the mod; serves as the package root where top-level Java packages (such as com.chongnaojihua) reside and organize the mod's runtime classes.
+> **Purpose:** Houses the project's Java source root and package hierarchy for the Fabric mod implementation, serving as the root for all Java packages under the com namespace.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -21,14 +21,14 @@
 
 ## Overview
 
-This directory is the Java source root for the mod and does not contain Java source files directly at its root. Instead, it contains the top-level package directory structure (notably the 'com' directory) which in turn holds the actual package folders and Java sources for the mod. At this level you will find the package roots that group the mod's runtime implementation and registration code rather than standalone classes in the src/main/java root.
+This directory is the Java source root (src/main/java) for the project and currently contains no direct Java source files at the root level. Its primary role is to host the package hierarchy that implements the Fabric-based mod's core Java logic. At this level there are no files to inspect; navigation proceeds into the package subdirectories to find implementation classes and the mod entry point.
 
-The provided 'com' subdirectory is described as containing the 'chongnaojihua' package which implements the Fabric mod entry point and centralized item registration. In practice that means the concrete entry point classes (for example, ModMain.java and related runtime classes) live under com/chongnaojihua inside this tree. This directory plays the role of the organized Java package root that the build system and IDE expect: it groups all Java packages for the mod and provides the namespace hierarchy under which the mod's core runtime classes are implemented.
+The main subdirectory present is com/, which is the top-level Java package namespace for the project. The com/ package is described as containing subpackages that implement the Fabric mod's core logic; specifically, the provided subpackage root chongnaojihua (within com/) is noted to contain two primary Java source files, including ModMain.java which defines the Fabric mod entry point and centralized item registration. Together, the java root and its com/ subtree form the source organization for the mod code: the root provides the standard Maven/Gradle Java source layout and the com package contains the project's actual implementation classes used at runtime by the Fabric mod loader.
 
 
 ### File Organization
 
-Source files are organized by Java package hierarchy under this root. The root contains package directories (e.g., com/) rather than individual Java files, so developers navigate into the package folders (such as com/chongnaojihua) to find the runtime entry point and registration classes.
+This directory follows the standard Java source root layout: package directories are placed under src/main/java. There are no files at this root level; code is organized under the com/ package subtree which groups the mod's implementation into Java packages. Developers should navigate into com/ and its subpackages (for example chongnaojihua) to find entry points and feature implementations.
 
 ## 📂 Subdirectories
 
@@ -36,7 +36,7 @@ This directory contains the following subdirectories:
 
 ### [📁 com](./com/README.md)
 
-**Purpose:** Holds top-level Java packages for the mod; contains the 'chongnaojihua' package which implements the Fabric mod entry point and centralized item registration.
+**Purpose:** Top-level Java package directory that groups the mod's Java packages, including the main Fabric mod package which contains the mod entry point and centralized item registration.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
@@ -47,18 +47,18 @@ This directory contains the following subdirectories:
 
 | Dependency | Usage |
 | --- | --- |
-| `Fabric (mentioned in package description)` | The chongnaojihua package is described as implementing the Fabric mod entry point; Fabric APIs are used by those classes (details live inside the package). |
+| `Fabric (mod loader)` | The subpackage description explicitly references a Fabric-based mod; code under com/ (including ModMain.java) is implemented to run on the Fabric mod loader. |
 
 ### Internal Dependencies
 
 | Dependency | Usage |
 | --- | --- |
-| [com.chongnaojihua package](../com/chongnaojihua package.md) | Contains the mod's entry point and runtime classes that this Java root exposes as the package structure. |
+| `com package subtree` | Contains the project's Java implementation classes and the mod entry point; this directory depends on those internal packages for application logic. |
 
 ## Architecture Notes
 
-- This directory is organized as a Java package root: it contains package directories (e.g., com/) rather than standalone source files at the root.
-- The actual mod entry point and registration logic live inside the package tree (com/chongnaojihua), keeping initialization and registration centralized within that package.
+- The repository uses the standard Java src/main/java layout with a hierarchical package organization under the com namespace.
+- The Fabric mod entry point is centralized (ModMain.java) within the package subtree, implying initialization and registration are managed from a single class.
 
 ---
 

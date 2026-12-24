@@ -2,7 +2,7 @@
 
 Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
 
-![Files Documented: 41](https://img.shields.io/badge/Files_Documented-41-blue) ![Coverage: 100%](https://img.shields.io/badge/Coverage-100%-green) ![Last Updated: 2026-12-24](https://img.shields.io/badge/Last_Updated-2026--12--24-gray)
+![Files Documented: 39](https://img.shields.io/badge/Files_Documented-39-blue) ![Coverage: 100%](https://img.shields.io/badge/Coverage-100%-green) ![Last Updated: 2026-12-24](https://img.shields.io/badge/Last_Updated-2026--12--24-gray)
 
 ## 🔗 Quick Links
 
@@ -11,79 +11,28 @@ Welcome to the complete documentation for this repository. This documentation is
 
 ---
 
-> A Fabric mod that implements a hive-mind AI system for Minecraft, organized as a Java project with Gradle build and supporting resources.
+## Overview
 
+A Fabric mod implementing a hive mind AI system for Minecraft - 虫巢计划
 
-
-## 📖 Overview
-
-chongnao-jihua is a Fabric mod project implementing a hive-mind AI system for Minecraft (虫巢计划). The repository hosts Java source code and runtime resources for the mod and includes a test tree for development verification.
-
-The source layout follows a standard Java module structure: production code and assets live under src/main (with Java sources and resources), while test artifacts are under src/test. The project is built with Gradle and contains shell artifacts detected in the tree for scripting or wrappers.
-
-
-### 🧩 Key Components
-
-| Component | Purpose | Technologies |
-| --- | --- | --- |
-| **src** | Top-level source container organizing the module's production and test trees used by the build and runtime. | `Java`, `Gradle` |
-| **src/main** | Holds the module's deliverable inputs: compiled Java sources and runtime resources that form the mod. | `Java` |
-| **src/main/java** | Primary Java source root for the mod's implementation code. | `Java` |
-| **src/main/resources** | Runtime resources and assets packaged with the mod (configuration, data, and other non-code files). | `Java` |
-| **src/test** | Test sources and fixtures used to validate the mod's behavior during development. | `Java` |
-
-
-
-
-**Component Architecture:**
-
-```mermaid
-graph TD
-    C0[src]
-    C1[src/main]
-    C2[src/main/java]
-    C3[src/main/resources]
-    C4[src/test]
-    C0 --> C1
-    C1 --> C2
-    C2 --> C3
-```
-
-### 🏗️ Architecture
-
-Standard Java project layout: src contains main (java + resources) for the mod and test for verification; Gradle drives the build and shell scripts may be present for tooling.
-
-### 💡 Use Cases
-
-- ✦ Implementing and packaging a Fabric-based hive-mind AI mod for Minecraft
-- ✦ Developing and testing the mod's Java code and resources using a Gradle build
-
-
-
-### 🔧 Technologies
-
-
-**Languages:** ![Java: ](https://img.shields.io/badge/Java--blue)
-![Gradle: ](https://img.shields.io/badge/Gradle--blue) ![Shell: ](https://img.shields.io/badge/Shell--blue)
-
----
+**Languages and tools:** Gradle, Java, Shell
 
 ## 📑 Documentation Sections
 
 ### [src](./src/README.md)
-Top-level source directory that organizes the module's primary deliverable source artifacts and test sources for build and runtime.
+Top-level source directory that organizes the project's runtime source roots and related test sources for the mod and its assets.
 
 
-The src directory is the container for the module's source trees and testing sources.
+The src directory serves as the container for the project's primary runtime and test source trees.
 
 ---
 
 ## 📊 Documentation Statistics
 
-- **Files Documented**: 41
-- **Directories**: 11
+- **Files Documented**: 39
+- **Directories**: 10
 - **Coverage**: 100%
-- **Eligible Source Files**: 32
+- **Eligible Source Files**: 31
 - **Last Updated**: 2026-12-24
 
 ---

@@ -4,7 +4,7 @@
 
 # 📁 com
 
-> **Purpose:** Holds top-level Java packages for the mod; contains the 'chongnaojihua' package which implements the Fabric mod entry point and centralized item registration.
+> **Purpose:** Top-level Java package directory that groups the mod's Java packages, including the main Fabric mod package which contains the mod entry point and centralized item registration.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -21,14 +21,14 @@
 
 ## Overview
 
-This directory is the Java package root for the mod's source code. There are no Java source files directly at this level; instead, it contains the package folder 'chongnaojihua' which houses the mod's core runtime classes. At the root of that package are two primary Java sources: ModMain.java, which defines the Fabric-based mod entry point and the MOD_ID "chongnaojihua", and ModItems.java, which centralizes declaration and registration of the mod's items.
+This directory is the Java package root for the project's com namespace. It contains subpackages that implement the Fabric-based mod's core Java logic. At the provided subpackage root chongnaojihua there are two primary Java source files: ModMain.java, which defines the mod entry point for a Fabric-based Minecraft mod identified by MOD_ID "chongnaojihua", and ModItems.java, which centralizes declaration and registration of the mod's items. These files form the initialization surface for the mod and coordinate item registration and other bootstrap behaviors.
 
-The chongnaojihua package additionally contains subpackages (not listed here in detail) that define blocks, client initialization, and entities for the Fabric-based mod. Together, the root-level package files (ModMain and ModItems) and the package subcomponents initialize the mod at runtime, register items, and connect client- and server-side components. This directory acts as the starting point for navigating the mod implementation and is the logical place to find the mod's global initialization and item registration code within the larger project structure.
+The chongnaojihua subpackage also holds additional packages (not listed at this directory level) that define blocks, client initialization, and entities for the Fabric-based mod. Together, the root-level mod entry point and item registry class at chongnaojihua/ provide the starting points developers should read to understand how the mod starts, how items are declared and registered, and where to extend behavior for blocks, client setup, and entities. This directory therefore serves as the entry and organizational point for Java code implementing the mod's runtime behavior within the larger project.
 
 
 ### File Organization
 
-This directory is organized as a Java package root: no files at this level, with core code placed in the subpackage 'chongnaojihua'. The package groups the mod entry point and centralized item registration at the package root, with additional concerns (blocks, client init, entities) organized into further subpackages beneath it.
+Java package-root organization: this directory contains subpackages by feature/namespace. The primary package chongnaojihua contains the mod entry point and centralized item registration classes; additional feature packages for blocks, client init, and entities are nested under that package. This keeps entry/registration code co-located with related feature packages.
 
 ## 📂 Subdirectories
 
@@ -36,7 +36,7 @@ This directory contains the following subdirectories:
 
 ### [📁 chongnaojihua](./chongnaojihua/README.md)
 
-**Purpose:** Holds the mod's core Java entry point (ModMain.java), centralized item registration (ModItems.java), and further packages for blocks, client initialization, and entities for the Fabric mod.
+**Purpose:** Holds the Fabric mod's core Java entry point and centralized item registration code, plus packages that define blocks, client initialization, and entities.
 
 ![Files: 2](https://img.shields.io/badge/Files-2-blue)
 
@@ -47,12 +47,12 @@ This directory contains the following subdirectories:
 
 | Dependency | Usage |
 | --- | --- |
-| `Fabric (Fabric API / Fabric loader)` | Provides the mod runtime and lifecycle hooks referenced by ModMain.java for a Fabric-based Minecraft mod. |
+| `Fabric (Fabric modloader APIs)` | Used by the mod entry point and registration classes (ModMain.java and ModItems.java) to integrate the mod with the Minecraft/Fabric lifecycle and perform item registration. |
 
 ## Architecture Notes
 
-- The package places the mod entry point and centralized item registration at the package root, with feature-specific code organized into deeper subpackages (blocks, client init, entities).
-- ModMain.java acts as the single mod entry point (by MOD_ID) while ModItems.java centralizes item definitions and registration, promoting a clear initialization sequence.
+- The package groups a Fabric mod's entry point and centralized item registration in a dedicated package (chongnaojihua), keeping bootstrap and registration logic together for easier discovery and modification.
+- Feature implementations (blocks, client init, entities) are placed in child packages under the main mod package so the entry/registration surface can reference them without scattering initialization logic across unrelated packages.
 
 ---
 

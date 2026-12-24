@@ -72,14 +72,16 @@ public final class ModMain implements ModInitializer {
                                         totalSaturation += mother.getSaturationSystem().getSaturation();
                                         totalTasks += mother.getTaskManager().size();
                                     }
+                                    final float finalTotalSaturation = totalSaturation;
+                                    final int finalTotalTasks = totalTasks;
                                     source.sendFeedback(() -> Text.literal(
                                             "虫族生态状态: 母虫=" + mothers
                                                     + " 指挥虫=" + masters
                                                     + "/4 狩猎虫=" + hunters
                                                     + " 工虫=" + carriers
                                                     + " 虫卵=" + cocoons
-                                                    + " 饱食度=" + String.format(java.util.Locale.ROOT, "%.1f", totalSaturation)
-                                                    + " 活跃任务=" + totalTasks),
+                                                    + " 饱食度=" + String.format(java.util.Locale.ROOT, "%.1f", finalTotalSaturation)
+                                                    + " 活跃任务=" + finalTotalTasks),
                                             false);
                                     return 1;
                                 }))));

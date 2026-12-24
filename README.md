@@ -38,3 +38,8 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew build
 ## 构建产物
 
 构建成功后，JAR 文件可在 Actions Artifacts 中下载。
+
+## 开发文档
+
+- [模组开发关键设定提取](docs/虫巢计划_模组开发关键设定提取.md)
+- [第一阶段代码级实现计划](docs/虫巢计划_第一阶段代码级实现计划.md)
