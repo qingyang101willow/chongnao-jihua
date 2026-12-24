@@ -4,7 +4,7 @@
 
 # 📁 main
 
-> **Purpose:** Holds the mod's primary source roots: the top-level Java package source tree and runtime resources used by the mod project.
+> **Purpose:** Holds the project's main source roots for code and resources, serving as the top-level runtime source layout for the mod and related assets.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -14,20 +14,21 @@
 
 - [Overview](#overview)
 - [Subdirectories](#subdirectories)
+- [Dependencies](#dependencies)
 - [Architecture Notes](#architecture-notes)
 
 ---
 
 ## Overview
 
-This directory is the central source root for the mod project and is organized to separate compiled Java sources from non-code resources. At the root level there are no individual Java source files; instead this directory contains subdirectories that host the actual implementation and assets. The java/ subdirectory is the top-level Java source directory and, as documented, contains the package root directory (com/) which houses the mod's packages and classes. Additionally, a resources subdirectory is present at this level to hold runtime assets and configuration used by the mod.
+This directory organizes the project's primary runtime source roots. At the root level there are no direct source files documented; instead this directory acts as a container for language- and build-specific source trees. The documented java/ subdirectory serves as the Java source root for the Fabric mod implementation and is intended to host the package hierarchy under the com namespace. The java/ folder currently contains no direct files at its root level; its role is to provide the canonical src/main/java layout where all Java package folders and source files will live.
 
-Together, the java/ and resources directories form the complete source inputs for building the mod: java/ provides the package hierarchy and Java source code (the compile-time inputs), while resources provides non-code files packaged alongside the compiled classes. Developers should navigate into java/ to find and edit implementation code inside the package root (for example the com/ package root referenced in the java/ description) and into resources/ to add or modify assets. This directory functions as the main entry point for source editing within the larger project structure and is intended to be consumed by the build system that compiles Java sources and packages resources.
+In addition to the documented java/ subdirectory, there is a resources subdirectory present in this directory that is noted but not yet documented. Together, the java/ source root and the resources tree form the canonical layout for code and non-code assets (Java sources under src/main/java and runtime assets under src/main/resources). This directory therefore plays the organizational role in the larger system of separating compiled Java sources from packaged resource data so build tools and IDEs can discover and compile or package them appropriately.
 
 
 ### File Organization
 
-Source code and assets are separated into subdirectories: java/ is the top-level Java source root containing the package root (com/), and resources/ holds non-code assets. There are no loose source files at this directory's root; all work is organized under these subdirectories.
+This directory follows a hierarchical source-root layout: language-specific code is placed under java/ (the src/main/java source root) and runtime assets are expected under a resources/ tree (present but not documented). The java/ folder is intended to contain the package hierarchy for the Fabric mod under the com namespace rather than files at the immediate src/main level.
 
 ## 📂 Subdirectories
 
@@ -35,29 +36,30 @@ This directory contains the following subdirectories:
 
 ### [📁 java](./java/README.md)
 
-**Purpose:** Top-level Java source directory that holds the mod's package hierarchy and serves as the root for all Java packages and classes in the mod project.
+**Purpose:** Houses the project's Java source root and package hierarchy for the Fabric mod implementation, serving as the root for all Java packages under the com namespace.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
+## Dependencies
 
-### [📁 resources](./resources/README.md)
+### External Dependencies
 
-**Purpose:** Contains runtime assets and configuration files used by the mod (non-code resources packaged with the build).
+| Dependency | Usage |
+| --- | --- |
+| `Fabric (mod implementation)` | The java/ source root is intended to host the Fabric-based mod implementation; Fabric is the runtime/modding framework referenced in the java/ purpose. |
 
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
-
----
 ## Architecture Notes
 
-- Separation of concerns: Java source files are kept under java/ while non-code assets live in resources/ to allow build systems to treat them differently.
+- This directory separates code (java/) from non-code assets (resources/) using conventional source-root layout to allow build tools and IDEs to locate and compile sources and bundle resources.
+- The java/ folder is a source-root placeholder for the com namespace package hierarchy and should contain no direct project logic at the src/main level; all Java sources belong inside package directories beneath it.
 
 ---
 
 ## Navigation
 
 **↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [java](./java/README.md) • [resources](./resources/README.md)
+**🔗 Related:** [java](./java/README.md)
 
 ---
 
