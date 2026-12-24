@@ -21,7 +21,7 @@
 # 📁 agent
 
 > **Purpose:** Houses agent-related Java classes that decide agent engagement and handle task completion behavior for sub-agents and related agent components.
-> 
+>
 
 ![Organization: Feature Based](https://img.shields.io/badge/Organization-Feature_Based-blue)
 
