@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Top-level source root that contains the project's main source roots and resource assets used at build and runtime for the mod implementation.
+> **Purpose:** Top-level source directory that organizes the module's primary deliverable source artifacts and test sources for build and runtime.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory serves as the container for the project's main source roots and resource assets. At the repository root level there are no direct source files; instead this directory holds subdirectories that organize the mod's Java package hierarchy and accompanying resources used during build and runtime. The information provided shows that code and assets are kept under a dedicated subdirectory rather than at src's root.
+The src directory is the container for the module's source trees and testing sources. At this level the important deliverables are organized into subdirectories rather than individual root-level source files. The provided documentation indicates a main/ subdirectory that hosts the primary source tree roots for the module — specifically a Java source root and a resources directory used by the module at build and runtime. This means compile-time Java sources and runtime resources are intentionally grouped under src/main to reflect the module's deliverable layout.
 
-Currently the primary subdirectory is main/, which functions as the source root for the mod implementation and resource assets. The main/ directory contains further organized containers (for example a documented java/ source root and resource folders) that separate Java sources from runtime assets. Together src and its main/ subdirectory form the canonical location for implementation and resources that the build process will consume, with src acting as the top-level grouping for those roots.
+In addition to main/, there is a test subdirectory present in this directory (documented but not yet described). Together, these subdirectories form the canonical structure for separating production sources and resources (under main/) from test code and fixtures (under test/). The organization enables build tools and developers to find Java source files under src/main/java and resource files under src/main/resources, while test artifacts are located under src/test. This directory therefore serves as the primary entry point for developers working on the module's code and for build systems that assemble and package the module.
 
 
 ### File Organization
 
-This directory uses a hierarchical organization where src is a top-level container and actual source roots and assets live in subdirectories (notably main/). There are no files at src's root; instead main/ provides the organized source and resource sub-roots such as the documented java/ source root and accompanying asset folders.
+Sources are organized into subdirectories (not flat at root). The main/ subdirectory contains two important children (java/ and resources/) that separate Java source code from runtime resources. Tests are placed under the test/ subdirectory. This hierarchical layout keeps deliverable code and test code separated and aligned with common build/tool expectations.
 
 ## 📂 Subdirectories
 
@@ -35,22 +35,29 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Holds the project's main source roots: the Java package hierarchy for the mod implementation and accompanying resource assets used at build/runtime.
+**Purpose:** Hosts the primary source tree roots for the module: the Java source root and the resources directory used by the mod at build/runtime.
+
+![Files: 0](https://img.shields.io/badge/Files-0-blue)
+
+---
+
+### [📁 test](./test/README.md)
+
+**Purpose:** Contains test sources and related test resources for the module (specific contents not documented here).
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- src is a top-level container with no direct source files; actual implementation and assets are organized inside subdirectories such as main/.
-- main/ is designated as the project's source root and groups Java sources (documented java/) and runtime assets together.
+- The directory follows a hierarchical separation of production sources (src/main) and test sources (src/test), with production sources further split into java/ and resources/ roots as referenced in the main/ description.
 
 ---
 
 ## Navigation
 
 **↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [main](./main/README.md)
+**🔗 Related:** [main](./main/README.md) • [test](./test/README.md)
 
 ---
 
