@@ -121,6 +121,73 @@
       "model": "gpt-5-mini",
       "source_sha": "4f2ad62591f305f29b7ed5760ce3a45e47bef5fb"
     },
+    "src/main/java/com/chongnaojihua/agent/SubAgent.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/agent/SubAgent.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 14,
+            "line_start": 8,
+            "name": "canHandle",
+            "qualified_name": "canHandle",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determines whether this SubAgent is able to handle the provided Intent. It checks the given Intent and returns an indication of whether this agent can process or respond to it.\n",
+              "returns_summary": "Returns a boolean indicating whether the SubAgent can handle the supplied Intent (true if it can handle it, false otherwise)."
+            },
+            "signature": "def canHandle(Intent intent):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 14,
+            "line_start": 12,
+            "name": "onTaskComplete",
+            "qualified_name": "onTaskComplete",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Called when a Task has completed, this method performs the agent's post-completion handling for that task. Typical responsibilities include updating internal state about the finished task, triggering any follow-up actions or notifications, and cleaning up resources associated with the task.\n",
+              "returns_summary": null
+            },
+            "signature": "def onTaskComplete(Task task):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Evaluate whether the sub-agent can handle a provided Intent, with the intent parameter represented as an Optional to allow for absent values.",
+            "Execute follow-up behavior when a task completes, accepting an Optional Intent to indicate context for the completion handling."
+          ],
+          "notable_patterns": [
+            "Uses java.util.Optional to represent optional Intent parameters",
+            "Depends on a domain-specific Intent type from com.chongnaojihua.brain",
+            "Exposes functionality as module-level (static/top-level) functions rather than instance methods"
+          ],
+          "summary": "This Java source file defines two module-level functions that coordinate whether a sub-agent should engage with a given intent and how it responds when a task finishes. The functions reference an Intent type from the com.chongnaojihua.brain package and use java.util.Optional to express the possible absence of an intent. Together they provide the minimal public surface for deciding if the sub-agent can handle an incoming intent and for performing any follow-up when a task completes.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 750,
+        "tokens_output": 650
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-24T10:53:15Z",
+      "model": "gpt-5-mini",
+      "source_sha": "1f7c56736179f9400f1200efe70322a8e46f9b1a"
+    },
     "src/main/java/com/chongnaojihua/agent/Task.java": {
       "description": {
         "classes": [],
@@ -2444,6 +2511,190 @@
       "generated_at": "2026-12-24T10:42:17Z",
       "model": "gpt-5-mini",
       "source_sha": "95b619f12e409186bf3104d44fbb632e6bef9372"
+    },
+    "src/test/java/com/chongnaojihua/system/SystemSmokeTest.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/test/java/com/chongnaojihua/system/SystemSmokeTest.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 5,
+            "line_start": 4,
+            "name": "SystemSmokeTest",
+            "qualified_name": "SystemSmokeTest",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Runs a lightweight smoke test for the system to verify basic functionality and that critical components start and respond as expected. It serves as a quick acceptance check to catch obvious failures early in the test cycle.\n",
+              "returns_summary": null
+            },
+            "signature": "def SystemSmokeTest():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 12,
+            "line_start": 7,
+            "name": "main",
+            "qualified_name": "main",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Acts as the Java application entry point for the SystemSmokeTest class, invoked to run the smoke test suite or related test logic contained in this test file. It receives any command-line arguments and uses them as needed to control test execution or configuration.\n",
+              "returns_summary": null
+            },
+            "signature": "def main(String[] args):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 19,
+            "line_start": 14,
+            "name": "testEggCosts",
+            "qualified_name": "testEggCosts",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "A unit/integration test method that verifies behavior related to 'egg costs' within the SystemSmokeTest suite. It exercises and asserts expected outcomes for cost calculations or handling of egg-related charges in the system under test.\n",
+              "returns_summary": null
+            },
+            "signature": "def testEggCosts():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 33,
+            "line_start": 21,
+            "name": "testSaturationConsumption",
+            "qualified_name": "testSaturationConsumption",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This is a unit test that verifies the system's behavior under saturation consumption conditions. It exercises relevant code paths to ensure the application handles maximum or saturated consumption scenarios correctly, likely asserting expected results or state changes.\n",
+              "returns_summary": null
+            },
+            "signature": "def testSaturationConsumption():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 46,
+            "line_start": 35,
+            "name": "testRelationAndCustomFactors",
+            "qualified_name": "testRelationAndCustomFactors",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This is a test method that verifies behavior related to relationships and custom factors in the system. It likely exercises functionality that ensures relations are handled correctly and that any custom factor logic is applied as expected within the SystemSmokeTest suite.\n",
+              "returns_summary": null
+            },
+            "signature": "def testRelationAndCustomFactors():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 52,
+            "line_start": 48,
+            "name": "assertTrue",
+            "qualified_name": "assertTrue",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Verifies that the provided boolean condition is true; if the condition is false, the function fails the test and reports the given message (typically by throwing an assertion error).\n",
+              "returns_summary": null
+            },
+            "signature": "def assertTrue(boolean condition, String message):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 58,
+            "line_start": 54,
+            "name": "assertEquals",
+            "qualified_name": "assertEquals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Compares two floating-point values and signals a test failure if they are not equal. When the expected and actual floats differ, it reports the provided message to explain the assertion failure.\n",
+              "returns_summary": null
+            },
+            "signature": "def assertEquals(float expected, float actual, String message):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 64,
+            "line_start": 60,
+            "name": "assertEquals",
+            "qualified_name": "assertEquals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks that the provided expected and actual objects are equal and signals a test failure if they are not. When the values differ, it reports the supplied message to indicate the reason for the assertion failure.\n",
+              "returns_summary": "Does not return a value; instead it throws an assertion failure (typically an AssertionError) when expected and actual are not equal, using the provided message."
+            },
+            "signature": "def assertEquals(Object expected, Object actual, String message):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a runnable entry point (main) to execute the smoke tests in this file.",
+            "Verify egg cost calculation logic via the testEggCosts function.",
+            "Validate saturation consumption behavior through testSaturationConsumption.",
+            "Check relation handling and custom factor computations with testRelationAndCustomFactors.",
+            "Offer simple assertion helpers (assertTrue and assertEquals) to perform test validations."
+          ],
+          "notable_patterns": [
+            "Contains a small, self-contained test suite with multiple test functions.",
+            "Exposes a main function to enable direct execution of tests.",
+            "Uses simple assertion helper functions (assertTrue, assertEquals) for validations."
+          ],
+          "summary": "This source file defines a small test suite named SystemSmokeTest containing a main entry point and several test functions that validate parts of the system behavior. The file includes dedicated tests for egg cost calculations (testEggCosts), saturation consumption behavior (testSaturationConsumption), and relationship and custom factor handling (testRelationAndCustomFactors). The suite also supplies basic assertion helpers (assertTrue and assertEquals) used to perform checks within the tests.\n\nThe main function allows the test suite to be executed directly, invoking the contained test functions and reporting pass/fail conditions through the provided assertion helpers. Overall, the file is organized around a set of focused smoke/integration checks that exercise specific computational behaviors and comparisons in the system domain under test.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1867,
+        "tokens_output": 1672
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-24T10:48:25Z",
+      "model": "gpt-5-mini",
+      "source_sha": "35ac38b0bb8454098e4fe935be78c660786d682b"
     }
   },
   "schema_version": "1.0.0"
