@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Top-level source directory that organizes the project's runtime source roots and related test sources for the mod and its assets.
+> **Purpose:** Source root for the mod implementation containing the primary runtime source tree and companion test sources used by the Fabric-based mod implementation.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory serves as the container for the project's primary runtime and test source trees. At the repository root level there are no documented standalone source files; instead this directory groups language- and build-specific source layouts that the build system and developers use as the top-level runtime source layout for the mod and its assets.
+The src directory is the primary source root for the mod implementation. At the filesystem level it contains a main/ subdirectory that holds the runtime source tree: the java/ package root and the top-level package hierarchy (com) that implements the Fabric-based mod entry point and core game object registration. Root-level files are not present in the provided listing; the primary code artifacts are organized under subdirectories.
 
-Within src the main subdirectory holds the project's main source roots — the documented java/ subdirectory inside main is the Java source root for the project (serving as the primary runtime code and resource layout). The test subdirectory (listed but not documented here) contains the project's test sources. Together these subdirectories separate runtime implementation (main) from verification and tests (test), making src the primary integration point for source layout used by builds and IDEs.
+In addition to main/, there is a test subdirectory (listed but not documented with individual file counts) intended to hold test code associated with the runtime sources. Together, main/ (runtime sources and resources) and test/ (test sources) form the complete src layout for implementing, registering, and verifying the mod's behavior. This directory plays the role of holding all source code and related companion tests that will be compiled and packaged as part of the mod build pipeline.
 
 
 ### File Organization
 
-The directory is organized as a hierarchical source container: top-level src contains language- and build-specific source trees as subdirectories. main/ is the primary runtime source root (with language-specific roots such as main/java/) and test/ holds test sources. This keeps runtime code and tests separated and aligns with common source-root layouts.
+Sources are organized into subdirectories (not flat at the root). The main/ subdirectory serves as the primary runtime source root containing the java/ package hierarchy and companion resources for the Fabric-based mod. A test/ subdirectory is present for test sources. There are no documented root-level files in the provided listing.
 
 ## 📂 Subdirectories
 
@@ -35,7 +35,7 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Holds the project's main source roots for code and resources, serving as the top-level runtime source layout for the mod and related assets.
+**Purpose:** Holds the primary runtime source tree for the mod: top-level Java package sources and companion resources used by the Fabric-based mod implementation.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
@@ -43,15 +43,14 @@ This directory contains the following subdirectories:
 
 ### [📁 test](./test/README.md)
 
-**Purpose:** []
+**Purpose:** Holds test sources associated with the runtime implementation (listed as present but not documented in detail).
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- src acts as a container for language- and build-specific source trees rather than containing root-level source files itself.
-- Separation of main (runtime) and test (verification) subdirectories enforces a clear boundary between production code and tests.
+- The directory is organized by purpose into subdirectories: main/ for runtime sources and test/ for tests. This keeps implementation code separate from test code and aligns with common source-root layouts for compiled projects.
 
 ---
 
