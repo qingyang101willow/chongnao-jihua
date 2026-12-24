@@ -12,12 +12,14 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class CocoonEntity extends AnimalEntity {
+    private static final int DEFAULT_HATCH_TICKS = 300;
+
     public enum CocoonType {
         MASTER, HUNTER, CARRIER
     }
 
     private CocoonType cocoonType = CocoonType.HUNTER;
-    private int hatchTicks = 300;
+    private int hatchTicks = DEFAULT_HATCH_TICKS;
 
     public CocoonEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
@@ -35,6 +37,14 @@ public class CocoonEntity extends AnimalEntity {
 
     public CocoonType getCocoonType() {
         return cocoonType;
+    }
+
+    public int getHatchTicks() {
+        return hatchTicks;
+    }
+
+    public float getHatchProgress() {
+        return 1.0f - (float) Math.max(hatchTicks, 0) / (float) DEFAULT_HATCH_TICKS;
     }
 
     @Override
@@ -56,6 +66,7 @@ public class CocoonEntity extends AnimalEntity {
             if (nearHive) {
                 hatchTicks -= 3;
             }
+            hatchTicks = Math.max(hatchTicks, 0);
             if (--hatchTicks <= 0) {
                 hatch();
             }
@@ -87,8 +98,12 @@ public class CocoonEntity extends AnimalEntity {
     @Override
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
-        cocoonType = CocoonType.valueOf(nbt.getString("CocoonType"));
-        hatchTicks = nbt.getInt("HatchTicks");
+        try {
+            cocoonType = CocoonType.valueOf(nbt.getString("CocoonType"));
+        } catch (IllegalArgumentException | NullPointerException invalidType) {
+            cocoonType = CocoonType.HUNTER;
+        }
+        hatchTicks = Math.max(0, nbt.getInt("HatchTicks"));
     }
 
     @Override
