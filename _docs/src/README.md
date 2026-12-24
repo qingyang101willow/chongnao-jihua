@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Top-level source root that contains the project's main source roots and resource assets used at build and runtime for the mod implementation.
+> **Purpose:** Top-level source directory that organizes the project's runtime source roots and related test sources for the mod and its assets.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory serves as the container for the project's main source roots and resource assets. At the repository root level there are no direct source files; instead this directory holds subdirectories that organize the mod's Java package hierarchy and accompanying resources used during build and runtime. The information provided shows that code and assets are kept under a dedicated subdirectory rather than at src's root.
+The src directory serves as the container for the project's primary runtime and test source trees. At the repository root level there are no documented standalone source files; instead this directory groups language- and build-specific source layouts that the build system and developers use as the top-level runtime source layout for the mod and its assets.
 
-Currently the primary subdirectory is main/, which functions as the source root for the mod implementation and resource assets. The main/ directory contains further organized containers (for example a documented java/ source root and resource folders) that separate Java sources from runtime assets. Together src and its main/ subdirectory form the canonical location for implementation and resources that the build process will consume, with src acting as the top-level grouping for those roots.
+Within src the main subdirectory holds the project's main source roots — the documented java/ subdirectory inside main is the Java source root for the project (serving as the primary runtime code and resource layout). The test subdirectory (listed but not documented here) contains the project's test sources. Together these subdirectories separate runtime implementation (main) from verification and tests (test), making src the primary integration point for source layout used by builds and IDEs.
 
 
 ### File Organization
 
-This directory uses a hierarchical organization where src is a top-level container and actual source roots and assets live in subdirectories (notably main/). There are no files at src's root; instead main/ provides the organized source and resource sub-roots such as the documented java/ source root and accompanying asset folders.
+The directory is organized as a hierarchical source container: top-level src contains language- and build-specific source trees as subdirectories. main/ is the primary runtime source root (with language-specific roots such as main/java/) and test/ holds test sources. This keeps runtime code and tests separated and aligns with common source-root layouts.
 
 ## 📂 Subdirectories
 
@@ -35,22 +35,30 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Holds the project's main source roots: the Java package hierarchy for the mod implementation and accompanying resource assets used at build/runtime.
+**Purpose:** Holds the project's main source roots for code and resources, serving as the top-level runtime source layout for the mod and related assets.
+
+![Files: 0](https://img.shields.io/badge/Files-0-blue)
+
+---
+
+### [📁 test](./test/README.md)
+
+**Purpose:** []
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- src is a top-level container with no direct source files; actual implementation and assets are organized inside subdirectories such as main/.
-- main/ is designated as the project's source root and groups Java sources (documented java/) and runtime assets together.
+- src acts as a container for language- and build-specific source trees rather than containing root-level source files itself.
+- Separation of main (runtime) and test (verification) subdirectories enforces a clear boundary between production code and tests.
 
 ---
 
 ## Navigation
 
 **↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [main](./main/README.md)
+**🔗 Related:** [main](./main/README.md) • [test](./test/README.md)
 
 ---
 
