@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Top-level source root that organizes the project's build inputs: source code and non-code resources used by the build and runtime.
+> **Purpose:** Top-level source directory that organizes the project's runtime source roots and related test sources for the mod and its assets.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory serves as the central organization point for all source inputs and associated resources that feed the project's build. At the root level there are no documented standalone source files in the provided context; instead the directory primarily groups content into subdirectories that hold the actual assets used by the build. The documented root-level role is to act as the src root and to host subtrees that separate build inputs from test inputs and other resource categories.
+The src directory serves as the container for the project's primary runtime and test source trees. At the repository root level there are no documented standalone source files; instead this directory groups language- and build-specific source layouts that the build system and developers use as the top-level runtime source layout for the mod and its assets.
 
-Within the provided context, src/main is the primary documented subtree: it is described as the top-level build source directory that organizes the project's Java source tree and non-code resources used by the build and runtime. That implies a hierarchical organization where compiled sources and packaged resources are collated under src/main, and other subtrees (for example test) are present in the repository structure but their internal contents were not documented here. Overall, src coordinates these components so build tools and developers can find source files and resources in predictable locations under the project tree.
+Within src the main subdirectory holds the project's main source roots — the documented java/ subdirectory inside main is the Java source root for the project (serving as the primary runtime code and resource layout). The test subdirectory (listed but not documented here) contains the project's test sources. Together these subdirectories separate runtime implementation (main) from verification and tests (test), making src the primary integration point for source layout used by builds and IDEs.
 
 
 ### File Organization
 
-Files and resources are organized into subdirectories (not at the root) with src acting as the root for build inputs. The documented approach groups code and non-code assets under src/main; test inputs are present as a separate subtree. This layout supports separating runtime/build resources from test sources and keeps the repository structured for build tools that expect source roots.
+The directory is organized as a hierarchical source container: top-level src contains language- and build-specific source trees as subdirectories. main/ is the primary runtime source root (with language-specific roots such as main/java/) and test/ holds test sources. This keeps runtime code and tests separated and aligns with common source-root layouts.
 
 ## 📂 Subdirectories
 
@@ -35,22 +35,30 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Top-level build source directory that organizes the project's Java source tree and non-code resources used by the build and runtime.
+**Purpose:** Holds the project's main source roots for code and resources, serving as the top-level runtime source layout for the mod and related assets.
+
+![Files: 0](https://img.shields.io/badge/Files-0-blue)
+
+---
+
+### [📁 test](./test/README.md)
+
+**Purpose:** []
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- The directory follows a hierarchical source-root organization: src is the root and subtrees (for example src/main) contain the actual source code and resources used by the build.
-- Separation between main (build/runtime sources) and test (test inputs) is implied to keep production and test assets distinct.
+- src acts as a container for language- and build-specific source trees rather than containing root-level source files itself.
+- Separation of main (runtime) and test (verification) subdirectories enforces a clear boundary between production code and tests.
 
 ---
 
 ## Navigation
 
 **↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [main](./main/README.md)
+**🔗 Related:** [main](./main/README.md) • [test](./test/README.md)
 
 ---
 

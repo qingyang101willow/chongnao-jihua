@@ -2,7 +2,7 @@
 
 Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
 
-![Files Documented: 1](https://img.shields.io/badge/Files_Documented-1-blue) ![Coverage: 3%](https://img.shields.io/badge/Coverage-3%-orange) ![Last Updated: 2026-12-24](https://img.shields.io/badge/Last_Updated-2026--12--24-gray)
+![Files Documented: 39](https://img.shields.io/badge/Files_Documented-39-blue) ![Coverage: 100%](https://img.shields.io/badge/Coverage-100%-green) ![Last Updated: 2026-12-24](https://img.shields.io/badge/Last_Updated-2026--12--24-gray)
 
 ## 🔗 Quick Links
 
@@ -11,70 +11,28 @@ Welcome to the complete documentation for this repository. This documentation is
 
 ---
 
-> A Fabric mod for Minecraft that implements a hive-mind AI system (虫巢计划), organized as a Java project and built with Gradle.
+## Overview
 
+A Fabric mod implementing a hive mind AI system for Minecraft - 虫巢计划
 
-
-## 📖 Overview
-
-chongnao-jihua is a Fabric-based Minecraft mod implementing a hive-mind AI system (虫巢计划). The repository centers on a Java codebase and accompanying non-code resources organized under a conventional src tree.
-
-The top-level src directory groups the project's build inputs; src/main is the primary build source directory holding the Java source tree and runtime resources that will be compiled and packaged. The project uses Gradle to drive builds and includes shell scripts/tools in the tree for build or developer tasks.
-
-
-### 🧩 Key Components
-
-| Component | Purpose | Technologies |
-| --- | --- | --- |
-| **src** | Top-level source root that organizes all source inputs and non-code resources used by the build and runtime. | `Java`, `Gradle` |
-| **src/main** | Primary build source directory: contains the Java source tree and non-code resources that are compiled and packaged for the mod. | `Java`, `Gradle` |
-
-
-
-
-**Component Architecture:**
-
-```mermaid
-graph TD
-    C0[src]
-    C1[src/main]
-    C0 --> C1
-```
-
-### 🏗️ Architecture
-
-A conventional Java/Gradle project layout: a src root with a src/main subtree containing Java sources and resources; Gradle coordinates compilation and packaging, with shell scripts present for auxiliary tasks.
-
-### 💡 Use Cases
-
-- ✦ A Minecraft Fabric mod implementing a hive-mind AI system
-
-
-
-### 🔧 Technologies
-
-
-**Languages:** ![Java: ](https://img.shields.io/badge/Java--blue)
-![Gradle: ](https://img.shields.io/badge/Gradle--blue) ![Shell: ](https://img.shields.io/badge/Shell--blue)
-
----
+**Languages and tools:** Gradle, Java, Shell
 
 ## 📑 Documentation Sections
 
 ### [src](./src/README.md)
-Top-level source root that organizes the project's build inputs: source code and non-code resources used by the build and runtime.
+Top-level source directory that organizes the project's runtime source roots and related test sources for the mod and its assets.
 
 
-The src directory serves as the central organization point for all source inputs and associated resources that feed the project's build.
+The src directory serves as the container for the project's primary runtime and test source trees.
 
 ---
 
 ## 📊 Documentation Statistics
 
-- **Files Documented**: 1
-- **Directories**: 6
-- **Coverage**: 3%
-- **Eligible Source Files**: 32
+- **Files Documented**: 39
+- **Directories**: 10
+- **Coverage**: 100%
+- **Eligible Source Files**: 31
 - **Last Updated**: 2026-12-24
 
 ---
