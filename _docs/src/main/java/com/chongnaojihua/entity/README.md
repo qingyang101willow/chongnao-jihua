@@ -4,11 +4,11 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua/entity",
-  "directory_hash": "f89e7ab3119e43140c5d9057712bd0d60915b608570a12d803f1f60cf4b19f80",
+  "directory_hash": "23dad732795e967f849a0f7706c9c165fe73216b378ce6da055d40722d69c7e4",
   "file_count": 7,
   "file_hashes": {
     "BroodMasterEntity.java": "7b8d7d564e5a93bd",
-    "BroodMotherEntity.java": "8656c1511e1e5f12",
+    "BroodMotherEntity.java": "0b7cb8040779b02d",
     "CarrierBeeEntity.java": "bd4a205c3a1c7132",
     "CocoonEntity.java": "f3835743dc3e40e9",
     "CommonWormEntity.java": "69e7c4e70c699dde",
@@ -26,7 +26,7 @@
 
 # 📁 entity
 
-> **Purpose:** Holds entity class implementations and a central registration module for custom passive and breedable game mobs used by the mod.
+> **Purpose:** Holds Java entity classes and registration code defining custom game entities (mobs) used by the mod, including their behaviors and registration of entity types and attributes.
 > 
 
 ![Organization: Flat](https://img.shields.io/badge/Organization-Flat-blue)
@@ -43,14 +43,14 @@
 
 ## Overview
 
-This directory contains Java source files that define custom entity types for a Minecraft-based mod and a module-level registration file. At the root level you will find individual entity classes: BroodMasterEntity, BroodMotherEntity, CarrierBeeEntity, CocoonEntity, CommonWormEntity, and HunterBeeEntity. Each entity source file models a specific passive or breedable mob and includes behavior, AI goals, lifecycle handling, and child-creation behavior as described by their file purposes. ModEntities.java provides the module-level functionality to register these entity types and their default attributes for the Fabric-based mod.
+This directory contains Java source files that define custom game entities (mobs) and the module-level registration logic for those entities. At the root level there are seven files: six entity classes (BroodMasterEntity, BroodMotherEntity, CarrierBeeEntity, CocoonEntity, CommonWormEntity, HunterBeeEntity) each representing a distinct in-game passive or mob-like entity with domain-specific behaviors, and ModEntities.java which centralizes entity type registration and default attribute configuration for the mod. The individual entity classes encapsulate the data and behavior for their corresponding mob types (for example brain snapshot handling or lifecycle management mentioned for BroodMotherEntity), while ModEntities ties these classes into the runtime by creating entity types and registering attributes needed by the game engine.
 
-Together, these components implement the in-game behaviors and ensure the entities are known to the mod runtime: the entity classes encapsulate per-mob logic and interactions with the game's AI and lifecycle systems, while ModEntities centralizes registration and default attribute setup so the rest of the mod can spawn, reference, or configure these entities. This directory plays the role of the domain model for custom mobs within the larger mod codebase — defining the concrete entity types and exposing them via registration so game integration points (e.g., spawning, rendering, and gameplay systems) can operate on them.
+Together these components form the entity layer of the mod: entity classes implement behavior and AI integration, and ModEntities provides the entry point for registering those entities with the game environment (including default attributes). This directory is therefore responsible for the definition and registration of custom mobs used elsewhere in the codebase; other systems (world generation, item interactions, rendering) will reference the entity types and attributes defined here. The structure is intentionally flat: each file maps to a single entity or the registration module, making it straightforward to locate, modify, or extend a specific mob or the registration logic.
 
 
 ### File Organization
 
-All source files are placed at the same package-level path and organized by feature (each file implements a single entity) plus a single registration file (ModEntities.java). This flat arrangement makes it straightforward to find entity implementations and the central registration logic without nested subpackages.
+Files are organized one-to-one: each entity has its own Java source file and ModEntities.java centralizes registration and attribute defaults. This flat layout makes each entity implementation easy to find and keeps registration logic separate.
 
 ## 📂 All Files
 
@@ -70,18 +70,19 @@ All source files are placed at the same package-level path and organized by feat
 
 | Dependency | Usage |
 | --- | --- |
-| `Fabric (mod loader)` | ModEntities.java registers entity types and default attributes for a Fabric-based Minecraft mod; entities are implemented to integrate with the game runtime provided by Fabric. |
+| `Fabric-based mod runtime` | ModEntities.java registers entity types and attributes for a Fabric-based Minecraft mod (as noted in the ModEntities purpose). |
 
 ### Internal Dependencies
 
 | Dependency | Usage |
 | --- | --- |
-| [game engine entity/AI APIs](../game engine entity/AI APIs.md) | Entity classes rely on the host game's entity and AI systems for goals, lifecycle management, and in-world behavior (described generically because concrete API names are outside this directory's listing). |
+| [game engine entity/AI systems](../game engine entity/AI systems.md) | Entity classes integrate with the game's entity and AI systems to implement behavior, lifecycle, and brain snapshot handling (as described by the individual entity files). |
 
 ## Architecture Notes
 
-- Entity implementations are single-responsibility: each Java file defines exactly one entity class.
-- ModEntities.java centralizes registration and default attribute configuration, separating declaration from implementation.
+- Each entity is implemented in its own Java file for single-responsibility and ease of modification.
+- ModEntities.java centralizes registration, keeping wiring separate from implementation so entity classes remain focused on behavior.
+- The directory is intentionally flat: entity implementations and registration coexist at the same level for discoverability.
 
 ---
 
