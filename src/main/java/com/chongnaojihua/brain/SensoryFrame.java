@@ -1,9 +1,12 @@
 package com.chongnaojihua.brain;
 
+import java.util.UUID;
+
 import net.minecraft.util.math.BlockPos;
 
 public record SensoryFrame(
         long tick,
+        UUID entityUuid,
         float[] vision,
         float[] proprioception,
         float[] chemical,
@@ -17,6 +20,7 @@ public record SensoryFrame(
     public static SensoryFrame empty(long tick) {
         return new SensoryFrame(
                 tick,
+                null,
                 new float[64],
                 new float[12],
                 new float[8],

@@ -1,10 +1,10 @@
 {
   "entries": {
-    "src/main/java/com/chongnaojihua/client/InsectEntityRenderer.java": {
+    "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java": {
       "description": {
         "classes": [],
         "extraction_quality": "regex_fallback",
-        "file_path": "src/main/java/com/chongnaojihua/client/InsectEntityRenderer.java",
+        "file_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java",
         "functions": [
           {
             "class_name": null,
@@ -14,16 +14,16 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 11,
-            "line_start": 9,
-            "name": "InsectEntityRenderer",
-            "qualified_name": "InsectEntityRenderer",
+            "line_end": 28,
+            "line_start": 25,
+            "name": "MotherBrainThread",
+            "qualified_name": "MotherBrainThread",
             "response": {
-              "parameters_summary": "context is a rendering context object supplied by the EntityRendererFactory that provides access to model loaders, texture managers, and other rendering utilities required to configure the renderer.",
-              "purpose": "Constructor for the InsectEntityRenderer class that sets up a renderer instance for insect entities using the provided rendering context. It initializes whatever model, layers, and rendering configuration are needed so the renderer can draw insect entities in the game.\n",
+              "parameters_summary": null,
+              "purpose": "Constructor that creates a new MotherBrainThread instance associated with a specific owner identified by the provided UUID. It initializes the thread's internal state and ties the newly created thread to the given owner identifier so the thread can operate on or represent that owner's context.\n",
               "returns_summary": null
             },
-            "signature": "def InsectEntityRenderer(EntityRendererFactory.Context context):"
+            "signature": "def MotherBrainThread(UUID ownerUuid):"
           },
           {
             "class_name": null,
@@ -33,46 +33,143 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 16,
-            "line_start": 14,
-            "name": "getTexture",
-            "qualified_name": "getTexture",
+            "line_end": 32,
+            "line_start": 30,
+            "name": "offer",
+            "qualified_name": "offer",
+            "response": {
+              "parameters_summary": "frame is a SensoryFrame representing one unit of sensory input to be offered to the MotherBrainThread for processing; its name and type indicate it carries the sensory data the thread will consume.",
+              "purpose": "Submits a SensoryFrame to the MotherBrainThread for handling or processing. This method hands the provided sensory input to the thread so it can integrate or act on that frame within the brain's processing loop.\n",
+              "returns_summary": null
+            },
+            "signature": "def offer(SensoryFrame frame):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 34,
+            "name": "readSnapshot",
+            "qualified_name": "readSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Return the texture associated with the given entity so the renderer can use it when drawing that entity. The method selects or provides the appropriate texture resource for the provided entity instance.\n",
-              "returns_summary": "The texture resource (identifier) to be used for rendering the provided entity."
+              "purpose": "Reads a saved snapshot for the MotherBrainThread and restores or updates the thread's internal state from that snapshot source. It is responsible for loading the persisted state so the thread can continue processing from the saved point.\n",
+              "returns_summary": null
             },
-            "signature": "def getTexture(T entity):"
+            "signature": "def readSnapshot():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 56,
+            "line_start": 39,
+            "name": "runWorker",
+            "qualified_name": "runWorker",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Starts and executes the worker logic for the MotherBrainThread component. It runs the thread's work loop, coordinating tasks, processing events, or handling background operations associated with a worker instance.\n",
+              "returns_summary": null
+            },
+            "signature": "def runWorker():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 122,
+            "line_start": 58,
+            "name": "createSnapshot",
+            "qualified_name": "createSnapshot",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Create a snapshot representation of the given sensory input frame, capturing the current state of sensory data for later use or processing. This function converts or records the provided SensoryFrame into an internal snapshot format managed by the MotherBrainThread.\n",
+              "returns_summary": null
+            },
+            "signature": "def createSnapshot(SensoryFrame frame):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 127,
+            "line_start": 125,
+            "name": "close",
+            "qualified_name": "close",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs shutdown and cleanup for the MotherBrainThread instance, releasing any held resources and stopping any ongoing background work when the thread is no longer needed.\n",
+              "returns_summary": null
+            },
+            "signature": "def close():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 129,
+            "line_start": 129,
+            "name": "SensoryJob",
+            "qualified_name": "SensoryJob",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructs a SensoryJob that packages a sensory input frame together with the identity of its owner so it can be scheduled or processed by the MotherBrainThread. It initializes a job object representing work to be performed on the provided SensoryFrame for the specified owner.\n",
+              "returns_summary": null
+            },
+            "signature": "def SensoryJob(UUID ownerUuid, SensoryFrame frame):"
           }
         ],
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Provide an InsectEntityRenderer constructor/factory function that integrates with EntityRendererFactory to produce a MobEntityRenderer for insect entities.",
-            "Supply a getTexture function that returns the Identifier pointing to the insect entity's texture resource.",
-            "Tie the MobEntity rendering pipeline to the correct texture resource for use by the client renderer."
+            "Accept sensory work items via offer and enqueue them for processing.",
+            "Run a worker loop (runWorker) that consumes queued SensoryJob instances and updates shared state.",
+            "Create and store snapshots of the aggregated sensory state with createSnapshot and expose them via readSnapshot.",
+            "Manage concurrent access to sensory data using thread-safe structures and provide a close mechanism to stop processing."
           ],
           "notable_patterns": [
-            "Uses Minecraft client renderer types (EntityRendererFactory and MobEntityRenderer) to build entity renderers",
-            "Resolves textures via resource Identifiers (net.minecraft.util.Identifier)",
-            "Targets MobEntity instances as the rendered entity type"
+            "Uses concurrent primitives: ArrayBlockingQueue for work queuing and ConcurrentHashMap for shared state.",
+            "Holds shared references with AtomicReference to expose the latest snapshot atomically.",
+            "Sensory jobs carry positional information (Vec3d) and unique identifiers (UUID).",
+            "Module exposes a small set of functions to control lifecycle: offer, runWorker, createSnapshot, readSnapshot, and close."
           ],
-          "summary": "This source file defines a renderer component for an insect-style mob entity in a Minecraft client context. It provides a constructor-like function InsectEntityRenderer that is intended to be used with an EntityRendererFactory to create a MobEntityRenderer specialized for insect entities, and a getTexture function that returns the resource Identifier for the insect entity's texture. The implementation ties together the rendering factory, the MobEntity renderer type, and the texture resource lookup needed by the rendering system.\n\nThe file's responsibilities are focused on client-side rendering setup: constructing or configuring the entity renderer and resolving the texture resource for the insect entity. It leverages Minecraft client renderer types (EntityRendererFactory and MobEntityRenderer), the MobEntity base type, and Identifier objects for resource identification.\n"
+          "summary": "This file defines a threaded worker component named MotherBrainThread that coordinates sensory input processing and snapshot creation for other parts of the application. It exposes functions to offer sensory tasks, read the latest snapshot, run the worker loop, create snapshots, and close the thread. The code interacts with concurrent Java primitives (ArrayBlockingQueue, ConcurrentHashMap, AtomicReference) and uses a UUID and Vec3d types, indicating that sensory jobs include positional data and unique identifiers.\n\nThe module-level functions include an entry that represents the thread itself (MotherBrainThread), an offer method to submit SensoryJob instances into the queue, a runWorker loop that processes queued jobs, createSnapshot and readSnapshot functions for capturing and retrieving aggregated state, and a close function to stop the worker. There is also a SensoryJob construct for representing individual sensory tasks processed by the thread.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 786,
-        "tokens_output": 745
+        "tokens_input": 1737,
+        "tokens_output": 1622
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-24T23:35:43Z",
+      "generated_at": "2026-12-25T00:21:53Z",
       "model": "gpt-5-mini",
-      "source_sha": "4d2c422585393164b4a72438d75814209f683c66"
+      "source_sha": "67c32cc7013d41e0d698a0caa10739d117a782d2"
     },
-    "src/main/java/com/chongnaojihua/client/InsectModel.java": {
+    "src/main/java/com/chongnaojihua/brain/SensoryFrame.java": {
       "description": {
         "classes": [],
         "extraction_quality": "regex_fallback",
-        "file_path": "src/main/java/com/chongnaojihua/client/InsectModel.java",
+        "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrame.java",
         "functions": [
           {
             "class_name": null,
@@ -82,16 +179,16 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 39,
-            "line_start": 32,
-            "name": "InsectModel",
-            "qualified_name": "InsectModel",
+            "line_end": 35,
+            "line_start": 7,
+            "name": "SensoryFrame",
+            "qualified_name": "SensoryFrame",
             "response": {
               "parameters_summary": null,
-              "purpose": "Constructor that creates and initializes an InsectModel instance using the provided root ModelPart. It wires up the model's parts (head, body, limbs, etc.) from the given root so the model is ready for use or rendering.\n",
+              "purpose": "Constructor for the SensoryFrame class. It initializes a new instance of SensoryFrame, setting up any default state required for the object (e.g., internal fields or UI components) when an instance is created.\n",
               "returns_summary": null
             },
-            "signature": "def InsectModel(ModelPart root):"
+            "signature": "def SensoryFrame():"
           },
           {
             "class_name": null,
@@ -101,65 +198,46 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 65,
-            "line_start": 41,
-            "name": "getTexturedModelData",
-            "qualified_name": "getTexturedModelData",
+            "line_end": 34,
+            "line_start": 20,
+            "name": "empty",
+            "qualified_name": "empty",
             "response": {
-              "parameters_summary": null,
-              "purpose": "Creates and provides the textured model data used to define the geometry and texture mapping for the InsectModel. This function builds or assembles the model parts and their UV mappings so the rendering system can create the final textured model.\n",
-              "returns_summary": "Returns the textured model data object that describes the model's geometry and texture coordinates for the insect model."
-            },
-            "signature": "def getTexturedModelData():"
-          },
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 82,
-            "line_start": 68,
-            "name": "setAngles",
-            "qualified_name": "setAngles",
-            "response": {
-              "parameters_summary": null,
-              "purpose": "Sets the rotation and positional angles for the insect model's parts for rendering or animation. This method updates internal model part orientations so the insect appears in the correct pose for the current frame or state.\n",
+              "parameters_summary": "tick is the time step or simulation tick identifier for which the sensory frame should be emptied; it indicates when the reset should apply.",
+              "purpose": "Clear or reset the SensoryFrame for the specified time step. The method empties any stored sensory data or state associated with the provided tick so the frame is treated as empty at that tick.\n",
               "returns_summary": null
             },
-            "signature": "def setAngles():"
+            "signature": "def empty(long tick):"
           }
         ],
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Provide a constructor or model entry point named InsectModel to create or initialize the insect entity model.",
-            "Generate and return TexturedModelData describing the model geometry and texture mapping via getTexturedModelData.",
-            "Update the model's pose and animation by computing rotation/angle values in setAngles using MathHelper and animation parameters."
+            "Provide a SensoryFrame function that creates or initializes a sensory frame associated with a UUID and a BlockPos.",
+            "Provide an empty function that returns a default or empty SensoryFrame instance.",
+            "Expose utilities that tie sensory frame concepts to unique identifiers and Minecraft world positions."
           ],
           "notable_patterns": [
-            "Uses Minecraft client model APIs (ModelData, ModelPart, ModelPartBuilder, TexturedModelData) to define model geometry",
-            "Exposes a static-style factory for textured model data alongside a runtime angle-update method",
-            "Uses MathHelper from Minecraft util for trigonometric and animation calculations"
+            "References java.util.UUID for unique identification.",
+            "References net.minecraft.util.math.BlockPos for world position data.",
+            "Provides a dedicated empty/default factory function alongside a constructor/factory."
           ],
-          "summary": "This Java source defines an entity model for an insect used on the Minecraft client rendering side. It integrates with Minecraft's client model APIs (ModelPart, ModelData, TexturedModelData, EntityModelLayer) to describe the visual parts and geometry of the insect, and exposes a method to produce the textured model data needed to construct the model. The file also provides a routine to update the model's pose/angles based on entity state and animation parameters, using MathHelper for trigonometric calculations.\n\nThe code is intended to be used as the client-side model representation for an insect entity: constructing the model parts or their data, supplying a TexturedModelData object for registration/creation, and computing per-frame rotations/angles for rendering animated motion. It depends on the mod's main identifier (ModMain) and the standard Minecraft client model/rendering classes and utilities.\n"
+          "summary": "This source file provides two module-level functions related to a SensoryFrame concept used in the codebase. The implementation references java.util.UUID and net.minecraft.util.math.BlockPos, indicating that SensoryFrame instances are associated with unique identifiers and positional information in a Minecraft world context. The file exposes a SensoryFrame construction or factory function and an empty helper function that produces an empty or default SensoryFrame value.\n\nThe exported functions allow consumers to create or obtain SensoryFrame values: SensoryFrame likely creates or initializes a frame tied to a UUID and a BlockPos, while empty returns a sentinel or default instance representing the absence of sensory data. These utilities are intended for use by other parts of the project that need to track or represent sensory frames keyed by unique IDs and world positions.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 1025,
-        "tokens_output": 904
+        "tokens_input": 730,
+        "tokens_output": 650
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-24T23:35:45Z",
+      "generated_at": "2026-12-25T00:21:44Z",
       "model": "gpt-5-mini",
-      "source_sha": "d2204feaebd3b968d603ea394d87e5640f82a2ec"
+      "source_sha": "2b3c8a03a21e154bd0ae2bdae56af339d5274e65"
     },
-    "src/main/java/com/chongnaojihua/client/ModClient.java": {
+    "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java": {
       "description": {
         "classes": [],
         "extraction_quality": "regex_fallback",
-        "file_path": "src/main/java/com/chongnaojihua/client/ModClient.java",
+        "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java",
         "functions": [
           {
             "class_name": null,
@@ -169,40 +247,420 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 22,
-            "line_start": 11,
-            "name": "onInitializeClient",
-            "qualified_name": "onInitializeClient",
+            "line_end": 20,
+            "line_start": 19,
+            "name": "SensoryFrameEncoder",
+            "qualified_name": "SensoryFrameEncoder",
             "response": {
               "parameters_summary": null,
-              "purpose": "Performs client-side initialization for the mod when the client starts. It contains setup logic that configures client-only components, event handlers, or render-related registration specific to the ModClient class.\n",
+              "purpose": "Constructor that initializes a SensoryFrameEncoder instance. It sets up the object's internal state and any necessary default configuration used to encode sensory frame data for the surrounding system.\n",
               "returns_summary": null
             },
-            "signature": "def onInitializeClient():"
+            "signature": "def SensoryFrameEncoder():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 100,
+            "line_start": 22,
+            "name": "encode",
+            "qualified_name": "encode",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Create and encode a sensory frame for a specified entity in the given server world context, using the provided mother's entity context and the entity's UUID. The function packages whatever sensor/state information is needed into an encoded form tied to that entity and world.\n",
+              "returns_summary": "Returns an encoded representation of the sensory frame for the specified entity (suitable for transmission or storage)."
+            },
+            "signature": "def encode(ServerWorld world, Entity mother, UUID entityUuid):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 104,
+            "line_start": 102,
+            "name": "clamp",
+            "qualified_name": "clamp",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constrains a floating-point input to the function's allowed range (i.e., performs a clamp) and returns the resulting value. It ensures the provided value does not fall outside the encoder's expected bounds.\n",
+              "returns_summary": "Returns the input as a float after it has been constrained to the function's predefined allowable range."
+            },
+            "signature": "def clamp(float value):"
           }
         ],
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Provide a client-side initialization entry point via onInitializeClient.",
-            "Register entity renderers using Fabric's EntityRendererRegistry.",
-            "Register entity model layers via EntityModelLayerRegistry to prepare models for rendering.",
-            "Reference the mod's main class (ModMain) and entity registry (ModEntities) during client setup."
+            "Expose SensoryFrameEncoder as the primary entry point for constructing or initializing the sensory-frame encoding process.",
+            "Provide an encode function that reads ServerWorld state, entities (including LivingEntity, HostileEntity, ItemEntity), block positions and types (via BlockPos and ModBlocks), and produces an encoded sensory frame.",
+            "Offer a clamp utility function that limits numeric values to a specified range for use during encoding calculations.",
+            "Work with entity identity data such as UUID and spatial queries defined by Box to select and process relevant objects in the world."
           ],
           "notable_patterns": [
-            "Uses Fabric client APIs (EntityRendererRegistry and EntityModelLayerRegistry) for rendering setup.",
-            "Separates client-only initialization logic into a dedicated client initializer function."
+            "Interacts directly with Minecraft server types (ServerWorld, Entity, LivingEntity, HostileEntity, ItemEntity).",
+            "Uses spatial primitives (Box, BlockPos) for area-based queries and processing.",
+            "Contains a small set of module-level functions including an encoder entry point and a numeric utility (clamp)."
           ],
-          "summary": "This source file provides the client-side initialization entry point for the mod. It integrates with the Fabric client lifecycle by implementing a client initializer function (onInitializeClient) that runs when the mod is loaded on the client. The initializer references the mod's main class and its entity registry to set up client-only rendering and model layer registrations using Fabric's client rendering APIs.\n\nThe file imports Fabric client rendering utilities (EntityRendererRegistry and EntityModelLayerRegistry) and the mod's entity and main classes (ModEntities and ModMain). Its responsibility is limited to establishing client-side rendering behavior for the mod's entities when the client initializes.\n"
+          "summary": "This Java source provides a set of module-level functions centered on encoding a sensory frame from a Minecraft server world context. The code references ServerWorld, various Entity subtypes (LivingEntity, HostileEntity, ItemEntity), spatial types (Box, BlockPos), UUID, and a custom ModBlocks class, indicating it inspects world state and entities to produce an encoded representation. The module exposes an encoder entry point (SensoryFrameEncoder), an encode function that performs the translation of world and entity information into the sensory frame output, and a clamp helper function used to constrain numeric values during encoding.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 594,
-        "tokens_output": 523
+        "tokens_input": 1027,
+        "tokens_output": 1290
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-24T23:35:40Z",
+      "generated_at": "2026-12-25T00:21:50Z",
       "model": "gpt-5-mini",
-      "source_sha": "b71a020918f1559560b1659620f33572c813bbea"
+      "source_sha": "04f91f9f85da64338e37b70e6b0e914e9a84d494"
+    },
+    "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 190,
+            "line_start": 26,
+            "name": "BroodMotherEntity",
+            "qualified_name": "BroodMotherEntity",
+            "response": {
+              "purpose": "BroodMotherEntity represents the domain entity for a brood mother within the com.chongnaojihua.entity package. It acts as the in-memory representation of brood mother data used across persistence and service layers.\n",
+              "responsibilities": [
+                "Model the brood mother concept as an entity within the application's domain.",
+                "Serve as the data carrier for brood mother information between layers (for example, persistence, service, and presentation).",
+                "Participate in persistence operations (e.g., being mapped to a database table or document) and serialization/deserialization as needed.",
+                "Provide a single, centralized representation of brood mother data to ensure consistency across the module."
+              ],
+              "role_in_module": "As an entity class in the module, BroodMotherEntity is the canonical data model for brood mother records and is used wherever brood mother state must be created, stored, retrieved, or passed between components."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 34,
+            "name": "BroodMotherEntity",
+            "qualified_name": "BroodMotherEntity",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructor for the BroodMotherEntity class that creates a new BroodMotherEntity instance tied to a specific EntityType and the game World. It initializes the entity with the provided type and world context (typically by delegating to the superclass AnimalEntity constructor).\n",
+              "returns_summary": null
+            },
+            "signature": "def BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 50,
+            "line_start": 47,
+            "name": "initGoals",
+            "qualified_name": "initGoals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initializes the entity's AI goal list and registers the behavior goals this BroodMotherEntity should run. This method sets up the various tasks and priorities the entity will use to select actions during gameplay.\n",
+              "returns_summary": null
+            },
+            "signature": "def initGoals():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 91,
+            "line_start": 53,
+            "name": "tick",
+            "qualified_name": "tick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Updates the BroodMotherEntity once per game tick. This method advances the entity's internal state such as AI, movement, animation, and any time-based behaviors that must be evaluated every tick.\n",
+              "returns_summary": null
+            },
+            "signature": "def tick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 102,
+            "line_start": 93,
+            "name": "chooseEggType",
+            "qualified_name": "chooseEggType",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Selects or determines which type of egg the brood mother should produce or use. The function encapsulates the logic for choosing an egg type based on the brood mother's state or related criteria.\n",
+              "returns_summary": null
+            },
+            "signature": "def chooseEggType():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 110,
+            "line_start": 105,
+            "name": "switch",
+            "qualified_name": "switch",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs a switch operation using the provided eggType value. The function uses the eggType parameter to determine and execute a particular switching behavior within the BroodMotherEntity context.\n",
+              "returns_summary": null
+            },
+            "signature": "def switch(eggType):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 115,
+            "line_start": 113,
+            "name": "feedMother",
+            "qualified_name": "feedMother",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Provides nutrition to the brood mother by applying the given amount of nutritional value. It updates the mother entity's state to reflect being fed with the specified nutrition level.\n",
+              "returns_summary": null
+            },
+            "signature": "def feedMother(float nutrition):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 119,
+            "line_start": 117,
+            "name": "getSaturationSystem",
+            "qualified_name": "getSaturationSystem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the value of the saturationSystem property from the BroodMotherEntity. This is a simple accessor method (getter) for that field.\n",
+              "returns_summary": "The current value of the saturationSystem field from this entity."
+            },
+            "signature": "def getSaturationSystem():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 123,
+            "line_start": 121,
+            "name": "getTaskManager",
+            "qualified_name": "getTaskManager",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Getter method that returns the task manager associated with this BroodMotherEntity instance. It provides access to the entity's taskManager property.\n",
+              "returns_summary": null
+            },
+            "signature": "def getTaskManager():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 127,
+            "line_start": 125,
+            "name": "getBrainSnapshot",
+            "qualified_name": "getBrainSnapshot",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Retrieves a snapshot of the BroodMotherEntity's internal brain state. This method provides a current, read-only capture of whatever data structure represents the entity's brain.\n",
+              "returns_summary": "Returns the current brain snapshot object representing the BroodMotherEntity's internal cognitive/state information."
+            },
+            "signature": "def getBrainSnapshot():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 135,
+            "line_start": 130,
+            "name": "remove",
+            "qualified_name": "remove",
+            "response": {
+              "parameters_summary": "reason: an Entity.RemovalReason value that indicates why the entity is being removed (for example killed, unloaded, explicit discard, etc.), allowing the method to handle cleanup appropriately based on the cause.",
+              "purpose": "Removes this BroodMotherEntity from the world for the given removal reason. It triggers whatever cleanup and state changes are associated with removing an entity according to that reason.\n",
+              "returns_summary": null
+            },
+            "signature": "def remove(Entity.RemovalReason reason):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 159,
+            "line_start": 138,
+            "name": "readCustomDataFromNbt",
+            "qualified_name": "readCustomDataFromNbt",
+            "response": {
+              "parameters_summary": "nbt is the NbtCompound that contains the serialized data for the entity; the method extracts values from this compound to repopulate the entity's fields.",
+              "purpose": "Reads the entity's custom persistent data from the given NBT compound and restores the BroodMotherEntity's internal state from that serialized data. This is used when loading the entity from disk or when synchronizing stored properties after deserialization.\n",
+              "returns_summary": null
+            },
+            "signature": "def readCustomDataFromNbt(NbtCompound nbt):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 170,
+            "line_start": 162,
+            "name": "writeCustomDataToNbt",
+            "qualified_name": "writeCustomDataToNbt",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Serializes the BroodMotherEntity's custom state and data into the provided NbtCompound so that the entity's persistent properties can be saved. This method writes any additional fields or gameplay-relevant information specific to BroodMotherEntity into the NBT structure for storage or world saving.\n",
+              "returns_summary": null
+            },
+            "signature": "def writeCustomDataToNbt(NbtCompound nbt):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 178,
+            "line_start": 173,
+            "name": "onDeath",
+            "qualified_name": "onDeath",
+            "response": {
+              "parameters_summary": "source provides the DamageSource that caused the entity's death (e.g., what or what type of damage killed it), which the method can use to tailor death handling.",
+              "purpose": "Called when the BroodMotherEntity dies, this method handles the entity's death logic and any side effects that should occur at the moment of death. It uses information about what caused the death to determine appropriate behavior.\n",
+              "returns_summary": null
+            },
+            "signature": "def onDeath(DamageSource source):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 184,
+            "line_start": 182,
+            "name": "createChild",
+            "qualified_name": "createChild",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates a child entity in the given ServerWorld using the provided PassiveEntity. This method handles instantiation or spawning of a child related to the BroodMotherEntity within the specified world context.\n",
+              "returns_summary": null
+            },
+            "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 189,
+            "line_start": 187,
+            "name": "isBreedingItem",
+            "qualified_name": "isBreedingItem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks whether the given ItemStack is considered a valid breeding item for the BroodMotherEntity. This function is used to determine if the provided item can be used to initiate or influence breeding behavior.\n",
+              "returns_summary": null
+            },
+            "signature": "def isBreedingItem(ItemStack stack):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Initialize and register AI goals for the brood mother via initGoals.",
+            "Perform per-tick updates and drive ongoing entity behavior in tick.",
+            "Select egg types and manage breeding-related state with chooseEggType, switch, and isBreedingItem.",
+            "Handle interactions such as feeding (feedMother) and child creation (createChild).",
+            "Expose and manage internal subsystems: getSaturationSystem, getTaskManager, and getBrainSnapshot, and persist state with readCustomDataFromNbt/writeCustomDataToNbt."
+          ],
+          "notable_patterns": [
+            "Integrates with external subsystems for cognition and tasks (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder, TaskManager).",
+            "Follows typical game-entity lifecycle methods (initGoals, tick, onDeath, remove).",
+            "Provides explicit serialization/deserialization hooks using NBT (readCustomDataFromNbt, writeCustomDataToNbt).",
+            "Interacts with the host game's AI goal framework (LookAtEntityGoal, WanderAroundFarGoal)."
+          ],
+          "summary": "BroodMotherEntity is an entity class that models a \"brood mother\" within the application's game or simulation layer. The class integrates gameplay systems such as a brain snapshot and mother brain thread, a sensory frame encoder, a task manager, and a saturation system, and it ties into Minecraft entity concepts (EntityType, Entity, AI goals). It exposes lifecycle and behavior hooks \u2014 including goal initialization, per-tick updates, breeding and egg selection logic, serialization/deserialization via NBT, and death/removal handling \u2014 as well as accessors for its internal subsystems (saturation system, task manager, brain snapshot).\n\nThe entity includes routines for deciding egg types and switching states, accepting feeding interactions, spawning children, and determining breeding items. Its responsibilities are oriented around managing internal state and subsystems (brain, tasks, saturation), integrating with the host game's AI goal system, and persisting/restoring its state across save/load and lifecycle events like removal or death.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 3584,
+        "tokens_output": 3343
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:22:12Z",
+      "model": "gpt-5-mini",
+      "source_sha": "a09aa753d94d5c83da47025b43b69d5493a1e434"
     }
   },
   "schema_version": "1.0.0"

@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class BroodMotherEntity extends AnimalEntity {
     private int eggCooldown = 400;
-    private final MotherBrainThread motherBrain = new MotherBrainThread();
+    private final MotherBrainThread motherBrain;
     private final SaturationSystem saturationSystem = new SaturationSystem();
     private final TaskManager taskManager = new TaskManager();
     private int sensoryFrameCooldown;
@@ -33,6 +33,7 @@ public class BroodMotherEntity extends AnimalEntity {
 
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
+        motherBrain = world.isClient ? null : new MotherBrainThread(this.getUuid());
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -57,10 +58,14 @@ public class BroodMotherEntity extends AnimalEntity {
         if (!this.getWorld().isClient && --sensoryFrameCooldown <= 0) {
             sensoryFrameCooldown = 20;
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
-            motherBrain.offer(SensoryFrameEncoder.encode(serverWorld, this));
+            if (motherBrain != null) {
+                motherBrain.offer(SensoryFrameEncoder.encode(serverWorld, this, this.getUuid()));
+            }
         }
         if (!this.getWorld().isClient) {
-            BrainSnapshot snapshot = motherBrain.readSnapshot();
+            BrainSnapshot snapshot = motherBrain == null
+                    ? BrainSnapshot.empty(this.getWorld().getTime())
+                    : motherBrain.readSnapshot();
             if (snapshot.tick() != dispatchedBrainTick) {
                 dispatchedBrainTick = snapshot.tick();
                 taskManager.dispatch(snapshot.intent(), this.getWorld().getTime());
@@ -68,9 +73,9 @@ public class BroodMotherEntity extends AnimalEntity {
             taskManager.expireTasks(this.getWorld().getTime());
         }
         if (!this.getWorld().isClient && --eggCooldown <= 0) {
-            eggCooldown = 600 + this.getRandom().nextInt(400);
             EggType eggType = chooseEggType();
             if (saturationSystem.consumeEgg(eggType)) {
+                eggCooldown = 600 + this.getRandom().nextInt(400);
                 CocoonEntity cocoon = ModEntities.COCOON.create((ServerWorld) this.getWorld());
                 if (cocoon != null) {
                     cocoon.refreshPositionAndAngles(this.getX() + (this.getRandom().nextDouble() - 0.5) * 3,
@@ -79,6 +84,8 @@ public class BroodMotherEntity extends AnimalEntity {
                     cocoon.setCocoonType(toCocoonType(eggType));
                     this.getWorld().spawnEntity(cocoon);
                 }
+            } else {
+                eggCooldown = 100;
             }
         }
     }
@@ -116,12 +123,14 @@ public class BroodMotherEntity extends AnimalEntity {
     }
 
     public BrainSnapshot getBrainSnapshot() {
-        return motherBrain.readSnapshot();
+        return motherBrain == null ? BrainSnapshot.empty(this.getWorld().getTime()) : motherBrain.readSnapshot();
     }
 
     @Override
     public void remove(Entity.RemovalReason reason) {
-        motherBrain.close();
+        if (motherBrain != null) {
+            motherBrain.close();
+        }
         super.remove(reason);
     }
 
