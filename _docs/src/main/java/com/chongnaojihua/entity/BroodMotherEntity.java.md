@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java", "source_sha": "6bd45dc2465ee0df5e40cd7f69c5354ce84dff95", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java", "source_sha": "950749436051982c7657b199e003b65da6316174", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T01:06:10Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,12 +6,12 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java",
-  "source_hash": "2eaa9b7e72956d34eaa22474c9db05df5fada2bafeb7258a37fba054ace6fdce",
-  "last_updated": "2026-12-25T00:50:40.145377+00:00",
-  "git_sha": "6bd45dc2465ee0df5e40cd7f69c5354ce84dff95",
-  "tokens_used": 8083,
+  "source_hash": "83e72cb98d90148d45a1c0e2d7b5db1767323b991ec9a8dfb34c1b85cf2101a7",
+  "last_updated": "2026-12-25T01:06:10.074777+00:00",
+  "git_sha": "950749436051982c7657b199e003b65da6316174",
+  "tokens_used": 8383,
   "complexity_score": 4,
-  "estimated_review_time_minutes": 14,
+  "estimated_review_time_minutes": 19,
   "external_dependencies": [
     "import com.chongnaojihua.brain.BrainSnapshot;",
     "import com.chongnaojihua.brain.MotherBrainThread;",
@@ -39,7 +39,13 @@
     "import net.minecraft.util.ActionResult;",
     "import net.minecraft.util.Hand;",
     "import net.minecraft.item.Items;",
-    "import net.minecraft.util.math.Vec3d;"
+    "import net.minecraft.util.math.Vec3d;",
+    "import net.minecraft.util.math.BlockPos;",
+    "import net.minecraft.util.math.MathHelper;",
+    "import com.chongnaojihua.block.ModBlocks;",
+    "import com.chongnaojihua.brain.ActionType;",
+    "import com.chongnaojihua.brain.MotorCommand;",
+    "import net.minecraft.entity.mob.HostileEntity;"
   ]
 }
 ```
@@ -54,7 +60,7 @@
 
 > **File:** `src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java`
 
-![Complexity: Medium](https://img.shields.io/badge/Complexity-Medium-yellow) ![Review Time: 14min](https://img.shields.io/badge/Review_Time-14min-blue)
+![Complexity: Medium](https://img.shields.io/badge/Complexity-Medium-yellow) ![Review Time: 19min](https://img.shields.io/badge/Review_Time-19min-blue)
 
 ## 📑 Table of Contents
 
@@ -69,9 +75,9 @@
 
 ## Overview
 
-BroodMotherEntity is an entity class that represents a brood mother within the application world. It integrates game-entity lifecycle and behavior management by providing initialization of AI goals, per-tick processing, motor command execution, and interaction handling with players or other entities. The class exposes domain-specific behaviors such as choosing egg types, feeding, breeding item checks, and creation of child entities. It also coordinates with supporting subsystems and components including a brain snapshot, a mother brain thread, a sensory frame encoder, a task manager, a saturation system, and a mother registry.
+BroodMotherEntity is an entity class that models a brood mother in the game world. It integrates AI/brain components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) and gameplay systems such as task management, hunger/saturation (SaturationSystem), hive discovery/registry, and reproduction (egg selection and child creation). The class contains lifecycle hooks and behaviors: goal initialization, per-tick updates, motor command execution, interaction handling, data serialization/deserialization to NBT, and cleanup on removal or death.
 
-The entity handles persistence and cleanup through NBT serialization and removal hooks (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath), and it exposes getters for internal managers and snapshot state (getSaturationSystem, getTaskManager, getBrainSnapshot). Overall, BroodMotherEntity centralizes the logic for the brood mother's behavior, lifecycle events, interaction responses, and collaboration with the surrounding AI and world systems.
+The entity exposes accessor methods for its subsystems (getSaturationSystem, getTaskManager, getBrainSnapshot) and provides logic for hive-related operations (updateCachedHivePos, findNearbyHive, interactMob), feeding, and breeding (isBreedingItem, feedMother, chooseEggType, createChild). It also registers with a MotherRegistry and participates in entity goal AI via initGoals and common goals like LookAtEntityGoal and WanderAroundFarGoal.
 
 ## Dependencies
 
@@ -106,6 +112,12 @@ The entity handles persistence and cleanup through NBT serialization and removal
 | `import net.minecraft.util.Hand;` | import net.minecraft.util.Hand; |
 | `import net.minecraft.item.Items;` | import net.minecraft.item.Items; |
 | `import net.minecraft.util.math.Vec3d;` | import net.minecraft.util.math.Vec3d; |
+| `import net.minecraft.util.math.BlockPos;` | import net.minecraft.util.math.BlockPos; |
+| `import net.minecraft.util.math.MathHelper;` | import net.minecraft.util.math.MathHelper; |
+| `import com.chongnaojihua.block.ModBlocks;` | import com.chongnaojihua.block.ModBlocks; |
+| `import com.chongnaojihua.brain.ActionType;` | import com.chongnaojihua.brain.ActionType; |
+| `import com.chongnaojihua.brain.MotorCommand;` | import com.chongnaojihua.brain.MotorCommand; |
+| `import net.minecraft.entity.mob.HostileEntity;` | import net.minecraft.entity.mob.HostileEntity; |
 
 ## 📁 Directory
 
@@ -113,19 +125,19 @@ This file is part of the **entity** directory. View the [directory index](./READ
 
 ## Architecture Notes
 
-- Integrates with Minecraft-style entity lifecycle and AI goal system (Entity, EntityType, LookAtEntityGoal, WanderAroundFarGoal).
-- Collaborates with separate brain and sensory components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) for decision-making.
-- Uses structured persistence and lifecycle hooks for save/load and cleanup (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).
-- Encapsulates domain-specific subsystems and types (SaturationSystem, TaskManager, EggType, RelationMode, MotherRegistry) to coordinate behavior and state.
+- Integrates domain-specific brain and sensory components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) for AI behavior.
+- Uses subsystem accessors to expose internal managers (SaturationSystem, TaskManager, BrainSnapshot).
+- Interacts with a centralized registry for mothers/hives (MotherRegistry).
+- Implements Minecraft-style entity lifecycle with tick updates, goals, NBT serialization, and death handling.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Initialize and manage entity AI goals and behaviors (initGoals).
-- Advance per-tick processing and motor command execution for the entity (tick, executeMotorCommand).
-- Handle interactions and player or entity-triggered actions including feeding, switching modes, and choosing egg types (interactMob, feedMother, chooseEggType, switch).
-- Persist and restore entity state through NBT serialization and respond to removal and death events (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).
-- Expose access to internal systems and managers used by the entity such as the saturation system, task manager, and brain snapshot (getSaturationSystem, getTaskManager, getBrainSnapshot).
+- Initialize and register AI goals and behavior for the brood mother entity (initGoals).
+- Drive per-tick AI and state updates, including brain and motor execution (tick, executeMotorCommand).
+- Manage hive interaction and location caching, and locate nearby hives when needed (updateCachedHivePos, findNearbyHive).
+- Handle interactions, feeding, breeding, and egg selection to spawn children (interactMob, feedMother, chooseEggType, createChild, isBreedingItem).
+- Serialize and deserialize entity state to NBT and handle removal/death lifecycle events (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).
 
 
 ---
@@ -139,15 +151,14 @@ This file is part of the **entity** directory. View the [directory index](./READ
 
 #### Description
 
-BroodMotherEntity is a data representation class that models a brood mother record within the application.
+BroodMotherEntity represents a domain entity named BroodMother within the com.chongnaojihua.entity package.
 
-This class functions as the domain/entity representation of a brood mother within the module, enabling consistent handling of brood mother data across repositories and services. It is the primary object used when interacting with brood mother records in persistence and business logic.
+As an entity class in src/main/java/com/chongnaojihua/entity, BroodMotherEntity provides the typed representation of brood mother data for the surrounding module, enabling consistent handling, transfer, and persistence of that data within the application.
 
 Responsibilities:
-- Serve as a container for brood mother related data used across the module.
-- Provide a stable structure for persisting brood mother information to storage or mapping from storage.
-- Act as a transfer object when passing brood mother data between service, repository, and presentation layers.
-- Support serialization and deserialization needs of the module (e.g., for JSON or database mapping).
+- Model and encapsulate the BroodMother concept as an application-level entity.
+- Carry state related to a brood mother so other parts of the application can read or persist it.
+- Act as a simple structured data transfer object between layers of the application (for example, persistence and business logic).
 
 ---
 
@@ -165,9 +176,12 @@ def BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world):
 
 #### Description
 
-Constructor that creates and initializes a new BroodMotherEntity instance using the provided entity type and the world/context the entity will exist in.
+Constructor that creates and initializes a new BroodMotherEntity instance using the provided entity type and world context.
 
-It sets up the entity with the given AnimalEntity subtype information and associates it with the specified World.
+It sets up the entity with the given EntityType (which must be a subtype of AnimalEntity) and associates it with the provided World instance.
+
+
+type specifies the specific EntityType for this BroodMotherEntity (a subtype of AnimalEntity), and world provides the world/environment in which the entity will exist; both are used to initialize the entity's base state.
 
 #### Parameters
 
@@ -196,9 +210,9 @@ def initGoals():
 
 #### Description
 
-Initializes and registers the AI goals and behavior tasks for the BroodMotherEntity instance, setting up how the entity will act in the game world (for example movement, targeting, and other goal-driven behaviors).
+Initializes and registers the goals or AI behavior tasks for the BroodMotherEntity.
 
-It configures the entity's goal selectors so it executes its intended behaviors during gameplay.
+This method sets up whatever internal goal structures the entity uses to determine its actions during gameplay.
 
 #### Complexity
 
@@ -220,9 +234,7 @@ def tick():
 
 #### Description
 
-Performs the per-tick update for the BroodMotherEntity, running the entity's regular periodic logic such as state updates, AI progression, movement, timers, and interactions that must be handled each game tick.
-
-This method is called once every tick to advance the entity's behavior and internal state in the game world.
+Called once each game update tick to advance and update the BroodMotherEntity's internal state and behavior (e.g., AI, movement, animations, and other per-tick logic).
 
 #### Complexity
 
@@ -239,21 +251,88 @@ Not analyzed
 #### Signature
 
 ```java
-def executeMotorCommand(com.chongnaojihua.brain.MotorCommand command, float confidence):
+def executeMotorCommand(MotorCommand command, float confidence):
 ```
 
 #### Description
 
-Execute a motor control instruction represented by a MotorCommand on this entity, using the provided confidence value to influence how strongly or reliably the command is applied.
+Send and apply a MotorCommand to this BroodMotherEntity, using the provided confidence value to influence how strongly or reliably the command is executed.
 
-The method sends or applies the command to the entity's motor/actuation subsystem and may adjust behavior based on the confidence parameter.
+It interprets the command and causes the entity's motors or movement-related state to change accordingly.
 
 #### Parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `com.chongnaojihua.brain.MotorCommand command` | `Unknown` | ✅ | — |
+| `MotorCommand command` | `Unknown` | ✅ | — |
 | `float confidence` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
+
+
+
+### updateCachedHivePos
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def updateCachedHivePos(ServerWorld world):
+```
+
+#### Description
+
+Updates the entity's stored hive position using information from the given server world, refreshing any cached location the BroodMotherEntity uses to reference its hive (for example by searching the world for an active hive and storing its coordinates).
+
+This keeps the entity's cached hive position in sync with the current world state.
+
+
+world is the server-side world context the method uses to query blocks/entities and locate the hive; it provides access to world data needed to find or validate the hive position.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ServerWorld world` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
+
+
+
+### findNearbyHive
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def findNearbyHive(ServerWorld world, BlockPos origin):
+```
+
+#### Description
+
+Searches the given ServerWorld around the provided origin position for a nearby hive (beehive) location.
+
+It locates and returns a suitable hive block position in the vicinity of the origin so callers can interact with or reference that hive.
+
+
+Returns the BlockPos of a found nearby hive, or null if no suitable hive is found within the searched area.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ServerWorld world` | `Unknown` | ✅ | — |
+| `BlockPos origin` | `Unknown` | ✅ | — |
 
 #### Complexity
 
@@ -275,12 +354,9 @@ def interactMob(PlayerEntity player, Hand hand):
 
 #### Description
 
-Handles a player interaction with this mob entity.
+Handles interaction between a player and this mob entity when the player uses an item or the interact control.
 
-It receives the player performing the interaction and which hand they used, and implements the interaction logic and any resulting state changes or effects on the entity or player.
-
-
-Returns an interaction result indicating the outcome of the interaction (e.g., success, failure, or pass) so the game can determine how to proceed.
+It processes the interaction context (which player is interacting and which hand they used) and performs the appropriate behavior for this mob in response.
 
 #### Parameters
 
@@ -309,9 +385,9 @@ def chooseEggType():
 
 #### Description
 
-Determines and selects which type of egg the brood mother should produce or use.
+Determines which type of egg the BroodMotherEntity should produce or use.
 
-This function encapsulates the logic for choosing an egg type based on the BroodMotherEntity's internal state or game rules.
+This function encapsulates the logic for selecting an egg type (for example when the brood mother is about to lay or spawn eggs).
 
 #### Complexity
 
@@ -333,9 +409,12 @@ def switch(eggType):
 
 #### Description
 
-Performs behavior selection based on the provided eggType value; it likely switches internal state or chooses actions/processing paths appropriate for that egg type.
+Alters the entity's state or behavior based on the provided eggType value; likely selects or applies a configuration, property, or action appropriate for that egg type.
 
-The function acts as a dispatcher that applies different logic depending on which eggType is passed in.
+The method serves to change the BroodMotherEntity's internal settings or processing branch according to the eggType argument.
+
+
+eggType is an identifier indicating which egg variant or category to apply; the method uses this value to determine which state or behavior to select.
 
 #### Parameters
 
@@ -363,9 +442,9 @@ def feedMother(float nutrition):
 
 #### Description
 
-Provides nutrition to the brood mother by applying the specified amount of nutritional value to the entity.
+Feeds the brood mother by providing a specified amount of nutritional input.
 
-It uses the given float value to increase or modify the mother entity's internal nutrition/state accordingly.
+The method applies the given nutrition value to the entity, updating its internal state accordingly (for example increasing health, energy, or stored nutrients).
 
 #### Parameters
 
@@ -393,12 +472,12 @@ def getSaturationSystem():
 
 #### Description
 
-Returns the current saturation system value for this BroodMotherEntity.
+Returns the saturationSystem property of this BroodMotherEntity.
 
-It is a simple accessor (getter) that provides external code access to the entity's saturation system property.
+This method is a standard getter that provides access to the entity's saturationSystem value.
 
 
-The method returns the saturation system value associated with this entity (the specific type is the entity's saturationSystem property).
+Returns the current value of the saturationSystem attribute for this BroodMotherEntity.
 
 #### Complexity
 
@@ -420,12 +499,12 @@ def getTaskManager():
 
 #### Description
 
-Returns the task manager associated with this BroodMotherEntity.
+Returns the TaskManager associated with this BroodMotherEntity instance.
 
-This is a simple accessor that provides external code access to the entity's task manager field.
+This is a simple accessor (getter) for the underlying task manager field.
 
 
-The method returns the TaskManager instance (or whatever object is stored in the entity's task manager field) associated with this BroodMotherEntity.
+The method returns the TaskManager object owned by this BroodMotherEntity (the entity's task manager).
 
 #### Complexity
 
@@ -447,7 +526,12 @@ def getBrainSnapshot():
 
 #### Description
 
-Returns the entity's brain snapshot, providing access to the stored representation of the entity's current brain state or related cognitive data.
+Returns a snapshot of the entity's brain state.
+
+This accessor provides the current compact representation of the BroodMotherEntity's internal brain data for inspection or serialization.
+
+
+A representation of the entity's brain snapshot (the current internal brain state) is returned.
 
 #### Complexity
 
@@ -469,12 +553,12 @@ def remove(Entity.RemovalReason reason):
 
 #### Description
 
-Removes this BroodMotherEntity from the world or game state, performing any necessary cleanup and side effects associated with its removal.
+Removes this BroodMotherEntity from the world, handling any cleanup or state changes associated with its removal.
 
-The method uses the provided removal reason to determine how the entity should be removed and what additional processing (such as drops, state updates, or notifications) should occur.
+The method uses the provided reason to determine how the entity should be removed and to trigger any removal-specific behavior.
 
 
-reason identifies why the entity is being removed (for example: despawn, killed, unloaded), and the method may alter its behavior based on that reason to handle different cleanup or drop logic.
+reason: an Entity.RemovalReason value that indicates why the entity is being removed (for example, player-initiated, despawn, or death) and may influence removal logic or effects.
 
 #### Parameters
 
@@ -502,9 +586,9 @@ def readCustomDataFromNbt(NbtCompound nbt):
 
 #### Description
 
-Reads the entity's custom state and properties from the provided NBT compound so the BroodMotherEntity can restore its persistent data (such as custom attributes, timers, or flags) when loaded from disk or transferred.
+Reads the entity's custom persistent state from the provided NBT compound and restores any custom fields or properties for this BroodMotherEntity.
 
-Typically this method deserializes values stored in the NBT into the entity's fields.
+It parses relevant keys from the NbtCompound and applies them to the entity instance so its state is reconstructed when loading from disk or chunk data.
 
 #### Parameters
 
@@ -532,9 +616,12 @@ def writeCustomDataToNbt(NbtCompound nbt):
 
 #### Description
 
-Writes the entity's custom persistent data into the provided NbtCompound so that the BroodMotherEntity's state can be saved (for example when the world is stored).
+Writes the entity's custom state and properties into the provided NbtCompound so the BroodMotherEntity can persist its custom data when the world is saved or transferred.
 
-It serializes any additional fields or properties that need to persist across game loads into the given NBT object.
+This method serializes any extra fields that are not handled by the default entity saving logic into the given NBT compound.
+
+
+nbt is the NbtCompound object that will be populated with the entity's custom data; it serves as the destination container for serialized state.
 
 #### Parameters
 
@@ -562,9 +649,9 @@ def onDeath(DamageSource source):
 
 #### Description
 
-Called when the BroodMotherEntity dies; this method executes the entity's death handling logic using information about what caused the death.
+Handles the entity's death when it takes fatal damage from the given source.
 
-It is responsible for performing any cleanup, effects, or game-state updates that should occur at the moment of death.
+This method performs the necessary death logic for the BroodMotherEntity such as reacting to the cause of death, running death-related effects, and any cleanup or drop/spawn behavior tied to dying.
 
 #### Parameters
 
@@ -592,12 +679,9 @@ def createChild(ServerWorld world, PassiveEntity entity):
 
 #### Description
 
-Creates a child entity in the given server world associated with the provided passive entity (presumably acting as the parent or template).
+Creates and spawns a child entity in the given ServerWorld using the provided PassiveEntity as the parent or template.
 
-The method handles instantiation and placement of the new child within the specified ServerWorld.
-
-
-Returns the created child entity instance, or null if creation fails.
+It handles initializing and placing the new child entity into the specified world context.
 
 #### Parameters
 
@@ -626,9 +710,14 @@ def isBreedingItem(ItemStack stack):
 
 #### Description
 
-Determines whether the provided ItemStack can be used as a breeding item for the BroodMotherEntity.
+Determines whether the provided ItemStack qualifies as a breeding item for this entity.
 
-The method inspects the given stack and returns true if it qualifies as a breeding item and false otherwise.
+The method evaluates the item stack and returns whether it should be considered a valid item to trigger breeding behavior.
+
+
+stack is the ItemStack to test; it represents the item (and quantity) being checked to see if it is a valid breeding item.
+
+Returns a boolean indicating whether the given ItemStack is considered a breeding item (true) or not (false).
 
 #### Parameters
 

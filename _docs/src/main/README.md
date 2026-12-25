@@ -4,7 +4,7 @@
 
 # 📁 main
 
-> **Purpose:** Top-level build/source directory that organizes the project's primary Java source root and associated runtime resources under src/main.
+> **Purpose:** Hosts the project's primary source roots used at build and runtime, providing the Java package root and locations for runtime resources within the module.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -14,20 +14,21 @@
 
 - [Overview](#overview)
 - [Subdirectories](#subdirectories)
+- [Dependencies](#dependencies)
 - [Architecture Notes](#architecture-notes)
 
 ---
 
 ## Overview
 
-This directory functions as the primary source root area for the project. At the root level there are no direct source files; instead the layout exposes subdirectories that hold the actual deliverables. The documented java/ subdirectory is the top-level Java source root and is intended to host package-structured Java code in nested subpackages rather than hosting Java files directly at this level. The resources subdirectory holds non-code runtime files needed by the application (configuration, static assets, etc.).
+This directory acts as the module-level source container for the project's runtime artifacts. At this level the primary documented content is a top-level Java source root (java/) which groups the project's Java packages and exposes the package hierarchy used by the application runtime and mod entry point. The java/ subdirectory is the canonical place where package directories (for example, 'com') are located; the java/ folder itself does not hold source files directly at its root but organizes package directories under which all Java source files for the project are placed.
 
-Together, these subdirectories separate compiled source code from runtime resources: src/main/java contains the organized package tree for Java sources, and src/main/resources centralizes files that accompany those sources at runtime. Developers navigate into the java/ tree to find package-specific implementation and into resources to find application assets; this directory acts as the entry point for build tools and developers to locate the canonical source and resource roots for the application module.
+In addition to the java/ source root, there are other entries present in this directory (for example, a resources subdirectory is present but not documented here). Together, the java/ source root and any accompanying resource directories form the compile-time and runtime inputs for the module: java/ provides the package layout for compiled classes and the other directories supply non-code assets consumed at runtime. This directory therefore serves as the bridge between project structure and the build/runtime system by grouping code packages and collocated resources in a predictable layout.
 
 
 ### File Organization
 
-This directory is organized as a hierarchical source root: it exposes the java/ package root (no Java files at this root level) and a resources subdirectory. The intent is to keep language-specific source code under the java/ package hierarchy and place non-Java runtime files in resources, keeping responsibilities separated and easy to locate.
+This directory uses a hierarchical organization: a source root (java/) acts as the package root under which package-level directories are placed. Root-level files are not documented here; package code is organized beneath the java/ directory so that build tools and the runtime can locate package hierarchies consistently.
 
 ## 📂 Subdirectories
 
@@ -35,30 +36,30 @@ This directory contains the following subdirectories:
 
 ### [📁 java](./java/README.md)
 
-**Purpose:** Root Java source directory that serves as the package root for the project's Java code and exposes subpackages (no Java files at this level).
+**Purpose:** Top-level Java source root that groups the project's Java packages and exposes the package hierarchy used by the application runtime and mod entry point.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
+## Dependencies
 
-### [📁 resources](./resources/README.md)
+### Internal Dependencies
 
-**Purpose:** Holds runtime and configuration resource files that accompany the Java sources (e.g., configs, static assets).
+| Dependency | Usage |
+| --- | --- |
+| [java/ (source packages)](../java/ (source packages).md) | Provides the Java package hierarchy consumed by the build and runtime; it is the location where compile-time sources are organized. |
 
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
-
----
 ## Architecture Notes
 
-- Separation of concerns: source code (java/) is kept separate from runtime assets (resources/) so build tools and developers can target each area explicitly.
-- src/main serves as the canonical module source root that build systems expect for compilation and packaging; keep this layout stable to avoid disrupting automation.
+- This directory separates language-specific source roots (java/) from other assets; java/ serves strictly as the package root rather than holding source files directly at its immediate root.
+- Keeping package directories under a single source root allows build tools and the runtime to locate and compile sources consistently across environments.
 
 ---
 
 ## Navigation
 
 **↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [java](./java/README.md) • [resources](./resources/README.md)
+**🔗 Related:** [java](./java/README.md)
 
 ---
 

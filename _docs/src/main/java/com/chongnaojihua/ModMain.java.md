@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/ModMain.java", "source_sha": "f06259d3e061945e734ace4dd5931782edf7afd8", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/ModMain.java", "source_sha": "83ea5b999d867c1fc8fa3ecda5c1bb1e0d8a2ef8", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T01:06:10Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,14 +6,15 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/ModMain.java",
-  "source_hash": "08f960dbeec55da865254280d9760e783fb671a0a007fe482c80e1f791edbc9d",
-  "last_updated": "2026-12-25T00:50:05.907368+00:00",
-  "git_sha": "f06259d3e061945e734ace4dd5931782edf7afd8",
-  "tokens_used": 1289,
+  "source_hash": "b4c786680a2abe782b79162e80c819758016dbe59e4e408b357d2748136fb11b",
+  "last_updated": "2026-12-25T01:05:32.259182+00:00",
+  "git_sha": "83ea5b999d867c1fc8fa3ecda5c1bb1e0d8a2ef8",
+  "tokens_used": 1403,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
     "import com.chongnaojihua.block.ModBlocks;",
+    "import com.chongnaojihua.brain.MotherBrainThread;",
     "import com.chongnaojihua.entity.ModEntities;",
     "import net.fabricmc.api.ModInitializer;",
     "import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;",
@@ -54,9 +55,7 @@
 
 ## Overview
 
-This Java source file defines the main mod entry point for the 'chongnaojihua' mod and provides initialization behavior when the mod is loaded. It declares the mod ID constant and a SLF4J logger instance for runtime logging, and it implements an onInitialize method (from the Fabric ModInitializer interface) that is responsible for triggering registration of mod content and wiring runtime callbacks used by the mod. The file imports registries and runtime handlers for blocks, entities, world generation/spawning, and server-side events and commands, indicating that its initialization coordinates those subsystems.
-
-During initialization the code coordinates registration calls for ModBlocks, ModEntities, MotherRegistry, and MotherSpawner, and it hooks into Fabric server lifecycle and command registration APIs (ServerWorldEvents and CommandRegistrationCallback). The presence of the CommandManager and ServerWorld types in the imports shows the initializer also integrates server command handling and world-level event handling as part of startup behavior. The LOGGER constant provides a consistent logging handle for messages emitted during these processes.
+This source file defines the mod entry point for the chongnaojihua mod and provides the onInitialize method that the Fabric loader calls when the mod is initialized. The class exposes the module ID (MOD_ID) and a module logger (LOGGER) and uses imports from the Fabric API, Minecraft server command/World types, and the mod's own registries and runtime components. During initialization it wires together the mod's block and entity registries, registers server-side world and command callbacks, and starts the mod's runtime components such as the Mother-related registry, spawner, and brain thread.
 
 ## Dependencies
 
@@ -65,6 +64,7 @@ During initialization the code coordinates registration calls for ModBlocks, Mod
 | Module | Usage |
 | --- | --- |
 | `import com.chongnaojihua.block.ModBlocks;` | import com.chongnaojihua.block.ModBlocks; |
+| `import com.chongnaojihua.brain.MotherBrainThread;` | import com.chongnaojihua.brain.MotherBrainThread; |
 | `import com.chongnaojihua.entity.ModEntities;` | import com.chongnaojihua.entity.ModEntities; |
 | `import net.fabricmc.api.ModInitializer;` | import net.fabricmc.api.ModInitializer; |
 | `import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;` | import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback; |
@@ -83,18 +83,19 @@ This file is part of the **chongnaojihua** directory. View the [directory index]
 
 ## Architecture Notes
 
-- Implements the Fabric ModInitializer entry point pattern (onInitialize).
-- Uses Fabric API lifecycle hooks for server world events and command registration.
-- Centralized initialization that delegates to specific registries (blocks, entities, world spawn/registry).
-- Consistent logging via an SLF4J Logger instance.
+- Uses Fabric API lifecycle and command registration callbacks (ServerWorldEvents, CommandRegistrationCallback).
+- Separates content/registration into dedicated modules (ModBlocks, ModEntities, MotherRegistry, MotherSpawner).
+- Exposes a module-level logger and identifier constants (MOD_ID, LOGGER).
+- Introduces a dedicated thread-like component for AI/behavior work (MotherBrainThread).
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Provide a mod identifier constant (MOD_ID) and a shared SLF4J logger (LOGGER) used by the mod.
-- Implement the onInitialize entry point invoked by the Fabric loader to perform mod startup tasks.
-- Invoke registration of blocks and entities through ModBlocks and ModEntities during initialization.
-- Register world-related components via MotherRegistry and MotherSpawner and hook into server world events and command registration callbacks.
+- Provide the mod identifier via the MOD_ID constant and a logger via LOGGER for use during startup and runtime.
+- Serve as the Fabric ModInitializer by implementing onInitialize, which sets up the mod at load time.
+- Invoke registration and startup of mod subsystems including blocks (ModBlocks) and entities (ModEntities).
+- Register server-side event and command callbacks (via ServerWorldEvents and CommandRegistrationCallback/CommandManager) and integrate Mother-related world systems (MotherRegistry and MotherSpawner).
+- Start or delegate runtime behavior related to the Mother AI/behavior thread (MotherBrainThread).
 
 
 ---
@@ -125,9 +126,9 @@ def onInitialize():
 
 #### Description
 
-This function performs initialization for the ModMain class when the mod is started.
+This is the module's initialization routine that runs when the application/mod is initialized.
 
-It contains the startup logic that prepares the mod's state and registers any components needed at launch.
+It performs startup setup tasks required for the mod to function (e.g., registering components, configuring state, or hooking into the host environment).
 
 #### Complexity
 

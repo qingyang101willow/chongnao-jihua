@@ -15,26 +15,47 @@ public final class MotherBrainThread implements AutoCloseable {
     private static final java.util.Set<UUID> PENDING = ConcurrentHashMap.newKeySet();
     private static final ConcurrentHashMap<UUID, AtomicReference<BrainSnapshot>> SNAPSHOTS =
             new ConcurrentHashMap<>();
-    private static final Thread WORKER;
+    private static volatile Thread worker;
     private final UUID ownerUuid;
 
     static {
-        WORKER = new Thread(MotherBrainThread::runWorker, "chongnaojihua-mother-brain");
-        WORKER.setDaemon(true);
-        WORKER.start();
+        ensureWorkerRunning();
     }
 
     public MotherBrainThread(UUID ownerUuid) {
         this.ownerUuid = ownerUuid;
         SNAPSHOTS.put(ownerUuid, new AtomicReference<>(BrainSnapshot.empty(0L)));
+        ensureWorkerRunning();
     }
 
     public boolean offer(SensoryFrame frame) {
+        ensureWorkerRunning();
         LATEST_FRAMES.put(ownerUuid, frame);
         if (PENDING.add(ownerUuid)) {
-            return INPUT_QUEUE.offer(ownerUuid);
+            if (!INPUT_QUEUE.offer(ownerUuid)) {
+                PENDING.remove(ownerUuid);
+                return false;
+            }
         }
         return true;
+    }
+
+    private static synchronized void ensureWorkerRunning() {
+        if (worker == null || !worker.isAlive()) {
+            Thread replacement = new Thread(MotherBrainThread::runWorker, "chongnaojihua-mother-brain");
+            replacement.setDaemon(true);
+            worker = replacement;
+            replacement.start();
+        }
+    }
+
+    public static boolean isWorkerRunning() {
+        Thread current = worker;
+        return current != null && current.isAlive();
+    }
+
+    public static int pendingFrameCount() {
+        return LATEST_FRAMES.size();
     }
 
     public BrainSnapshot readSnapshot() {
@@ -60,6 +81,14 @@ public final class MotherBrainThread implements AutoCloseable {
                 break;
             } catch (RuntimeException exception) {
                 ModMain.LOGGER.error("Mother brain inference failed", exception);
+            } finally {
+                if (Thread.currentThread().isInterrupted()) {
+                    synchronized (MotherBrainThread.class) {
+                        if (worker == Thread.currentThread()) {
+                            worker = null;
+                        }
+                    }
+                }
             }
         }
     }
@@ -69,6 +98,7 @@ public final class MotherBrainThread implements AutoCloseable {
         MotorCommand command;
 
         if (frame.threatLevel() >= 0.5f) {
+            float yaw = frame.proprioception()[3] * 360.0f + 180.0f;
             intent = new Intent(
                     IntentType.EMERGENCY_FLEE,
                     frame.motherPos(),
@@ -77,8 +107,8 @@ public final class MotherBrainThread implements AutoCloseable {
                     Map.of("threat", (double) frame.threatLevel())
             );
             command = new MotorCommand(
-                    Vec3d.ZERO,
-                    180.0f,
+                    directionFromYaw(yaw).multiply(0.16),
+                    0.0f,
                     0.0f,
                     false,
                     true,
@@ -86,6 +116,11 @@ public final class MotherBrainThread implements AutoCloseable {
                     frame.threatLevel()
             );
         } else if (frame.resourceDensity() >= 0.25f) {
+            float[] spatial = frame.spatial();
+            Vec3d resourceDirection = new Vec3d(spatial[2], 0.0, spatial[3]);
+            if (resourceDirection.lengthSquared() < 1.0E-5) {
+                resourceDirection = directionFromYaw(frame.proprioception()[3] * 360.0f);
+            }
             intent = new Intent(
                     IntentType.GATHER_RESOURCE,
                     frame.motherPos(),
@@ -94,7 +129,7 @@ public final class MotherBrainThread implements AutoCloseable {
                     Map.of("density", (double) frame.resourceDensity())
             );
             command = new MotorCommand(
-                    Vec3d.ZERO,
+                    resourceDirection.normalize().multiply(0.12),
                     0.0f,
                     0.0f,
                     false,
@@ -103,6 +138,7 @@ public final class MotherBrainThread implements AutoCloseable {
                     frame.resourceDensity()
             );
         } else {
+            float yaw = frame.proprioception()[3] * 360.0f;
             intent = new Intent(
                     IntentType.EXPLORE,
                     frame.motherPos(),
@@ -111,8 +147,8 @@ public final class MotherBrainThread implements AutoCloseable {
                     Map.of("tick", (double) frame.tick())
             );
             command = new MotorCommand(
-                    Vec3d.ZERO,
-                    45.0f,
+                    directionFromYaw(yaw).multiply(0.12),
+                    0.0f,
                     0.0f,
                     false,
                     false,
@@ -130,10 +166,22 @@ public final class MotherBrainThread implements AutoCloseable {
         );
     }
 
+    private static Vec3d directionFromYaw(float yawDegrees) {
+        double yawRadians = Math.toRadians(yawDegrees);
+        return new Vec3d(-Math.sin(yawRadians), 0.0, Math.cos(yawRadians));
+    }
+
     @Override
     public void close() {
-        SNAPSHOTS.remove(ownerUuid);
+        close(false);
+    }
+
+    public void close(boolean preserveSnapshot) {
+        INPUT_QUEUE.remove(ownerUuid);
         LATEST_FRAMES.remove(ownerUuid);
         PENDING.remove(ownerUuid);
+        if (!preserveSnapshot) {
+            SNAPSHOTS.remove(ownerUuid);
+        }
     }
 }

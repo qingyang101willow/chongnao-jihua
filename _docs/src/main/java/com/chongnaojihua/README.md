@@ -4,12 +4,12 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua",
-  "directory_hash": "c9186a262e4a0fe1e291c822cb347b2c02cf12235bfca6588e0c8a4af80c12a3",
+  "directory_hash": "0a8ea88a158ebf12afaf22f4ffa12218f3665702581295496efa5047abe778a9",
   "file_count": 3,
   "file_hashes": {
     "BroodMotherEggItem.java": "8665c2fa0862c3c2",
     "ModItems.java": "6bde5298cb0231be",
-    "ModMain.java": "0b4dfe0ad8d15245"
+    "ModMain.java": "450930a2ff60065a"
   }
 }
 ```
@@ -22,7 +22,7 @@
 
 # 📁 chongnaojihua
 
-> **Purpose:** Houses the Java sources that define mod items and the main mod entry point for the 'chongnaojihua' mod, plus organized subpackages implementing agents, blocks, entities, client, world, brain, and system logic.
+> **Purpose:** Contains the core Java sources that define mod items and the mod entry point for the chongnaojihua project, coordinating item definitions and registration used at mod initialization.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -40,14 +40,14 @@
 
 ## Overview
 
-The src/main/java/com/chongnaojihua directory contains the root-level Java sources that set up and register in-mod items and provide the primary mod initialization point. At the root there are three files: ModMain.java (the main mod entry point which performs initialization when the mod is loaded), ModItems.java (centralizes declaration and registration of mod items), and BroodMotherEggItem.java (a concrete item class integrated with the Minecraft mod environment). These root files are the primary entry points for item registration and mod startup behavior.
+This directory holds the root-level Java sources that provide item definitions and the primary mod entry point. At the root there are three files: BroodMotherEggItem.java which defines an item class integrated with the Minecraft mod environment, ModItems.java which centralizes declaration and registration of mod items, and ModMain.java which defines the mod entry point and provides the onInitialize method invoked by the Fabric loader when the mod is initialized. These files are focused on item-level behavior and registration tied to the mod lifecycle.
 
-This directory also organizes domain-specific code into focused subpackages. The agent/ subdirectory implements agent decision and completion logic for sub-agents; block/ contains custom block implementations and their registration (HiveBlock.java and ModBlocks.java); brain/ houses core agent brain logic including snapshotting, intent/motor representations and a dedicated worker thread for the Mother Brain system; client/ holds client-side initialization and rendering classes (ModClient.java, InsectModel.java, renderer); entity/ defines the various game entities and a registration helper (seven entity classes and registration support); system/ implements saturation management logic; and world/ provides server-side persistent mother registry and runtime spawning support. Together, the root-level item and mod entry files coordinate with these subpackages: items and blocks are declared/registered at root-level helpers while the subpackages provide concrete implementations for runtime behavior, client rendering, entity definitions, system mechanics, and server persistence, forming the mod's core runtime components.
+Below the root-level sources, multiple subdirectories organize related functionality: agent/ (agent decision and task-completion logic), block/ (custom block implementations and registration), brain/ (core agent brain, intents, sensory snapshots, and coordinating thread for the mother brain subsystem), client/ (client-side initialization and entity model/renderer code), entity/ (entity class implementations and entity registration), system/ (saturation management logic and enums/constants), and world/ (server-side persistence and spawn management for BroodMother entities). Together, the root item definitions and ModMain entry point integrate with these components: items defined here are registered during initialization and used by entities, blocks, and world systems implemented in the listed subpackages. The structure supports a modular mod where registration and lifecycle entry are centralized while implementation details live in focused subpackages.
 
 
 ### File Organization
 
-Top-level root provides mod entry and item registration sources; functional areas are split into subpackages (agent, block, brain, client, entity, system, world) that group related implementations and registration helpers. This keeps initialization and declarations at the root while implementation details live in focused subdirectories.
+Root-level files focus on item definitions and the mod entry point. Feature-specific implementations are grouped into subpackages (agent, block, brain, client, entity, system, world) so that registration and lifecycle code at the root integrates implementations from each focused module.
 
 ## 📂 Subdirectories
 
@@ -71,7 +71,7 @@ This directory contains the following subdirectories:
 
 ### [📁 brain](./brain/README.md)
 
-**Purpose:** Houses core agent brain logic for snapshotting, intent/motor representations, and a dedicated thread to collect and serve positional and sensory data for the Mother Brain system.
+**Purpose:** Contains core Java source files implementing the agent brain, intent and motor command types, sensory snapshots, and a coordinating mother brain thread.
 
 ![Files: 8](https://img.shields.io/badge/Files-8-blue)
 
@@ -79,7 +79,7 @@ This directory contains the following subdirectories:
 
 ### [📁 client](./client/README.md)
 
-**Purpose:** Contains client-side Java classes responsible for initializing the mod on the Minecraft client and providing the insect entity's model and renderer for client rendering.
+**Purpose:** Contains client-side initialization and the insect entity model and renderer used for client rendering.
 
 ![Files: 3](https://img.shields.io/badge/Files-3-blue)
 
@@ -87,7 +87,7 @@ This directory contains the following subdirectories:
 
 ### [📁 entity](./entity/README.md)
 
-**Purpose:** Contains Java entity classes and a module-level registration helper that define custom game entities and their attributes for the mod.
+**Purpose:** Contains Java entity classes and module-level registration code for custom game entities used by the mod.
 
 ![Files: 7](https://img.shields.io/badge/Files-7-blue)
 
@@ -95,7 +95,7 @@ This directory contains the following subdirectories:
 
 ### [📁 system](./system/README.md)
 
-**Purpose:** Contains code implementing saturation management behavior and related enums/constants used by the system's saturation logic.
+**Purpose:** Contains saturation management implementation and related enums/constants used by the system's saturation logic.
 
 ![Files: 1](https://img.shields.io/badge/Files-1-blue)
 
@@ -103,7 +103,7 @@ This directory contains the following subdirectories:
 
 ### [📁 world](./world/README.md)
 
-**Purpose:** Contains server-side components that manage persistent 'mother' registry data and runtime spawning of BroodMotherEntity instances on a Minecraft server.
+**Purpose:** Contains server-side world-level components responsible for persistent world data storage and spawn management for BroodMother entities.
 
 ![Files: 2](https://img.shields.io/badge/Files-2-blue)
 
@@ -122,18 +122,18 @@ This directory contains the following subdirectories:
 
 | Dependency | Usage |
 | --- | --- |
-| `Minecraft mod environment` | Used by root files and subpackages for item/block/entity registration, client rendering, and server-side spawning; BroodMotherEggItem and ModMain explicitly integrate with this environment. |
+| `Fabric loader` | ModMain relies on the Fabric loader lifecycle (onInitialize) for mod initialization as indicated in the ModMain.java purpose. |
 
 ### Internal Dependencies
 
 | Dependency | Usage |
 | --- | --- |
-| `subpackages (agent, block, brain, client, entity, system, world)` | Provide implementation details used by the root registration and initialization code; these internal modules are consumed by ModMain and other registration helpers. |
+| [subpackages (entity, block, world, etc.)](../subpackages (entity, block, world, etc/).md) | Root files register and integrate items with implementations and registration code found in the listed subdirectories. |
 
 ## Architecture Notes
 
-- Initialization and registration entry points are centralized at the root (ModMain and ModItems) while implementation details and domain logic are separated into subpackages to isolate responsibilities (e.g., entity behavior in entity/, client rendering in client/).
-- Item and block declarations are separated from runtime implementations: declaration/registration helpers exist at module roots while concrete classes live in focused subdirectories.
+- Centralized initialization: ModMain serves as the single entry point for startup initialization and delegates registration to module-specific registration classes such as ModItems.
+- Modular organization: Feature areas (entities, blocks, brain, agent, client, system, world) are separated into subpackages so implementations are isolated from registration and lifecycle code.
 
 ---
 

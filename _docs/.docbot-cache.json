@@ -85,13 +85,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 95,
-            "line_start": 21,
+            "line_end": 111,
+            "line_start": 22,
             "name": "onInitialize",
             "qualified_name": "onInitialize",
             "response": {
               "parameters_summary": null,
-              "purpose": "This function performs initialization for the ModMain class when the mod is started. It contains the startup logic that prepares the mod's state and registers any components needed at launch.\n",
+              "purpose": "This is the module's initialization routine that runs when the application/mod is initialized. It performs startup setup tasks required for the mod to function (e.g., registering components, configuring state, or hooking into the host environment).\n",
               "returns_summary": null
             },
             "signature": "def onInitialize():"
@@ -100,27 +100,28 @@
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Provide a mod identifier constant (MOD_ID) and a shared SLF4J logger (LOGGER) used by the mod.",
-            "Implement the onInitialize entry point invoked by the Fabric loader to perform mod startup tasks.",
-            "Invoke registration of blocks and entities through ModBlocks and ModEntities during initialization.",
-            "Register world-related components via MotherRegistry and MotherSpawner and hook into server world events and command registration callbacks."
+            "Provide the mod identifier via the MOD_ID constant and a logger via LOGGER for use during startup and runtime.",
+            "Serve as the Fabric ModInitializer by implementing onInitialize, which sets up the mod at load time.",
+            "Invoke registration and startup of mod subsystems including blocks (ModBlocks) and entities (ModEntities).",
+            "Register server-side event and command callbacks (via ServerWorldEvents and CommandRegistrationCallback/CommandManager) and integrate Mother-related world systems (MotherRegistry and MotherSpawner).",
+            "Start or delegate runtime behavior related to the Mother AI/behavior thread (MotherBrainThread)."
           ],
           "notable_patterns": [
-            "Implements the Fabric ModInitializer entry point pattern (onInitialize).",
-            "Uses Fabric API lifecycle hooks for server world events and command registration.",
-            "Centralized initialization that delegates to specific registries (blocks, entities, world spawn/registry).",
-            "Consistent logging via an SLF4J Logger instance."
+            "Uses Fabric API lifecycle and command registration callbacks (ServerWorldEvents, CommandRegistrationCallback).",
+            "Separates content/registration into dedicated modules (ModBlocks, ModEntities, MotherRegistry, MotherSpawner).",
+            "Exposes a module-level logger and identifier constants (MOD_ID, LOGGER).",
+            "Introduces a dedicated thread-like component for AI/behavior work (MotherBrainThread)."
           ],
-          "summary": "This Java source file defines the main mod entry point for the 'chongnaojihua' mod and provides initialization behavior when the mod is loaded. It declares the mod ID constant and a SLF4J logger instance for runtime logging, and it implements an onInitialize method (from the Fabric ModInitializer interface) that is responsible for triggering registration of mod content and wiring runtime callbacks used by the mod. The file imports registries and runtime handlers for blocks, entities, world generation/spawning, and server-side events and commands, indicating that its initialization coordinates those subsystems.\n\nDuring initialization the code coordinates registration calls for ModBlocks, ModEntities, MotherRegistry, and MotherSpawner, and it hooks into Fabric server lifecycle and command registration APIs (ServerWorldEvents and CommandRegistrationCallback). The presence of the CommandManager and ServerWorld types in the imports shows the initializer also integrates server command handling and world-level event handling as part of startup behavior. The LOGGER constant provides a consistent logging handle for messages emitted during these processes.\n"
+          "summary": "This source file defines the mod entry point for the chongnaojihua mod and provides the onInitialize method that the Fabric loader calls when the mod is initialized. The class exposes the module ID (MOD_ID) and a module logger (LOGGER) and uses imports from the Fabric API, Minecraft server command/World types, and the mod's own registries and runtime components. During initialization it wires together the mod's block and entity registries, registers server-side world and command callbacks, and starts the mod's runtime components such as the Mother-related registry, spawner, and brain thread.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 703,
-        "tokens_output": 586
+        "tokens_input": 710,
+        "tokens_output": 693
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:50:05Z",
+      "generated_at": "2026-12-25T01:05:32Z",
       "model": "gpt-5-mini",
-      "source_sha": "f06259d3e061945e734ace4dd5931782edf7afd8"
+      "source_sha": "83ea5b999d867c1fc8fa3ecda5c1bb1e0d8a2ef8"
     },
     "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java": {
       "description": {
@@ -136,13 +137,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 30,
-            "line_start": 27,
+            "line_end": 29,
+            "line_start": 25,
             "name": "MotherBrainThread",
             "qualified_name": "MotherBrainThread",
             "response": {
-              "parameters_summary": null,
-              "purpose": "Constructs and initializes a MotherBrainThread instance that is associated with the provided owner UUID. This constructor ties the new thread's internal state and behavior to the specified owner so it can operate on behalf of that entity.\n",
+              "parameters_summary": "ownerUuid is the UUID of the owner entity that this MotherBrainThread will be associated with; it identifies which entity owns or is linked to the created thread.",
+              "purpose": "Constructs and initializes a MotherBrainThread instance that is associated with a specific owner identified by the provided UUID. It sets up the new thread object so it can operate on or represent the owner entity within the system.\n",
               "returns_summary": null
             },
             "signature": "def MotherBrainThread(UUID ownerUuid):"
@@ -155,14 +156,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 38,
-            "line_start": 32,
+            "line_end": 41,
+            "line_start": 31,
             "name": "offer",
             "qualified_name": "offer",
             "response": {
-              "parameters_summary": "frame is the SensoryFrame instance representing a chunk of sensory input to be offered to the MotherBrainThread for processing or queuing.",
-              "purpose": "Accepts a SensoryFrame for the MotherBrainThread to process or enqueue. It hands off incoming sensory data (a frame) to the thread's internal handling logic.\n",
-              "returns_summary": "The extracted signature does not specify a return type, so the return behavior is not indicated in the provided information."
+              "parameters_summary": null,
+              "purpose": "Accepts a SensoryFrame and hands it to the MotherBrainThread for processing or queuing. In other words, this method provides new sensory input to the thread so it can incorporate or act on that frame.\n",
+              "returns_summary": null
             },
             "signature": "def offer(SensoryFrame frame):"
           },
@@ -174,13 +175,51 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 43,
-            "line_start": 40,
+            "line_end": 55,
+            "line_start": 52,
+            "name": "isWorkerRunning",
+            "qualified_name": "isWorkerRunning",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks whether the worker thread managed by MotherBrainThread is currently active and running. It determines the running state of that worker and reports it.\n",
+              "returns_summary": "Returns a boolean indicating whether the worker thread is currently running (true) or not (false)."
+            },
+            "signature": "def isWorkerRunning():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 59,
+            "line_start": 57,
+            "name": "pendingFrameCount",
+            "qualified_name": "pendingFrameCount",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the number of frames that are currently pending processing by the MotherBrainThread, i.e., how many frames are queued or awaiting handling.\n",
+              "returns_summary": "An integer representing the count of pending frames."
+            },
+            "signature": "def pendingFrameCount():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 64,
+            "line_start": 61,
             "name": "readSnapshot",
             "qualified_name": "readSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Reads a snapshot for the MotherBrainThread, loading persisted state or a saved point-in-time representation so the thread can restore or update its internal state. The method name implies it accesses stored snapshot data and integrates it into the running thread's context.\n",
+              "purpose": "Reads and loads a stored snapshot relevant to the MotherBrainThread, restoring in-memory state from persisted snapshot data so the thread can continue processing from that saved point. It encapsulates the logic for retrieving and interpreting the snapshot contents used by the MotherBrainThread.\n",
               "returns_summary": null
             },
             "signature": "def readSnapshot():"
@@ -193,13 +232,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 65,
-            "line_start": 45,
+            "line_end": 94,
+            "line_start": 66,
             "name": "runWorker",
             "qualified_name": "runWorker",
             "response": {
               "parameters_summary": null,
-              "purpose": "Executes the worker logic for the MotherBrainThread, performing the thread's main task loop and managing worker lifecycle and task processing. It encapsulates the runtime behavior of a worker thread within the MotherBrainThread class.\n",
+              "purpose": "Starts and runs the worker logic for the MotherBrainThread\u2014likely executing the thread's main loop or task processing routine. It coordinates worker activity and keeps the thread performing its designated work while the thread is active.\n",
               "returns_summary": null
             },
             "signature": "def runWorker():"
@@ -212,14 +251,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 131,
-            "line_start": 67,
+            "line_end": 167,
+            "line_start": 96,
             "name": "createSnapshot",
             "qualified_name": "createSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Create an internal snapshot representation from the provided sensory input frame so the MotherBrainThread can capture the current perceived state. The method translates the incoming SensoryFrame into a stored snapshot that the thread can use for processing, decision-making, or logging.\n",
-              "returns_summary": "Returns a snapshot object (an internal representation of the sensory state) that encapsulates the information extracted from the given SensoryFrame for later use by the thread."
+              "purpose": "Create a snapshot representation of the provided sensory input frame. The method captures or converts the given SensoryFrame into an internal snapshot form for later processing, storage, or analysis within the MotherBrainThread.\n",
+              "returns_summary": null
             },
             "signature": "def createSnapshot(SensoryFrame frame):"
           },
@@ -231,43 +270,188 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 138,
-            "line_start": 134,
+            "line_end": 172,
+            "line_start": 169,
+            "name": "directionFromYaw",
+            "qualified_name": "directionFromYaw",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Compute a movement or orientation direction based on a yaw angle given in degrees. The function maps the provided yawDegrees value to a directional result used by the calling code.\n",
+              "returns_summary": "Returns a value representing the direction corresponding to the given yaw angle (for example a cardinal or relative direction indicator)."
+            },
+            "signature": "def directionFromYaw(float yawDegrees):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 177,
+            "line_start": 175,
             "name": "close",
             "qualified_name": "close",
             "response": {
               "parameters_summary": null,
-              "purpose": "Close performs shutdown/cleanup for the MotherBrainThread. It releases any held resources and stops or signals termination of the thread's ongoing activity.\n",
+              "purpose": "Closes and cleans up the MotherBrainThread, releasing any resources held by the thread and performing any necessary shutdown operations so the thread can terminate cleanly.\n",
               "returns_summary": null
             },
             "signature": "def close():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 186,
+            "line_start": 179,
+            "name": "close",
+            "qualified_name": "close",
+            "response": {
+              "parameters_summary": "preserveSnapshot: when true, the method will keep or persist the thread's current state (a snapshot) as part of the shutdown; when false, it will shut down without saving that snapshot.",
+              "purpose": "Shuts down and cleans up the MotherBrainThread, releasing resources and stopping any background activity. If requested, it optionally preserves or writes out a snapshot of the thread's state before completing the shutdown.\n",
+              "returns_summary": null
+            },
+            "signature": "def close(boolean preserveSnapshot):"
           }
         ],
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Accept new work items via offer and enqueue them for background processing.",
-            "Run a background worker loop (runWorker) that consumes the queue and updates internal state.",
-            "Create a point-in-time representation of internal state with createSnapshot and expose it via readSnapshot.",
-            "Maintain a concurrent mapping from UUID to Vec3d and coordinate access using LinkedBlockingQueue, ConcurrentHashMap, and AtomicReference.",
-            "Provide a close operation to shut down the worker and clean up resources."
+            "Accept and enqueue work items via offer for processing by a background worker.",
+            "Track and report worker status with isWorkerRunning and pendingFrameCount.",
+            "Run the background processing loop through runWorker and gracefully stop processing via two close variants.",
+            "Capture and expose state with createSnapshot and readSnapshot to support snapshot-based reads of current data.",
+            "Provide a small utility, directionFromYaw, to compute a Vec3d direction from a yaw angle."
           ],
           "notable_patterns": [
-            "Uses concurrent collections (LinkedBlockingQueue, ConcurrentHashMap) for thread-safe queuing and storage",
-            "Uses an AtomicReference to hold and publish the latest snapshot atomically",
-            "Worker thread pattern: runWorker consumes a queue and updates state in the background",
-            "UUID-to-Vec3d mapping for tracking spatial data keyed by unique identifiers"
+            "Uses concurrent collections (LinkedBlockingQueue, ConcurrentHashMap) for thread-safe queuing and shared state.",
+            "Employs AtomicReference to hold and update shared snapshot or worker state atomically.",
+            "Provides a producer-consumer / worker thread model with explicit start/run and close lifecycle functions.",
+            "Includes a deterministic utility function to convert angular orientation (yaw) into a 3D direction vector (Vec3d)."
           ],
-          "summary": "This source file implements a dedicated worker thread responsible for collecting, storing, and serving position snapshots and related events for the \"Mother Brain\" system. It exposes a constructor and functions to offer new items into a processing queue, run the worker loop that consumes that queue, create snapshots of the current internal state, and provide read access to those snapshots. The implementation uses concurrent data structures to coordinate access to queued work and to maintain a mapping keyed by UUID, with Vec3d used for spatial data and an AtomicReference used to hold the most recent snapshot.\n"
+          "summary": "This file defines a thread-oriented component responsible for coordinating work items and state snapshots for the \"mother brain\" subsystem. It exposes an offer-based queueing API to submit work, facilities to create and read snapshots of the current state, and runtime controls to run and close a worker loop. Concurrency primitives such as LinkedBlockingQueue, ConcurrentHashMap, and AtomicReference are used to manage pending frames, worker state, and shared snapshots, and utility functions include a directionFromYaw conversion likely used to translate yaw angles into Vec3d direction vectors. The module also references ModMain and UUID, indicating integration points with a larger application for identification and main application context.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 1522,
-        "tokens_output": 1975
+        "tokens_input": 2266,
+        "tokens_output": 2236
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:50:20Z",
+      "generated_at": "2026-12-25T01:05:47Z",
       "model": "gpt-5-mini",
-      "source_sha": "8a37b399419f063f73935d1fbfd54bfc165b69ff"
+      "source_sha": "74ca8e5a69f00c9d57bfda6336ee016e10abb7e1"
+    },
+    "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 19,
+            "line_start": 18,
+            "name": "SensoryFrameEncoder",
+            "qualified_name": "SensoryFrameEncoder",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructs a new SensoryFrameEncoder object. This initializes an instance of the SensoryFrameEncoder class so it can be used to encode sensory frames.\n",
+              "returns_summary": null
+            },
+            "signature": "def SensoryFrameEncoder():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 93,
+            "line_start": 21,
+            "name": "encode",
+            "qualified_name": "encode",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Encodes an in-memory sensory frame structure into its serialized form suitable for transmission or storage. This function transforms the sensory frame's fields into the encoder's output format (for example a byte buffer or byte array) following the encoder's protocol and layout rules.\n",
+              "returns_summary": "Returns the serialized representation of the sensory frame (for example a byte array or ByteBuffer) containing the encoded fields ready for transmission or storage."
+            },
+            "signature": "def encode():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 97,
+            "line_start": 95,
+            "name": "clamp",
+            "qualified_name": "clamp",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Restricts the given floating-point value to a predefined allowable range and returns the adjusted value. In other words, it ensures the input does not exceed the function's internal minimum or maximum limits.\n",
+              "returns_summary": null
+            },
+            "signature": "def clamp(float value):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 101,
+            "line_start": 99,
+            "name": "clampSigned",
+            "qualified_name": "clampSigned",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constrains the input floating-point value to the allowed signed range and returns the result. In other words, it ensures the provided value does not exceed the predefined negative or positive bounds for signed values.\n",
+              "returns_summary": null
+            },
+            "signature": "def clampSigned(float value):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Construct an encoder instance (SensoryFrameEncoder) that holds whatever context is required to produce sensory frames.",
+            "Encode a sensory frame from a ServerWorld and a reference Entity, returning a compact representation of nearby entities, items, positions and related data.",
+            "Provide a clamp(value, min, max) helper to bound unsigned or general numeric values within a given inclusive range.",
+            "Provide a clampSigned(value, min, max) helper to bound signed numeric values within a given inclusive range."
+          ],
+          "notable_patterns": [
+            "Interacts directly with Minecraft server-side domain types (ServerWorld, Entity, LivingEntity, HostileEntity, ItemEntity, BlockPos, Box, UUID).",
+            "Organizes functionality as a small collection of module-level functions: one constructor-like symbol, one main encoding function, and two numeric utility helpers.",
+            "Focused on numeric bounding via dedicated clamp helpers to ensure encoded values fall within expected ranges."
+          ],
+          "summary": "This source file provides functionality to encode a snapshot of in-game sensory information from a Minecraft server world into a compact representation. It references Minecraft server types such as ServerWorld, Entity, ItemEntity, LivingEntity, HostileEntity, BlockPos, Box and UUID to gather spatial and entity-specific data. The module exposes an encoder entry point together with numeric clamping helpers that constrain values to specified ranges, and a constructor-style symbol for initializing the encoder context.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1158,
+        "tokens_output": 1194
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T01:05:40Z",
+      "model": "gpt-5-mini",
+      "source_sha": "e552d1dba118e400cf6e6ff36cd5f69827186d4e"
     },
     "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java": {
       "description": {
@@ -279,19 +463,18 @@
             "is_enum": false,
             "is_protocol": false,
             "is_pydantic_model": false,
-            "line_end": 268,
-            "line_start": 31,
+            "line_end": 376,
+            "line_start": 37,
             "name": "BroodMotherEntity",
             "qualified_name": "BroodMotherEntity",
             "response": {
-              "purpose": "BroodMotherEntity is a data representation class that models a brood mother record within the application. It encapsulates the identity and state of a brood mother for persistence and transfer between layers.\n",
+              "purpose": "BroodMotherEntity represents a domain entity named BroodMother within the com.chongnaojihua.entity package. It serves as a data holder used by the module to represent brood mother records or concepts at the application level.\n",
               "responsibilities": [
-                "Serve as a container for brood mother related data used across the module.",
-                "Provide a stable structure for persisting brood mother information to storage or mapping from storage.",
-                "Act as a transfer object when passing brood mother data between service, repository, and presentation layers.",
-                "Support serialization and deserialization needs of the module (e.g., for JSON or database mapping)."
+                "Model and encapsulate the BroodMother concept as an application-level entity.",
+                "Carry state related to a brood mother so other parts of the application can read or persist it.",
+                "Act as a simple structured data transfer object between layers of the application (for example, persistence and business logic)."
               ],
-              "role_in_module": "This class functions as the domain/entity representation of a brood mother within the module, enabling consistent handling of brood mother data across repositories and services. It is the primary object used when interacting with brood mother records in persistence and business logic."
+              "role_in_module": "As an entity class in src/main/java/com/chongnaojihua/entity, BroodMotherEntity provides the typed representation of brood mother data for the surrounding module, enabling consistent handling, transfer, and persistence of that data within the application."
             }
           }
         ],
@@ -306,13 +489,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 42,
-            "line_start": 39,
+            "line_end": 51,
+            "line_start": 48,
             "name": "BroodMotherEntity",
             "qualified_name": "BroodMotherEntity",
             "response": {
-              "parameters_summary": null,
-              "purpose": "Constructor that creates and initializes a new BroodMotherEntity instance using the provided entity type and the world/context the entity will exist in. It sets up the entity with the given AnimalEntity subtype information and associates it with the specified World.\n",
+              "parameters_summary": "type specifies the specific EntityType for this BroodMotherEntity (a subtype of AnimalEntity), and world provides the world/environment in which the entity will exist; both are used to initialize the entity's base state.",
+              "purpose": "Constructor that creates and initializes a new BroodMotherEntity instance using the provided entity type and world context. It sets up the entity with the given EntityType (which must be a subtype of AnimalEntity) and associates it with the provided World instance.\n",
               "returns_summary": null
             },
             "signature": "def BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world):"
@@ -325,13 +508,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 55,
-            "line_start": 52,
+            "line_end": 64,
+            "line_start": 61,
             "name": "initGoals",
             "qualified_name": "initGoals",
             "response": {
               "parameters_summary": null,
-              "purpose": "Initializes and registers the AI goals and behavior tasks for the BroodMotherEntity instance, setting up how the entity will act in the game world (for example movement, targeting, and other goal-driven behaviors). It configures the entity's goal selectors so it executes its intended behaviors during gameplay.\n",
+              "purpose": "Initializes and registers the goals or AI behavior tasks for the BroodMotherEntity. This method sets up whatever internal goal structures the entity uses to determine its actions during gameplay.\n",
               "returns_summary": null
             },
             "signature": "def initGoals():"
@@ -344,13 +527,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 112,
-            "line_start": 58,
+            "line_end": 132,
+            "line_start": 67,
             "name": "tick",
             "qualified_name": "tick",
             "response": {
               "parameters_summary": null,
-              "purpose": "Performs the per-tick update for the BroodMotherEntity, running the entity's regular periodic logic such as state updates, AI progression, movement, timers, and interactions that must be handled each game tick. This method is called once every tick to advance the entity's behavior and internal state in the game world.\n",
+              "purpose": "Called once each game update tick to advance and update the BroodMotherEntity's internal state and behavior (e.g., AI, movement, animations, and other per-tick logic).\n",
               "returns_summary": null
             },
             "signature": "def tick():"
@@ -363,16 +546,16 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 130,
-            "line_start": 114,
+            "line_end": 191,
+            "line_start": 134,
             "name": "executeMotorCommand",
             "qualified_name": "executeMotorCommand",
             "response": {
               "parameters_summary": null,
-              "purpose": "Execute a motor control instruction represented by a MotorCommand on this entity, using the provided confidence value to influence how strongly or reliably the command is applied. The method sends or applies the command to the entity's motor/actuation subsystem and may adjust behavior based on the confidence parameter.\n",
+              "purpose": "Send and apply a MotorCommand to this BroodMotherEntity, using the provided confidence value to influence how strongly or reliably the command is executed. It interprets the command and causes the entity's motors or movement-related state to change accordingly.\n",
               "returns_summary": null
             },
-            "signature": "def executeMotorCommand(com.chongnaojihua.brain.MotorCommand command, float confidence):"
+            "signature": "def executeMotorCommand(MotorCommand command, float confidence):"
           },
           {
             "class_name": null,
@@ -382,14 +565,52 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 166,
-            "line_start": 133,
+            "line_end": 213,
+            "line_start": 193,
+            "name": "updateCachedHivePos",
+            "qualified_name": "updateCachedHivePos",
+            "response": {
+              "parameters_summary": "world is the server-side world context the method uses to query blocks/entities and locate the hive; it provides access to world data needed to find or validate the hive position.",
+              "purpose": "Updates the entity's stored hive position using information from the given server world, refreshing any cached location the BroodMotherEntity uses to reference its hive (for example by searching the world for an active hive and storing its coordinates). This keeps the entity's cached hive position in sync with the current world state.\n",
+              "returns_summary": null
+            },
+            "signature": "def updateCachedHivePos(ServerWorld world):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 233,
+            "line_start": 216,
+            "name": "findNearbyHive",
+            "qualified_name": "findNearbyHive",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Searches the given ServerWorld around the provided origin position for a nearby hive (beehive) location. It locates and returns a suitable hive block position in the vicinity of the origin so callers can interact with or reference that hive.\n",
+              "returns_summary": "Returns the BlockPos of a found nearby hive, or null if no suitable hive is found within the searched area."
+            },
+            "signature": "def findNearbyHive(ServerWorld world, BlockPos origin):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 269,
+            "line_start": 236,
             "name": "interactMob",
             "qualified_name": "interactMob",
             "response": {
               "parameters_summary": null,
-              "purpose": "Handles a player interaction with this mob entity. It receives the player performing the interaction and which hand they used, and implements the interaction logic and any resulting state changes or effects on the entity or player.\n",
-              "returns_summary": "Returns an interaction result indicating the outcome of the interaction (e.g., success, failure, or pass) so the game can determine how to proceed."
+              "purpose": "Handles interaction between a player and this mob entity when the player uses an item or the interact control. It processes the interaction context (which player is interacting and which hand they used) and performs the appropriate behavior for this mob in response.\n",
+              "returns_summary": null
             },
             "signature": "def interactMob(PlayerEntity player, Hand hand):"
           },
@@ -401,13 +622,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 177,
-            "line_start": 168,
+            "line_end": 280,
+            "line_start": 271,
             "name": "chooseEggType",
             "qualified_name": "chooseEggType",
             "response": {
               "parameters_summary": null,
-              "purpose": "Determines and selects which type of egg the brood mother should produce or use. This function encapsulates the logic for choosing an egg type based on the BroodMotherEntity's internal state or game rules.\n",
+              "purpose": "Determines which type of egg the BroodMotherEntity should produce or use. This function encapsulates the logic for selecting an egg type (for example when the brood mother is about to lay or spawn eggs).\n",
               "returns_summary": null
             },
             "signature": "def chooseEggType():"
@@ -420,13 +641,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 185,
-            "line_start": 180,
+            "line_end": 288,
+            "line_start": 283,
             "name": "switch",
             "qualified_name": "switch",
             "response": {
-              "parameters_summary": null,
-              "purpose": "Performs behavior selection based on the provided eggType value; it likely switches internal state or chooses actions/processing paths appropriate for that egg type. The function acts as a dispatcher that applies different logic depending on which eggType is passed in.\n",
+              "parameters_summary": "eggType is an identifier indicating which egg variant or category to apply; the method uses this value to determine which state or behavior to select.",
+              "purpose": "Alters the entity's state or behavior based on the provided eggType value; likely selects or applies a configuration, property, or action appropriate for that egg type. The method serves to change the BroodMotherEntity's internal settings or processing branch according to the eggType argument.\n",
               "returns_summary": null
             },
             "signature": "def switch(eggType):"
@@ -439,13 +660,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 190,
-            "line_start": 188,
+            "line_end": 293,
+            "line_start": 291,
             "name": "feedMother",
             "qualified_name": "feedMother",
             "response": {
               "parameters_summary": null,
-              "purpose": "Provides nutrition to the brood mother by applying the specified amount of nutritional value to the entity. It uses the given float value to increase or modify the mother entity's internal nutrition/state accordingly.\n",
+              "purpose": "Feeds the brood mother by providing a specified amount of nutritional input. The method applies the given nutrition value to the entity, updating its internal state accordingly (for example increasing health, energy, or stored nutrients).\n",
               "returns_summary": null
             },
             "signature": "def feedMother(float nutrition):"
@@ -458,14 +679,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 194,
-            "line_start": 192,
+            "line_end": 297,
+            "line_start": 295,
             "name": "getSaturationSystem",
             "qualified_name": "getSaturationSystem",
             "response": {
               "parameters_summary": null,
-              "purpose": "Returns the current saturation system value for this BroodMotherEntity. It is a simple accessor (getter) that provides external code access to the entity's saturation system property.\n",
-              "returns_summary": "The method returns the saturation system value associated with this entity (the specific type is the entity's saturationSystem property)."
+              "purpose": "Returns the saturationSystem property of this BroodMotherEntity. This method is a standard getter that provides access to the entity's saturationSystem value.\n",
+              "returns_summary": "Returns the current value of the saturationSystem attribute for this BroodMotherEntity."
             },
             "signature": "def getSaturationSystem():"
           },
@@ -477,14 +698,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 198,
-            "line_start": 196,
+            "line_end": 301,
+            "line_start": 299,
             "name": "getTaskManager",
             "qualified_name": "getTaskManager",
             "response": {
               "parameters_summary": null,
-              "purpose": "Returns the task manager associated with this BroodMotherEntity. This is a simple accessor that provides external code access to the entity's task manager field.\n",
-              "returns_summary": "The method returns the TaskManager instance (or whatever object is stored in the entity's task manager field) associated with this BroodMotherEntity."
+              "purpose": "Returns the TaskManager associated with this BroodMotherEntity instance. This is a simple accessor (getter) for the underlying task manager field.\n",
+              "returns_summary": "The method returns the TaskManager object owned by this BroodMotherEntity (the entity's task manager)."
             },
             "signature": "def getTaskManager():"
           },
@@ -496,14 +717,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 202,
-            "line_start": 200,
+            "line_end": 305,
+            "line_start": 303,
             "name": "getBrainSnapshot",
             "qualified_name": "getBrainSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Returns the entity's brain snapshot, providing access to the stored representation of the entity's current brain state or related cognitive data.\n",
-              "returns_summary": null
+              "purpose": "Returns a snapshot of the entity's brain state. This accessor provides the current compact representation of the BroodMotherEntity's internal brain data for inspection or serialization.\n",
+              "returns_summary": "A representation of the entity's brain snapshot (the current internal brain state) is returned."
             },
             "signature": "def getBrainSnapshot():"
           },
@@ -515,13 +736,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 210,
-            "line_start": 205,
+            "line_end": 318,
+            "line_start": 308,
             "name": "remove",
             "qualified_name": "remove",
             "response": {
-              "parameters_summary": "reason identifies why the entity is being removed (for example: despawn, killed, unloaded), and the method may alter its behavior based on that reason to handle different cleanup or drop logic.",
-              "purpose": "Removes this BroodMotherEntity from the world or game state, performing any necessary cleanup and side effects associated with its removal. The method uses the provided removal reason to determine how the entity should be removed and what additional processing (such as drops, state updates, or notifications) should occur.\n",
+              "parameters_summary": "reason: an Entity.RemovalReason value that indicates why the entity is being removed (for example, player-initiated, despawn, or death) and may influence removal logic or effects.",
+              "purpose": "Removes this BroodMotherEntity from the world, handling any cleanup or state changes associated with its removal. The method uses the provided reason to determine how the entity should be removed and to trigger any removal-specific behavior.\n",
               "returns_summary": null
             },
             "signature": "def remove(Entity.RemovalReason reason):"
@@ -534,13 +755,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 234,
-            "line_start": 213,
+            "line_end": 342,
+            "line_start": 321,
             "name": "readCustomDataFromNbt",
             "qualified_name": "readCustomDataFromNbt",
             "response": {
               "parameters_summary": null,
-              "purpose": "Reads the entity's custom state and properties from the provided NBT compound so the BroodMotherEntity can restore its persistent data (such as custom attributes, timers, or flags) when loaded from disk or transferred. Typically this method deserializes values stored in the NBT into the entity's fields.\n",
+              "purpose": "Reads the entity's custom persistent state from the provided NBT compound and restores any custom fields or properties for this BroodMotherEntity. It parses relevant keys from the NbtCompound and applies them to the entity instance so its state is reconstructed when loading from disk or chunk data.\n",
               "returns_summary": null
             },
             "signature": "def readCustomDataFromNbt(NbtCompound nbt):"
@@ -553,13 +774,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 245,
-            "line_start": 237,
+            "line_end": 353,
+            "line_start": 345,
             "name": "writeCustomDataToNbt",
             "qualified_name": "writeCustomDataToNbt",
             "response": {
-              "parameters_summary": null,
-              "purpose": "Writes the entity's custom persistent data into the provided NbtCompound so that the BroodMotherEntity's state can be saved (for example when the world is stored). It serializes any additional fields or properties that need to persist across game loads into the given NBT object.\n",
+              "parameters_summary": "nbt is the NbtCompound object that will be populated with the entity's custom data; it serves as the destination container for serialized state.",
+              "purpose": "Writes the entity's custom state and properties into the provided NbtCompound so the BroodMotherEntity can persist its custom data when the world is saved or transferred. This method serializes any extra fields that are not handled by the default entity saving logic into the given NBT compound.\n",
               "returns_summary": null
             },
             "signature": "def writeCustomDataToNbt(NbtCompound nbt):"
@@ -572,13 +793,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 256,
-            "line_start": 248,
+            "line_end": 364,
+            "line_start": 356,
             "name": "onDeath",
             "qualified_name": "onDeath",
             "response": {
               "parameters_summary": null,
-              "purpose": "Called when the BroodMotherEntity dies; this method executes the entity's death handling logic using information about what caused the death. It is responsible for performing any cleanup, effects, or game-state updates that should occur at the moment of death.\n",
+              "purpose": "Handles the entity's death when it takes fatal damage from the given source. This method performs the necessary death logic for the BroodMotherEntity such as reacting to the cause of death, running death-related effects, and any cleanup or drop/spawn behavior tied to dying.\n",
               "returns_summary": null
             },
             "signature": "def onDeath(DamageSource source):"
@@ -591,14 +812,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 262,
-            "line_start": 260,
+            "line_end": 370,
+            "line_start": 368,
             "name": "createChild",
             "qualified_name": "createChild",
             "response": {
               "parameters_summary": null,
-              "purpose": "Creates a child entity in the given server world associated with the provided passive entity (presumably acting as the parent or template). The method handles instantiation and placement of the new child within the specified ServerWorld.\n",
-              "returns_summary": "Returns the created child entity instance, or null if creation fails."
+              "purpose": "Creates and spawns a child entity in the given ServerWorld using the provided PassiveEntity as the parent or template. It handles initializing and placing the new child entity into the specified world context.\n",
+              "returns_summary": null
             },
             "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
           },
@@ -610,14 +831,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 267,
-            "line_start": 265,
+            "line_end": 375,
+            "line_start": 373,
             "name": "isBreedingItem",
             "qualified_name": "isBreedingItem",
             "response": {
-              "parameters_summary": null,
-              "purpose": "Determines whether the provided ItemStack can be used as a breeding item for the BroodMotherEntity. The method inspects the given stack and returns true if it qualifies as a breeding item and false otherwise.\n",
-              "returns_summary": null
+              "parameters_summary": "stack is the ItemStack to test; it represents the item (and quantity) being checked to see if it is a valid breeding item.",
+              "purpose": "Determines whether the provided ItemStack qualifies as a breeding item for this entity. The method evaluates the item stack and returns whether it should be considered a valid item to trigger breeding behavior.\n",
+              "returns_summary": "Returns a boolean indicating whether the given ItemStack is considered a breeding item (true) or not (false)."
             },
             "signature": "def isBreedingItem(ItemStack stack):"
           }
@@ -625,28 +846,28 @@
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Initialize and manage entity AI goals and behaviors (initGoals).",
-            "Advance per-tick processing and motor command execution for the entity (tick, executeMotorCommand).",
-            "Handle interactions and player or entity-triggered actions including feeding, switching modes, and choosing egg types (interactMob, feedMother, chooseEggType, switch).",
-            "Persist and restore entity state through NBT serialization and respond to removal and death events (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).",
-            "Expose access to internal systems and managers used by the entity such as the saturation system, task manager, and brain snapshot (getSaturationSystem, getTaskManager, getBrainSnapshot)."
+            "Initialize and register AI goals and behavior for the brood mother entity (initGoals).",
+            "Drive per-tick AI and state updates, including brain and motor execution (tick, executeMotorCommand).",
+            "Manage hive interaction and location caching, and locate nearby hives when needed (updateCachedHivePos, findNearbyHive).",
+            "Handle interactions, feeding, breeding, and egg selection to spawn children (interactMob, feedMother, chooseEggType, createChild, isBreedingItem).",
+            "Serialize and deserialize entity state to NBT and handle removal/death lifecycle events (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath)."
           ],
           "notable_patterns": [
-            "Integrates with Minecraft-style entity lifecycle and AI goal system (Entity, EntityType, LookAtEntityGoal, WanderAroundFarGoal).",
-            "Collaborates with separate brain and sensory components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) for decision-making.",
-            "Uses structured persistence and lifecycle hooks for save/load and cleanup (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).",
-            "Encapsulates domain-specific subsystems and types (SaturationSystem, TaskManager, EggType, RelationMode, MotherRegistry) to coordinate behavior and state."
+            "Integrates domain-specific brain and sensory components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) for AI behavior.",
+            "Uses subsystem accessors to expose internal managers (SaturationSystem, TaskManager, BrainSnapshot).",
+            "Interacts with a centralized registry for mothers/hives (MotherRegistry).",
+            "Implements Minecraft-style entity lifecycle with tick updates, goals, NBT serialization, and death handling."
           ],
-          "summary": "BroodMotherEntity is an entity class that represents a brood mother within the application world. It integrates game-entity lifecycle and behavior management by providing initialization of AI goals, per-tick processing, motor command execution, and interaction handling with players or other entities. The class exposes domain-specific behaviors such as choosing egg types, feeding, breeding item checks, and creation of child entities. It also coordinates with supporting subsystems and components including a brain snapshot, a mother brain thread, a sensory frame encoder, a task manager, a saturation system, and a mother registry.\n\nThe entity handles persistence and cleanup through NBT serialization and removal hooks (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath), and it exposes getters for internal managers and snapshot state (getSaturationSystem, getTaskManager, getBrainSnapshot). Overall, BroodMotherEntity centralizes the logic for the brood mother's behavior, lifecycle events, interaction responses, and collaboration with the surrounding AI and world systems.\n"
+          "summary": "BroodMotherEntity is an entity class that models a brood mother in the game world. It integrates AI/brain components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) and gameplay systems such as task management, hunger/saturation (SaturationSystem), hive discovery/registry, and reproduction (egg selection and child creation). The class contains lifecycle hooks and behaviors: goal initialization, per-tick updates, motor command execution, interaction handling, data serialization/deserialization to NBT, and cleanup on removal or death.\n\nThe entity exposes accessor methods for its subsystems (getSaturationSystem, getTaskManager, getBrainSnapshot) and provides logic for hive-related operations (updateCachedHivePos, findNearbyHive, interactMob), feeding, and breeding (isBreedingItem, feedMother, chooseEggType, createChild). It also registers with a MotherRegistry and participates in entity goal AI via initGoals and common goals like LookAtEntityGoal and WanderAroundFarGoal.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 4026,
-        "tokens_output": 4057
+        "tokens_input": 4422,
+        "tokens_output": 3961
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:50:40Z",
+      "generated_at": "2026-12-25T01:06:10Z",
       "model": "gpt-5-mini",
-      "source_sha": "6bd45dc2465ee0df5e40cd7f69c5354ce84dff95"
+      "source_sha": "950749436051982c7657b199e003b65da6316174"
     },
     "src/main/java/com/chongnaojihua/system/SaturationSystem.java": {
       "description": {
@@ -1060,9 +1281,9 @@
             "name": "get",
             "qualified_name": "get",
             "response": {
-              "parameters_summary": "server is the MinecraftServer whose associated MotherRegistry should be returned; it identifies the server context for the registry.",
-              "purpose": "Retrieve the MotherRegistry associated with a given MinecraftServer instance, providing access to the registry tied to that server (likely creating it if necessary).\n",
-              "returns_summary": "The MotherRegistry instance that corresponds to the provided MinecraftServer."
+              "parameters_summary": null,
+              "purpose": "Retrieve the MotherRegistry associated with a given MinecraftServer instance. The function looks up or obtains the registry tied to the provided server context so calling code can access server-specific registry data or services.\n",
+              "returns_summary": null
             },
             "signature": "def get(MinecraftServer server):"
           },
@@ -1080,7 +1301,7 @@
             "qualified_name": "fromNbt",
             "response": {
               "parameters_summary": null,
-              "purpose": "Reads and restores this object's state from NBT (Named Binary Tag) data. The method reconstructs internal fields and registry entries using serialized NBT information so the object reflects previously saved state.\n",
+              "purpose": "Loads data from NBT (Named Binary Tag) format to reconstruct or populate the internal state of the MotherRegistry. The function reads serialized NBT data and applies it to the registry so saved state can be restored at runtime.\n",
               "returns_summary": null
             },
             "signature": "def fromNbt():"
@@ -1093,13 +1314,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 85,
-            "line_start": 79,
+            "line_end": 95,
+            "line_start": 89,
             "name": "writeNbt",
             "qualified_name": "writeNbt",
             "response": {
-              "parameters_summary": "nbt is the target NbtCompound that will be populated with registry data; registryLookup is used to access and resolve registries or entries that should be written into the NBT structure.",
-              "purpose": "Writes registry-related data into the provided NbtCompound using the given registry lookup. It serializes or records necessary registry information from the RegistryWrapper.WrapperLookup into the NbtCompound for persistence or transfer.\n",
+              "parameters_summary": "nbt is the target NbtCompound that will receive the serialized registry data; registryLookup is used to access the specific registries and their entries that should be written into the NBT structure.",
+              "purpose": "Serializes registry-related data into the provided NbtCompound, using the given RegistryWrapper.WrapperLookup to resolve and obtain the registries and their entries to be written. It effectively writes the state or contents of the relevant registries into the supplied NBT compound for persistence or transfer.\n",
               "returns_summary": null
             },
             "signature": "def writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup):"
@@ -1108,26 +1329,26 @@
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Provide a get function to obtain the registry instance tied to a ServerWorld or MinecraftServer context.",
-            "Deserialize registry state from an NbtCompound via fromNbt to reconstruct persisted data such as UUID entries or registry contents.",
-            "Serialize registry state into an NbtCompound via writeNbt so the registry can be saved into the world's persistent data.",
-            "Use RegistryWrapper, PersistentState and Minecraft server types to integrate the registry with the server/world persistence lifecycle."
+            "Provide access to the registry instance for a running MinecraftServer via the get function.",
+            "Rebuild registry state from serialized NBT data using the fromNbt function.",
+            "Serialize the current registry state into an NbtCompound with the writeNbt function.",
+            "Integrate with Minecraft server types (MinecraftServer, ServerWorld, RegistryWrapper) and use PersistentState semantics to maintain data across server sessions."
           ],
           "notable_patterns": [
-            "Integrates with Minecraft server persistence using PersistentState and ServerWorld types",
-            "Performs NBT-based serialization/deserialization with NbtCompound",
-            "Uses UUIDs and RegistryWrapper indicating registry-style storage tied to game identities and registries"
+            "Uses Minecraft server types (MinecraftServer, ServerWorld) and RegistryWrapper indicating server-scoped state management.",
+            "Follows PersistentState/NBT serialization pattern using NbtCompound for persistence.",
+            "Interacts with UUIDs, suggesting stored entries are identified or keyed by UUID values."
           ],
-          "summary": "This source file provides module-level functions that implement a server-side persistent registry for a \"mother\" concept within the mod. The code integrates with Minecraft's server lifecycle by using PersistentState and ServerWorld types and it handles serialization to and from NBT (NbtCompound). It also makes use of RegistryWrapper and UUID handling, and references the mod main class for access to shared mod state or identifiers.\n\nThe three functions exposed at module level are responsible for obtaining the registry instance from a server world context, reconstructing registry state from an NBT compound, and serializing registry state back into NBT. Together they enable storing and restoring the registry across world saves and server restarts while interoperating with Minecraft's registry/serialization APIs.\n"
+          "summary": "MotherRegistry is a server-side persistent component that provides storage and retrieval for data associated with a Minecraft world. It exposes module-level functions for obtaining the registry instance for a running MinecraftServer, reading registry state from NBT data, and writing its state back to NBT. The implementation integrates with Minecraft's PersistentState mechanism and uses NbtCompound for serialization, and it is aware of server context such as ServerWorld and RegistryWrapper as indicated by its imports.\n"
         },
         "schema_version": "2.0.0",
         "tokens_input": 1002,
-        "tokens_output": 981
+        "tokens_output": 922
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:50:08Z",
+      "generated_at": "2026-12-25T01:05:36Z",
       "model": "gpt-5-mini",
-      "source_sha": "8a1ac061114d5c7e09f872197a9a84eb30363f48"
+      "source_sha": "24d0e1adfebe8f4a19a9c362f9b58d09c11b9d9d"
     },
     "src/main/java/com/chongnaojihua/world/MotherSpawner.java": {
       "description": {

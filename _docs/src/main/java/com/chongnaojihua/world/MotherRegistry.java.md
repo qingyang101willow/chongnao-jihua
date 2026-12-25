@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/world/MotherRegistry.java", "source_sha": "8a1ac061114d5c7e09f872197a9a84eb30363f48", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/world/MotherRegistry.java", "source_sha": "24d0e1adfebe8f4a19a9c362f9b58d09c11b9d9d", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T01:06:10Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,10 +6,10 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/world/MotherRegistry.java",
-  "source_hash": "313550ed6817798648c4fb78579eefdbe46f109c7d9b5650f9898a3a55329fe4",
-  "last_updated": "2026-12-25T00:50:08.264322+00:00",
-  "git_sha": "8a1ac061114d5c7e09f872197a9a84eb30363f48",
-  "tokens_used": 1983,
+  "source_hash": "b5781840f49bb292e2cbf230cc57171ef8189ae26845e011bd4bbfee4dfb1454",
+  "last_updated": "2026-12-25T01:05:36.989317+00:00",
+  "git_sha": "24d0e1adfebe8f4a19a9c362f9b58d09c11b9d9d",
+  "tokens_used": 1924,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
@@ -49,9 +49,7 @@
 
 ## Overview
 
-This source file provides module-level functions that implement a server-side persistent registry for a "mother" concept within the mod. The code integrates with Minecraft's server lifecycle by using PersistentState and ServerWorld types and it handles serialization to and from NBT (NbtCompound). It also makes use of RegistryWrapper and UUID handling, and references the mod main class for access to shared mod state or identifiers.
-
-The three functions exposed at module level are responsible for obtaining the registry instance from a server world context, reconstructing registry state from an NBT compound, and serializing registry state back into NBT. Together they enable storing and restoring the registry across world saves and server restarts while interoperating with Minecraft's registry/serialization APIs.
+MotherRegistry is a server-side persistent component that provides storage and retrieval for data associated with a Minecraft world. It exposes module-level functions for obtaining the registry instance for a running MinecraftServer, reading registry state from NBT data, and writing its state back to NBT. The implementation integrates with Minecraft's PersistentState mechanism and uses NbtCompound for serialization, and it is aware of server context such as ServerWorld and RegistryWrapper as indicated by its imports.
 
 ## Dependencies
 
@@ -73,17 +71,17 @@ This file is part of the **world** directory. View the [directory index](./READM
 
 ## Architecture Notes
 
-- Integrates with Minecraft server persistence using PersistentState and ServerWorld types
-- Performs NBT-based serialization/deserialization with NbtCompound
-- Uses UUIDs and RegistryWrapper indicating registry-style storage tied to game identities and registries
+- Uses Minecraft server types (MinecraftServer, ServerWorld) and RegistryWrapper indicating server-scoped state management.
+- Follows PersistentState/NBT serialization pattern using NbtCompound for persistence.
+- Interacts with UUIDs, suggesting stored entries are identified or keyed by UUID values.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Provide a get function to obtain the registry instance tied to a ServerWorld or MinecraftServer context.
-- Deserialize registry state from an NbtCompound via fromNbt to reconstruct persisted data such as UUID entries or registry contents.
-- Serialize registry state into an NbtCompound via writeNbt so the registry can be saved into the world's persistent data.
-- Use RegistryWrapper, PersistentState and Minecraft server types to integrate the registry with the server/world persistence lifecycle.
+- Provide access to the registry instance for a running MinecraftServer via the get function.
+- Rebuild registry state from serialized NBT data using the fromNbt function.
+- Serialize the current registry state into an NbtCompound with the writeNbt function.
+- Integrate with Minecraft server types (MinecraftServer, ServerWorld, RegistryWrapper) and use PersistentState semantics to maintain data across server sessions.
 
 
 ---
@@ -103,11 +101,9 @@ def get(MinecraftServer server):
 
 #### Description
 
-Retrieve the MotherRegistry associated with a given MinecraftServer instance, providing access to the registry tied to that server (likely creating it if necessary).
+Retrieve the MotherRegistry associated with a given MinecraftServer instance.
 
-server is the MinecraftServer whose associated MotherRegistry should be returned; it identifies the server context for the registry.
-
-The MotherRegistry instance that corresponds to the provided MinecraftServer.
+The function looks up or obtains the registry tied to the provided server context so calling code can access server-specific registry data or services.
 
 #### Parameters
 
@@ -135,9 +131,9 @@ def fromNbt():
 
 #### Description
 
-Reads and restores this object's state from NBT (Named Binary Tag) data.
+Loads data from NBT (Named Binary Tag) format to reconstruct or populate the internal state of the MotherRegistry.
 
-The method reconstructs internal fields and registry entries using serialized NBT information so the object reflects previously saved state.
+The function reads serialized NBT data and applies it to the registry so saved state can be restored at runtime.
 
 #### Complexity
 
@@ -159,12 +155,12 @@ def writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup):
 
 #### Description
 
-Writes registry-related data into the provided NbtCompound using the given registry lookup.
+Serializes registry-related data into the provided NbtCompound, using the given RegistryWrapper.WrapperLookup to resolve and obtain the registries and their entries to be written.
 
-It serializes or records necessary registry information from the RegistryWrapper.WrapperLookup into the NbtCompound for persistence or transfer.
+It effectively writes the state or contents of the relevant registries into the supplied NBT compound for persistence or transfer.
 
 
-nbt is the target NbtCompound that will be populated with registry data; registryLookup is used to access and resolve registries or entries that should be written into the NBT structure.
+nbt is the target NbtCompound that will receive the serialized registry data; registryLookup is used to access the specific registries and their entries that should be written into the NBT structure.
 
 #### Parameters
 

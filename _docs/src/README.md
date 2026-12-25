@@ -4,7 +4,7 @@
 
 # 📁 src
 
-> **Purpose:** Top-level source tree that organizes the project's primary runtime sources and test sources into dedicated language-specific subroots under src/main and src/test.
+> **Purpose:** Top-level source container that organizes the module's primary runtime Java sources and the project's test source roots.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-The src directory is an organizational root that does not contain direct source files at its top level. Instead, it exposes two purpose-specific subdirectories: src/main for the project's primary Java source root and runtime resources, and src/test which acts as the repository's test source root and a container for language- or framework-specific test roots (for example src/test/java). At the top level there are no direct source files; all actual deliverables and test code are expected to live inside the documented subdirectories.
+The src directory is the module-level source container that groups the project code and test sources. At this level it does not contain direct source files in the root; instead it defines two primary sub-roots: main/ for runtime artifacts and java package roots, and test/ as the repository's test source root. The main/ subdirectory is described as hosting the project's primary source roots used at build and runtime, including a top-level Java source root and locations for runtime resources. The test/ subdirectory serves as the organizational root for test sources and is intended to host language- or framework-specific test roots (for example src/test/java), even though there are no direct test files at the src/test root level.
 
-Together these subdirectories separate production code and test code responsibilities. src/main is intended to host the primary Java package layout and associated resources used at runtime, while src/test is the entry point for test-related subpackages and language-specific test roots. This structure clarifies build inputs for tools that expect a conventional source/test split and makes it straightforward to add language-specific folders (for example src/main/java or src/test/java) under the appropriate parent.
+Together these components provide the canonical Maven/Gradle-like layout: main/ holds production Java packages and runtime resources while test/ acts as the entry point for test-related subpackages. This structure separates runtime code from tests and provides clear package roots for the build system and developers. Because there are no files at the src root itself, navigation and edits typically begin by descending into main/ or test/ to work with java source roots and test sources respectively.
 
 
 ### File Organization
 
-No files exist at the src root; the directory uses a hierarchical organization where src/main holds primary source roots and runtime resources and src/test holds test source roots. This keeps production code and tests separated and prepares the repository for conventional language-specific subfolders (e.g., src/main/java).
+Files are organized by runtime vs. test concerns: main/ contains runtime Java source roots and resources; test/ contains test source roots. The src root acts as the container for these hierarchical source trees rather than holding files directly.
 
 ## 📂 Subdirectories
 
@@ -35,7 +35,7 @@ This directory contains the following subdirectories:
 
 ### [📁 test](./test/README.md)
 
-**Purpose:** Top-level test source directory that organizes and roots the project's test sources, primarily serving as a container for language-specific test roots.
+**Purpose:** Top-level test source directory that organizes the repository's test sources and hosts language- or framework-specific test roots (for example src/test/java).
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
@@ -43,15 +43,14 @@ This directory contains the following subdirectories:
 
 ### [📁 main](./main/README.md)
 
-**Purpose:** Top-level build/source directory that organizes the project's primary Java source root and associated runtime resources under src/main.
+**Purpose:** Hosts the project's primary source roots used at build and runtime, providing the Java package root and locations for runtime resources within the module.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
 ## Architecture Notes
 
-- Separation of concerns: production sources (src/main) and tests (src/test) are isolated into separate subtrees to align with conventional build tools and improve clarity.
-- The src root intentionally contains no files; it functions as a namespace root for language- or framework-specific subdirectories.
+- This directory follows a source-root separation: main/ for production sources and resources, test/ for test sources. The src root functions as the container for these organized source trees.
 
 ---
 

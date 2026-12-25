@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java", "source_sha": "04f91f9f85da64338e37b70e6b0e914e9a84d494", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:22:12Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java", "source_sha": "e552d1dba118e400cf6e6ff36cd5f69827186d4e", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T01:06:10Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,10 +6,10 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java",
-  "source_hash": "0b4584c1190c112969c44ee73f419691368859d32f1aa636b7864a26b006b6a9",
-  "last_updated": "2026-12-25T00:21:50.661931+00:00",
-  "git_sha": "04f91f9f85da64338e37b70e6b0e914e9a84d494",
-  "tokens_used": 2317,
+  "source_hash": "f040221cd0d351fdf67ab4018de2ef554b1bf6566d2d5eb4c031fee97d487081",
+  "last_updated": "2026-12-25T01:05:40.341444+00:00",
+  "git_sha": "e552d1dba118e400cf6e6ff36cd5f69827186d4e",
+  "tokens_used": 2352,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
@@ -20,8 +20,7 @@
     "import net.minecraft.server.world.ServerWorld;",
     "import net.minecraft.util.math.BlockPos;",
     "import net.minecraft.util.math.Box;",
-    "import java.util.UUID;",
-    "import com.chongnaojihua.block.ModBlocks;"
+    "import java.util.UUID;"
   ]
 }
 ```
@@ -51,7 +50,7 @@
 
 ## Overview
 
-This Java source provides a set of module-level functions centered on encoding a sensory frame from a Minecraft server world context. The code references ServerWorld, various Entity subtypes (LivingEntity, HostileEntity, ItemEntity), spatial types (Box, BlockPos), UUID, and a custom ModBlocks class, indicating it inspects world state and entities to produce an encoded representation. The module exposes an encoder entry point (SensoryFrameEncoder), an encode function that performs the translation of world and entity information into the sensory frame output, and a clamp helper function used to constrain numeric values during encoding.
+This source file provides functionality to encode a snapshot of in-game sensory information from a Minecraft server world into a compact representation. It references Minecraft server types such as ServerWorld, Entity, ItemEntity, LivingEntity, HostileEntity, BlockPos, Box and UUID to gather spatial and entity-specific data. The module exposes an encoder entry point together with numeric clamping helpers that constrain values to specified ranges, and a constructor-style symbol for initializing the encoder context.
 
 ## Dependencies
 
@@ -67,7 +66,6 @@ This Java source provides a set of module-level functions centered on encoding a
 | `import net.minecraft.util.math.BlockPos;` | import net.minecraft.util.math.BlockPos; |
 | `import net.minecraft.util.math.Box;` | import net.minecraft.util.math.Box; |
 | `import java.util.UUID;` | import java.util.UUID; |
-| `import com.chongnaojihua.block.ModBlocks;` | import com.chongnaojihua.block.ModBlocks; |
 
 ## 📁 Directory
 
@@ -75,17 +73,17 @@ This file is part of the **brain** directory. View the [directory index](./READM
 
 ## Architecture Notes
 
-- Interacts directly with Minecraft server types (ServerWorld, Entity, LivingEntity, HostileEntity, ItemEntity).
-- Uses spatial primitives (Box, BlockPos) for area-based queries and processing.
-- Contains a small set of module-level functions including an encoder entry point and a numeric utility (clamp).
+- Interacts directly with Minecraft server-side domain types (ServerWorld, Entity, LivingEntity, HostileEntity, ItemEntity, BlockPos, Box, UUID).
+- Organizes functionality as a small collection of module-level functions: one constructor-like symbol, one main encoding function, and two numeric utility helpers.
+- Focused on numeric bounding via dedicated clamp helpers to ensure encoded values fall within expected ranges.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Expose SensoryFrameEncoder as the primary entry point for constructing or initializing the sensory-frame encoding process.
-- Provide an encode function that reads ServerWorld state, entities (including LivingEntity, HostileEntity, ItemEntity), block positions and types (via BlockPos and ModBlocks), and produces an encoded sensory frame.
-- Offer a clamp utility function that limits numeric values to a specified range for use during encoding calculations.
-- Work with entity identity data such as UUID and spatial queries defined by Box to select and process relevant objects in the world.
+- Construct an encoder instance (SensoryFrameEncoder) that holds whatever context is required to produce sensory frames.
+- Encode a sensory frame from a ServerWorld and a reference Entity, returning a compact representation of nearby entities, items, positions and related data.
+- Provide a clamp(value, min, max) helper to bound unsigned or general numeric values within a given inclusive range.
+- Provide a clampSigned(value, min, max) helper to bound signed numeric values within a given inclusive range.
 
 
 ---
@@ -105,9 +103,9 @@ def SensoryFrameEncoder():
 
 #### Description
 
-Constructor that initializes a SensoryFrameEncoder instance.
+Constructs a new SensoryFrameEncoder object.
 
-It sets up the object's internal state and any necessary default configuration used to encode sensory frame data for the surrounding system.
+This initializes an instance of the SensoryFrameEncoder class so it can be used to encode sensory frames.
 
 #### Complexity
 
@@ -124,25 +122,17 @@ Not analyzed
 #### Signature
 
 ```java
-def encode(ServerWorld world, Entity mother, UUID entityUuid):
+def encode():
 ```
 
 #### Description
 
-Create and encode a sensory frame for a specified entity in the given server world context, using the provided mother's entity context and the entity's UUID.
+Encodes an in-memory sensory frame structure into its serialized form suitable for transmission or storage.
 
-The function packages whatever sensor/state information is needed into an encoded form tied to that entity and world.
+This function transforms the sensory frame's fields into the encoder's output format (for example a byte buffer or byte array) following the encoder's protocol and layout rules.
 
 
-Returns an encoded representation of the sensory frame for the specified entity (suitable for transmission or storage).
-
-#### Parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `ServerWorld world` | `Unknown` | ✅ | — |
-| `Entity mother` | `Unknown` | ✅ | — |
-| `UUID entityUuid` | `Unknown` | ✅ | — |
+Returns the serialized representation of the sensory frame (for example a byte array or ByteBuffer) containing the encoded fields ready for transmission or storage.
 
 #### Complexity
 
@@ -164,12 +154,39 @@ def clamp(float value):
 
 #### Description
 
-Constrains a floating-point input to the function's allowed range (i.e., performs a clamp) and returns the resulting value.
+Restricts the given floating-point value to a predefined allowable range and returns the adjusted value.
 
-It ensures the provided value does not fall outside the encoder's expected bounds.
+In other words, it ensures the input does not exceed the function's internal minimum or maximum limits.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `float value` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
 
 
-Returns the input as a float after it has been constrained to the function's predefined allowable range.
+
+### clampSigned
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def clampSigned(float value):
+```
+
+#### Description
+
+Constrains the input floating-point value to the allowed signed range and returns the result.
+
+In other words, it ensures the provided value does not exceed the predefined negative or positive bounds for signed values.
 
 #### Parameters
 

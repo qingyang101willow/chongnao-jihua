@@ -2,7 +2,7 @@
 
 Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
 
-![Files Documented: 28](https://img.shields.io/badge/Files_Documented-28-blue) ![Coverage: 76%](https://img.shields.io/badge/Coverage-76%-yellow) ![Last Updated: 2026-12-25](https://img.shields.io/badge/Last_Updated-2026--12--25-gray)
+![Files Documented: 32](https://img.shields.io/badge/Files_Documented-32-blue) ![Coverage: 86%](https://img.shields.io/badge/Coverage-86%-green) ![Last Updated: 2026-12-25](https://img.shields.io/badge/Last_Updated-2026--12--25-gray)
 
 ## 🔗 Quick Links
 
@@ -20,18 +20,18 @@ A Fabric mod implementing a hive mind AI system for Minecraft - 虫巢计划
 ## 📑 Documentation Sections
 
 ### [src](./src/README.md)
-Top-level source tree that organizes the project's primary runtime sources and test sources into dedicated language-specific subroots under src/main and src/test.
+Top-level source container that organizes the module's primary runtime Java sources and the project's test source roots.
 
 
-The src directory is an organizational root that does not contain direct source files at its top level.
+The src directory is the module-level source container that groups the project code and test sources.
 
 ---
 
 ## 📊 Documentation Statistics
 
-- **Files Documented**: 28
+- **Files Documented**: 32
 - **Directories**: 18
-- **Coverage**: 76%
+- **Coverage**: 86%
 - **Eligible Source Files**: 37
 - **Last Updated**: 2026-12-25
 
