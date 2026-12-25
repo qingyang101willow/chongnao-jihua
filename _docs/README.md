@@ -1,88 +1,67 @@
-[Documentation Home](README.md)
+# 📚 chongnao-jihua Documentation
 
----
+Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
 
-# 📁 _docs
+![Files Documented: 32](https://img.shields.io/badge/Files_Documented-32-blue) ![Coverage: 86%](https://img.shields.io/badge/Coverage-86%-green) ![Last Updated: 2026-12-25](https://img.shields.io/badge/Last_Updated-2026--12--25-gray)
 
-> **Purpose:** Top-level project repository root that organizes source code, configuration, build scripts, and auxiliary metadata for the project.
-> 
+## 🔗 Quick Links
 
-![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
+[📂 src](./src/README.md)
 
-## 📑 Table of Contents
-
-
-- [Overview](#overview)
-- [Subdirectories](#subdirectories)
-- [Architecture Notes](#architecture-notes)
 
 ---
 
 ## Overview
 
-This repository root contains the primary project metadata and build files at the top level and a src/ subdirectory that groups the project source and test roots. At the root there are common project files such as .gitignore, AI文件.zip, ARCHITECTURE.md, LICENSE, README.md, build.gradle, gradle.properties, gradlew, init_git.sh, and settings.gradle; these filenames are present at the root but no additional purpose descriptions were provided for them in the input context.
+A Fabric mod implementing a hive mind AI system for Minecraft - 虫巢计划
 
-The src/ directory is the top-level source container for the module: it defines two primary sub-roots (main/ for runtime artifacts and java package roots, and test/ for the repository's test source roots). Several other subdirectories are present at the root (.devcontainer, .github, docs, gradle) but specific purposes for those entries were not provided in the input context. Together, the contents of this root organize project-level configuration, build orchestration files, and the canonical location (src/) for runtime and test code, forming the entry points and structure developers will use to navigate and build the project.
+**Languages and tools:** Gradle, Java, Shell
+
+## 📑 Documentation Sections
+
+### [src](./src/README.md)
+Top-level source container that organizes the module's primary runtime Java sources and the project's test source roots.
 
 
-### File Organization
-
-The repository follows a hierarchical layout: top-level build and metadata files live at the root while source code and test roots are grouped under src/. The src/ directory is intended to contain two primary sub-roots (main/ and test/) so source files are separated by runtime vs test concerns. Other supporting directories (.devcontainer, .github, docs, gradle) are located at the root to hold environment, CI, documentation, and build-related assets (specific purposes not provided in input).
-
-## 📂 Subdirectories
-
-This directory contains the following subdirectories:
-
-### [📁 src](./src/README.md)
-
-**Purpose:** Top-level source container that organizes the module's primary runtime Java sources and the project's test source roots.
-
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
+The src directory is the module-level source container that groups the project code and test sources.
 
 ---
 
-### [📁 .devcontainer](./.devcontainer/README.md)
+## 📊 Documentation Statistics
 
-**Purpose:** 
-
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
-
----
-
-### [📁 .github](./.github/README.md)
-
-**Purpose:** 
-
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
+- **Files Documented**: 32
+- **Directories**: 18
+- **Coverage**: 86%
+- **Eligible Source Files**: 37
+- **Last Updated**: 2026-12-25
 
 ---
 
-### [📁 docs](./docs/README.md)
+## 🧭 How to Navigate
 
-**Purpose:** 
+> ℹ️ **INFO**
+> Each directory has its own README.md with detailed information about that section. Use the breadcrumb navigation at the top of each page to navigate back to parent directories.
 
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
+### Navigation Features
 
----
-
-### [📁 gradle](./gradle/README.md)
-
-**Purpose:** 
-
-![Files: 0](https://img.shields.io/badge/Files-0-blue)
-
----
-## Architecture Notes
-
-- Source code and tests are separated under src/ into main/ and test/ roots, enforcing a clear separation between runtime artifacts and test code.
+- **Breadcrumbs** - At the top of each page, showing your current location
+- **Directory READMEs** - Each folder has a comprehensive overview
+- **File Documentation** - Click through to individual file documentation
+- **Search** - Use GitHub's search or your IDE's search functionality
 
 ---
 
-## Navigation
+## 🤖 About Woden DocBot
 
-**↑ Parent Directory:** [Go up](../README.md)
-**🔗 Related:** [src](./src/README.md) • [.devcontainer](./.devcontainer/README.md) • [.github](./.github/README.md) • [docs](./docs/README.md) • [gradle](./gradle/README.md)
+This documentation is automatically generated and kept up-to-date by Woden DocBot, an AI-powered documentation assistant. DocBot analyzes code on every pull request and updates documentation to reflect changes.
+
+### Features
+
+- **Automatic Updates** - Documentation updates on every PR
+- **Comprehensive Coverage** - Files, functions, classes, and directories
+- **Smart Navigation** - Breadcrumbs, related files, and parent links
+- **AI-Powered** - Uses Azure GPT models for intelligent documentation generation
 
 ---
 
-*Generated by Woden Docbot*
+*Generated by Woden DocBot for chongnao-jihua*
