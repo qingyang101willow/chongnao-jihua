@@ -4,10 +4,10 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua/world",
-  "directory_hash": "4761ef814a58a4dc6d8cd9cae7747ff96ca4123ab470c68acce39171781d6c42",
+  "directory_hash": "81cdfb2f14e87197b82ed229fe8f37ffe88c235ae30625dd12d3f8b8cca15479",
   "file_count": 2,
   "file_hashes": {
-    "MotherRegistry.java": "99fa0041467381dd",
+    "MotherRegistry.java": "a086681c6d1a94be",
     "MotherSpawner.java": "95a103db3a84fba4"
   }
 }
@@ -21,7 +21,7 @@
 
 # 📁 world
 
-> **Purpose:** Contains server-side components that manage persistent 'mother' registry data and runtime spawning of BroodMotherEntity instances on a Minecraft server.
+> **Purpose:** Contains server-side world-level components responsible for persistent world data storage and spawn management for BroodMother entities in a Minecraft server environment.
 > 
 
 ![Organization: Feature Based](https://img.shields.io/badge/Organization-Feature_Based-blue)
@@ -38,14 +38,14 @@
 
 ## Overview
 
-This directory provides two complementary Java source files that together implement server-side support for a "mother" concept in the mod. At the root level, MotherRegistry.java implements a persistent registry that stores module-level data about mothers; it is intended for long-lived data that must survive server restarts or be queried by other server systems. MotherSpawner.java implements a focused spawn management utility responsible for creating BroodMotherEntity instances in a Minecraft ServerWorld during gameplay.
+This directory contains two Java source files that implement core server-side functionality for a Minecraft mod or server extension focused on world persistence and mob spawning. At the root level, MotherRegistry.java implements a persistent registry used to store and retrieve data associated with a Minecraft world; it is the authoritative storage component for world-scoped information. MotherSpawner.java implements a focused spawn management utility that creates BroodMotherEntity instances within a ServerWorld, encapsulating spawn logic and interactions with the world environment.
 
-The two files work together: the registry holds authoritative state about mothers (for example, which mothers exist, persistent identifiers, or metadata), while the spawner encapsulates the runtime logic required to instantiate BroodMotherEntity objects within a ServerWorld context. This separation keeps persistence concerns (MotherRegistry) distinct from runtime spawning concerns (MotherSpawner), making it straightforward to update spawn behavior without touching persistence logic and vice versa. There are no subdirectories in this folder; all functionality relevant to world-level "mother" handling is provided by these two files at the root of the directory.
+Together these components provide complementary responsibilities: MotherRegistry handles long-lived storage and retrieval of world-associated state, while MotherSpawner performs operational actions (spawning BroodMotherEntity instances) that may consult or update the registry as part of spawn lifecycle management. This directory plays the role of world-layer services in the larger system: it supplies persistence and spawn operations that other game systems or gameplay features can call into when they need to create BroodMother entities or read/write world-level data related to them.
 
 
 ### File Organization
 
-Files are organized by feature: both files implement aspects of the same 'mother' feature. Persistence (MotherRegistry.java) and runtime operations/spawning (MotherSpawner.java) are separated into distinct source files to keep concerns isolated and make it easier to locate registry vs spawn logic.
+Files are organized by feature: both classes relate specifically to world-level behaviors (persistence and spawn management) for BroodMother entities. The flat root contains only two focused components: one for registry/persistence and one for spawning logic, keeping responsibilities separated and easy to locate.
 
 ## 📂 All Files
 
@@ -60,18 +60,12 @@ Files are organized by feature: both files implement aspects of the same 'mother
 
 | Dependency | Usage |
 | --- | --- |
-| `Minecraft server runtime (ServerWorld, entity classes)` | MotherSpawner.java creates BroodMotherEntity instances and requires ServerWorld runtime APIs to spawn entities. |
-
-### Internal Dependencies
-
-| Dependency | Usage |
-| --- | --- |
-| `BroodMotherEntity (module entity class)` | Referenced by MotherSpawner.java as the concrete entity type to instantiate; registry entries in MotherRegistry.java may reference these entities by ID or metadata. |
+| `Minecraft ServerWorld (server runtime)` | MotherSpawner uses ServerWorld to place or interact with BroodMotherEntity instances and to query world state at spawn time. |
 
 ## Architecture Notes
 
-- Separation of concerns: persistent registry (MotherRegistry.java) is kept separate from runtime spawn logic (MotherSpawner.java) to isolate persistence from world interaction.
-- Feature-based layout: both files live at the same directory level under the 'world' feature to make feature-related code easy to locate.
+- Separation of concerns: persistent world data and spawn mechanics are split into MotherRegistry and MotherSpawner to keep storage and behavior orthogonal.
+- MotherSpawner is marked as the operational entry point for spawning; it should be the single place to modify spawn behavior so that all spawn requests remain consistent.
 
 ---
 
