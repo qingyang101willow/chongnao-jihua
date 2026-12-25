@@ -4,7 +4,7 @@
 
 # 📁 java
 
-> **Purpose:** Root Java source directory for the mod; contains the top-level package hierarchy (com) that implements the Fabric-based mod entry point and core game object registration.
+> **Purpose:** Root Java source directory that serves as the package root for the project's Java code and exposes subpackages (no Java files at this level).
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -14,21 +14,20 @@
 
 - [Overview](#overview)
 - [Subdirectories](#subdirectories)
-- [Dependencies](#dependencies)
 - [Architecture Notes](#architecture-notes)
 
 ---
 
 ## Overview
 
-This directory is the Java package root for the mod's implementation. At the filesystem level it contains no root-level Java files; instead it acts as the container for the package tree under com/. The provided com/ subtree contains the mod's primary implementation packages. At the top level of com/ there is a subpackage named chongnaojihua which holds the Fabric mod entry point and centralized item registration code, and additional subpackages for blocks, client initialization, and related mod functionality as indicated by the package overview.
+This directory (src/main/java) is the top-level Java source root for the project. At the root level there are no Java source files; instead the directory organizes code by Java package subdirectories. Developers will not find direct source files here — this location mainly functions as the package root recognized by the build system.
 
-Together, the directory organizes all source code for the Fabric mod beneath a single Java package root. The com/ package groups implementation concerns (entry point, centralized item registration, blocks, client init) so that build tools and IDEs can locate the mod entry point and registration logic in a predictable place. In the larger system, this directory is the Java source root that the build system compiles into the mod JAR; it hosts the core runtime code that ties Fabric lifecycle events to the mod's items and game objects.
+The single subdirectory present is com/, which acts as the top-level package directory. The com/ subdirectory contains (or exposes) the chongnaojihua package that implements the mod entry point and runtime code. Together, the root directory and its package subdirectories form the expected Java package layout that build tools and IDEs rely on to compile and locate application classes.
 
 
 ### File Organization
 
-All Java code is organized under the com/ package subdirectory. Root-level contains no files; implementation is layered into packages (for example com.chongnaojihua and its subpackages) that separate the Fabric mod entry point, centralized item registration, block implementations, client initialization, and related runtime code.
+The directory is organized as a hierarchical Java package root: no files at the root level, with package namespaces represented as subdirectories (currently com/). This mirrors standard Java source layouts so tooling and build systems can discover classes by package path.
 
 ## 📂 Subdirectories
 
@@ -36,23 +35,15 @@ This directory contains the following subdirectories:
 
 ### [📁 com](./com/README.md)
 
-**Purpose:** Top-level Java package directory containing the mod's primary implementation packages, including the Fabric mod entry point and centralized item registration code.
+**Purpose:** Top-level Java package directory that groups the project's Java packages, containing the 'chongnaojihua' package which implements the mod entry point and organized runtime code.
 
 ![Files: 0](https://img.shields.io/badge/Files-0-blue)
 
 ---
-## Dependencies
-
-### External Dependencies
-
-| Dependency | Usage |
-| --- | --- |
-| `Fabric` | The mod targets the Fabric mod loader/runtime; the com package contains the Fabric mod entry point and uses Fabric lifecycle events for registration and client initialization. |
-
 ## Architecture Notes
 
-- Source is organized under a single Java package root (com/) to provide a clear namespace and predictable location for the mod entry point and registration logic.
-- Item/block registration is centralized in a specific subpackage (chongnaojihua) to make cross-references and global registries easier to manage.
+- This directory functions strictly as the Java package root — package namespaces are represented by subdirectories (e.g., com/).
+- Keeping no source files at the root enforces a clean package-based organization expected by Java build tools.
 
 ---
 
