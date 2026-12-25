@@ -1,5 +1,127 @@
 {
   "entries": {
+    "src/main/java/com/chongnaojihua/BroodMotherEggItem.java": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": false,
+            "is_pydantic_model": false,
+            "line_end": 46,
+            "line_start": 13,
+            "name": "BroodMotherEggItem",
+            "qualified_name": "BroodMotherEggItem",
+            "response": {
+              "purpose": "Represents the Brood Mother Egg item used by the mod. It encapsulates the concept and identity of that in-game item within the codebase.\n",
+              "responsibilities": [
+                "Define and represent the Brood Mother Egg as a distinct item within the module",
+                "Provide the code-level identity and any item-specific configuration needed by the rest of the mod",
+                "Serve as the central place for item-related behavior and integration within the mod's item system"
+              ],
+              "role_in_module": "This class implements the Brood Mother Egg item and serves as the module's concrete item type for that concept, allowing the rest of the codebase to reference and interact with the egg item."
+            }
+          }
+        ],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/BroodMotherEggItem.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 16,
+            "line_start": 14,
+            "name": "BroodMotherEggItem",
+            "qualified_name": "BroodMotherEggItem",
+            "response": {
+              "parameters_summary": "settings: an object containing configuration for the item (for example properties such as durability, stack size, behavior flags, or other item-related settings).",
+              "purpose": "Constructor that creates a new BroodMotherEggItem using the provided item settings. It initializes the BroodMotherEggItem instance with configuration supplied by the Settings object.\n",
+              "returns_summary": null
+            },
+            "signature": "def BroodMotherEggItem(Settings settings):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Declare the BroodMotherEggItem class which represents a mod item tied to brood mother entity behavior.",
+            "Bridge between the mod entity types (BroodMotherEntity, ModEntities) and Minecraft's item/world APIs to enact item usage effects.",
+            "Interact with world and server contexts (World, ServerWorld) and handle player hand/action results (Hand, TypedActionResult) when the item is used.",
+            "Work with the mod-level MotherRegistry to record or manage brood mother instances or related state when the item creates or affects entities."
+          ],
+          "notable_patterns": [
+            "Integration with Minecraft server and world APIs (ServerWorld, World, ItemStack, TypedActionResult)",
+            "Interaction with a mod-specific entity registry and entity types (ModEntities, BroodMotherEntity, MotherRegistry)"
+          ],
+          "summary": "This Java source defines BroodMotherEggItem, an item class integrated with the Minecraft mod environment. The class brings together the mod's BroodMotherEntity type and entity registry (ModEntities and MotherRegistry) with the Minecraft item and world APIs (Item, ItemStack, World, ServerWorld, Hand, TypedActionResult) to provide item-based behavior that operates in the game world, including server-side interactions when the item is used.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 831,
+        "tokens_output": 977
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:50:07Z",
+      "model": "gpt-5-mini",
+      "source_sha": "6db8c78b81ec30ee8aac785f3cdf978edad322d5"
+    },
+    "src/main/java/com/chongnaojihua/ModMain.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/ModMain.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 95,
+            "line_start": 21,
+            "name": "onInitialize",
+            "qualified_name": "onInitialize",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This function performs initialization for the ModMain class when the mod is started. It contains the startup logic that prepares the mod's state and registers any components needed at launch.\n",
+              "returns_summary": null
+            },
+            "signature": "def onInitialize():"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a mod identifier constant (MOD_ID) and a shared SLF4J logger (LOGGER) used by the mod.",
+            "Implement the onInitialize entry point invoked by the Fabric loader to perform mod startup tasks.",
+            "Invoke registration of blocks and entities through ModBlocks and ModEntities during initialization.",
+            "Register world-related components via MotherRegistry and MotherSpawner and hook into server world events and command registration callbacks."
+          ],
+          "notable_patterns": [
+            "Implements the Fabric ModInitializer entry point pattern (onInitialize).",
+            "Uses Fabric API lifecycle hooks for server world events and command registration.",
+            "Centralized initialization that delegates to specific registries (blocks, entities, world spawn/registry).",
+            "Consistent logging via an SLF4J Logger instance."
+          ],
+          "summary": "This Java source file defines the main mod entry point for the 'chongnaojihua' mod and provides initialization behavior when the mod is loaded. It declares the mod ID constant and a SLF4J logger instance for runtime logging, and it implements an onInitialize method (from the Fabric ModInitializer interface) that is responsible for triggering registration of mod content and wiring runtime callbacks used by the mod. The file imports registries and runtime handlers for blocks, entities, world generation/spawning, and server-side events and commands, indicating that its initialization coordinates those subsystems.\n\nDuring initialization the code coordinates registration calls for ModBlocks, ModEntities, MotherRegistry, and MotherSpawner, and it hooks into Fabric server lifecycle and command registration APIs (ServerWorldEvents and CommandRegistrationCallback). The presence of the CommandManager and ServerWorld types in the imports shows the initializer also integrates server command handling and world-level event handling as part of startup behavior. The LOGGER constant provides a consistent logging handle for messages emitted during these processes.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 703,
+        "tokens_output": 586
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:50:05Z",
+      "model": "gpt-5-mini",
+      "source_sha": "f06259d3e061945e734ace4dd5931782edf7afd8"
+    },
     "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java": {
       "description": {
         "classes": [],
@@ -14,13 +136,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 28,
-            "line_start": 25,
+            "line_end": 30,
+            "line_start": 27,
             "name": "MotherBrainThread",
             "qualified_name": "MotherBrainThread",
             "response": {
               "parameters_summary": null,
-              "purpose": "Constructor that creates a new MotherBrainThread instance associated with a specific owner identified by the provided UUID. It initializes the thread's internal state and ties the newly created thread to the given owner identifier so the thread can operate on or represent that owner's context.\n",
+              "purpose": "Constructs and initializes a MotherBrainThread instance that is associated with the provided owner UUID. This constructor ties the new thread's internal state and behavior to the specified owner so it can operate on behalf of that entity.\n",
               "returns_summary": null
             },
             "signature": "def MotherBrainThread(UUID ownerUuid):"
@@ -33,14 +155,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 32,
-            "line_start": 30,
+            "line_end": 38,
+            "line_start": 32,
             "name": "offer",
             "qualified_name": "offer",
             "response": {
-              "parameters_summary": "frame is a SensoryFrame representing one unit of sensory input to be offered to the MotherBrainThread for processing; its name and type indicate it carries the sensory data the thread will consume.",
-              "purpose": "Submits a SensoryFrame to the MotherBrainThread for handling or processing. This method hands the provided sensory input to the thread so it can integrate or act on that frame within the brain's processing loop.\n",
-              "returns_summary": null
+              "parameters_summary": "frame is the SensoryFrame instance representing a chunk of sensory input to be offered to the MotherBrainThread for processing or queuing.",
+              "purpose": "Accepts a SensoryFrame for the MotherBrainThread to process or enqueue. It hands off incoming sensory data (a frame) to the thread's internal handling logic.\n",
+              "returns_summary": "The extracted signature does not specify a return type, so the return behavior is not indicated in the provided information."
             },
             "signature": "def offer(SensoryFrame frame):"
           },
@@ -52,13 +174,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 37,
-            "line_start": 34,
+            "line_end": 43,
+            "line_start": 40,
             "name": "readSnapshot",
             "qualified_name": "readSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Reads a saved snapshot for the MotherBrainThread and restores or updates the thread's internal state from that snapshot source. It is responsible for loading the persisted state so the thread can continue processing from the saved point.\n",
+              "purpose": "Reads a snapshot for the MotherBrainThread, loading persisted state or a saved point-in-time representation so the thread can restore or update its internal state. The method name implies it accesses stored snapshot data and integrates it into the running thread's context.\n",
               "returns_summary": null
             },
             "signature": "def readSnapshot():"
@@ -71,13 +193,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 56,
-            "line_start": 39,
+            "line_end": 65,
+            "line_start": 45,
             "name": "runWorker",
             "qualified_name": "runWorker",
             "response": {
               "parameters_summary": null,
-              "purpose": "Starts and executes the worker logic for the MotherBrainThread component. It runs the thread's work loop, coordinating tasks, processing events, or handling background operations associated with a worker instance.\n",
+              "purpose": "Executes the worker logic for the MotherBrainThread, performing the thread's main task loop and managing worker lifecycle and task processing. It encapsulates the runtime behavior of a worker thread within the MotherBrainThread class.\n",
               "returns_summary": null
             },
             "signature": "def runWorker():"
@@ -90,14 +212,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 122,
-            "line_start": 58,
+            "line_end": 131,
+            "line_start": 67,
             "name": "createSnapshot",
             "qualified_name": "createSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Create a snapshot representation of the given sensory input frame, capturing the current state of sensory data for later use or processing. This function converts or records the provided SensoryFrame into an internal snapshot format managed by the MotherBrainThread.\n",
-              "returns_summary": null
+              "purpose": "Create an internal snapshot representation from the provided sensory input frame so the MotherBrainThread can capture the current perceived state. The method translates the incoming SensoryFrame into a stored snapshot that the thread can use for processing, decision-making, or logging.\n",
+              "returns_summary": "Returns a snapshot object (an internal representation of the sensory state) that encapsulates the information extracted from the given SensoryFrame for later use by the thread."
             },
             "signature": "def createSnapshot(SensoryFrame frame):"
           },
@@ -109,217 +231,43 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 127,
-            "line_start": 125,
+            "line_end": 138,
+            "line_start": 134,
             "name": "close",
             "qualified_name": "close",
             "response": {
               "parameters_summary": null,
-              "purpose": "Performs shutdown and cleanup for the MotherBrainThread instance, releasing any held resources and stopping any ongoing background work when the thread is no longer needed.\n",
+              "purpose": "Close performs shutdown/cleanup for the MotherBrainThread. It releases any held resources and stops or signals termination of the thread's ongoing activity.\n",
               "returns_summary": null
             },
             "signature": "def close():"
-          },
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 129,
-            "line_start": 129,
-            "name": "SensoryJob",
-            "qualified_name": "SensoryJob",
-            "response": {
-              "parameters_summary": null,
-              "purpose": "Constructs a SensoryJob that packages a sensory input frame together with the identity of its owner so it can be scheduled or processed by the MotherBrainThread. It initializes a job object representing work to be performed on the provided SensoryFrame for the specified owner.\n",
-              "returns_summary": null
-            },
-            "signature": "def SensoryJob(UUID ownerUuid, SensoryFrame frame):"
           }
         ],
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Accept sensory work items via offer and enqueue them for processing.",
-            "Run a worker loop (runWorker) that consumes queued SensoryJob instances and updates shared state.",
-            "Create and store snapshots of the aggregated sensory state with createSnapshot and expose them via readSnapshot.",
-            "Manage concurrent access to sensory data using thread-safe structures and provide a close mechanism to stop processing."
+            "Accept new work items via offer and enqueue them for background processing.",
+            "Run a background worker loop (runWorker) that consumes the queue and updates internal state.",
+            "Create a point-in-time representation of internal state with createSnapshot and expose it via readSnapshot.",
+            "Maintain a concurrent mapping from UUID to Vec3d and coordinate access using LinkedBlockingQueue, ConcurrentHashMap, and AtomicReference.",
+            "Provide a close operation to shut down the worker and clean up resources."
           ],
           "notable_patterns": [
-            "Uses concurrent primitives: ArrayBlockingQueue for work queuing and ConcurrentHashMap for shared state.",
-            "Holds shared references with AtomicReference to expose the latest snapshot atomically.",
-            "Sensory jobs carry positional information (Vec3d) and unique identifiers (UUID).",
-            "Module exposes a small set of functions to control lifecycle: offer, runWorker, createSnapshot, readSnapshot, and close."
+            "Uses concurrent collections (LinkedBlockingQueue, ConcurrentHashMap) for thread-safe queuing and storage",
+            "Uses an AtomicReference to hold and publish the latest snapshot atomically",
+            "Worker thread pattern: runWorker consumes a queue and updates state in the background",
+            "UUID-to-Vec3d mapping for tracking spatial data keyed by unique identifiers"
           ],
-          "summary": "This file defines a threaded worker component named MotherBrainThread that coordinates sensory input processing and snapshot creation for other parts of the application. It exposes functions to offer sensory tasks, read the latest snapshot, run the worker loop, create snapshots, and close the thread. The code interacts with concurrent Java primitives (ArrayBlockingQueue, ConcurrentHashMap, AtomicReference) and uses a UUID and Vec3d types, indicating that sensory jobs include positional data and unique identifiers.\n\nThe module-level functions include an entry that represents the thread itself (MotherBrainThread), an offer method to submit SensoryJob instances into the queue, a runWorker loop that processes queued jobs, createSnapshot and readSnapshot functions for capturing and retrieving aggregated state, and a close function to stop the worker. There is also a SensoryJob construct for representing individual sensory tasks processed by the thread.\n"
+          "summary": "This source file implements a dedicated worker thread responsible for collecting, storing, and serving position snapshots and related events for the \"Mother Brain\" system. It exposes a constructor and functions to offer new items into a processing queue, run the worker loop that consumes that queue, create snapshots of the current internal state, and provide read access to those snapshots. The implementation uses concurrent data structures to coordinate access to queued work and to maintain a mapping keyed by UUID, with Vec3d used for spatial data and an AtomicReference used to hold the most recent snapshot.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 1737,
-        "tokens_output": 1622
+        "tokens_input": 1522,
+        "tokens_output": 1975
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:21:53Z",
+      "generated_at": "2026-12-25T00:50:20Z",
       "model": "gpt-5-mini",
-      "source_sha": "67c32cc7013d41e0d698a0caa10739d117a782d2"
-    },
-    "src/main/java/com/chongnaojihua/brain/SensoryFrame.java": {
-      "description": {
-        "classes": [],
-        "extraction_quality": "regex_fallback",
-        "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrame.java",
-        "functions": [
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 35,
-            "line_start": 7,
-            "name": "SensoryFrame",
-            "qualified_name": "SensoryFrame",
-            "response": {
-              "parameters_summary": null,
-              "purpose": "Constructor for the SensoryFrame class. It initializes a new instance of SensoryFrame, setting up any default state required for the object (e.g., internal fields or UI components) when an instance is created.\n",
-              "returns_summary": null
-            },
-            "signature": "def SensoryFrame():"
-          },
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 34,
-            "line_start": 20,
-            "name": "empty",
-            "qualified_name": "empty",
-            "response": {
-              "parameters_summary": "tick is the time step or simulation tick identifier for which the sensory frame should be emptied; it indicates when the reset should apply.",
-              "purpose": "Clear or reset the SensoryFrame for the specified time step. The method empties any stored sensory data or state associated with the provided tick so the frame is treated as empty at that tick.\n",
-              "returns_summary": null
-            },
-            "signature": "def empty(long tick):"
-          }
-        ],
-        "language": "Java",
-        "overview": {
-          "key_responsibilities": [
-            "Provide a SensoryFrame function that creates or initializes a sensory frame associated with a UUID and a BlockPos.",
-            "Provide an empty function that returns a default or empty SensoryFrame instance.",
-            "Expose utilities that tie sensory frame concepts to unique identifiers and Minecraft world positions."
-          ],
-          "notable_patterns": [
-            "References java.util.UUID for unique identification.",
-            "References net.minecraft.util.math.BlockPos for world position data.",
-            "Provides a dedicated empty/default factory function alongside a constructor/factory."
-          ],
-          "summary": "This source file provides two module-level functions related to a SensoryFrame concept used in the codebase. The implementation references java.util.UUID and net.minecraft.util.math.BlockPos, indicating that SensoryFrame instances are associated with unique identifiers and positional information in a Minecraft world context. The file exposes a SensoryFrame construction or factory function and an empty helper function that produces an empty or default SensoryFrame value.\n\nThe exported functions allow consumers to create or obtain SensoryFrame values: SensoryFrame likely creates or initializes a frame tied to a UUID and a BlockPos, while empty returns a sentinel or default instance representing the absence of sensory data. These utilities are intended for use by other parts of the project that need to track or represent sensory frames keyed by unique IDs and world positions.\n"
-        },
-        "schema_version": "2.0.0",
-        "tokens_input": 730,
-        "tokens_output": 650
-      },
-      "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:21:44Z",
-      "model": "gpt-5-mini",
-      "source_sha": "2b3c8a03a21e154bd0ae2bdae56af339d5274e65"
-    },
-    "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java": {
-      "description": {
-        "classes": [],
-        "extraction_quality": "regex_fallback",
-        "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java",
-        "functions": [
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 20,
-            "line_start": 19,
-            "name": "SensoryFrameEncoder",
-            "qualified_name": "SensoryFrameEncoder",
-            "response": {
-              "parameters_summary": null,
-              "purpose": "Constructor that initializes a SensoryFrameEncoder instance. It sets up the object's internal state and any necessary default configuration used to encode sensory frame data for the surrounding system.\n",
-              "returns_summary": null
-            },
-            "signature": "def SensoryFrameEncoder():"
-          },
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 100,
-            "line_start": 22,
-            "name": "encode",
-            "qualified_name": "encode",
-            "response": {
-              "parameters_summary": null,
-              "purpose": "Create and encode a sensory frame for a specified entity in the given server world context, using the provided mother's entity context and the entity's UUID. The function packages whatever sensor/state information is needed into an encoded form tied to that entity and world.\n",
-              "returns_summary": "Returns an encoded representation of the sensory frame for the specified entity (suitable for transmission or storage)."
-            },
-            "signature": "def encode(ServerWorld world, Entity mother, UUID entityUuid):"
-          },
-          {
-            "class_name": null,
-            "is_abstract": false,
-            "is_async": false,
-            "is_classmethod": false,
-            "is_method": false,
-            "is_property": false,
-            "is_staticmethod": false,
-            "line_end": 104,
-            "line_start": 102,
-            "name": "clamp",
-            "qualified_name": "clamp",
-            "response": {
-              "parameters_summary": null,
-              "purpose": "Constrains a floating-point input to the function's allowed range (i.e., performs a clamp) and returns the resulting value. It ensures the provided value does not fall outside the encoder's expected bounds.\n",
-              "returns_summary": "Returns the input as a float after it has been constrained to the function's predefined allowable range."
-            },
-            "signature": "def clamp(float value):"
-          }
-        ],
-        "language": "Java",
-        "overview": {
-          "key_responsibilities": [
-            "Expose SensoryFrameEncoder as the primary entry point for constructing or initializing the sensory-frame encoding process.",
-            "Provide an encode function that reads ServerWorld state, entities (including LivingEntity, HostileEntity, ItemEntity), block positions and types (via BlockPos and ModBlocks), and produces an encoded sensory frame.",
-            "Offer a clamp utility function that limits numeric values to a specified range for use during encoding calculations.",
-            "Work with entity identity data such as UUID and spatial queries defined by Box to select and process relevant objects in the world."
-          ],
-          "notable_patterns": [
-            "Interacts directly with Minecraft server types (ServerWorld, Entity, LivingEntity, HostileEntity, ItemEntity).",
-            "Uses spatial primitives (Box, BlockPos) for area-based queries and processing.",
-            "Contains a small set of module-level functions including an encoder entry point and a numeric utility (clamp)."
-          ],
-          "summary": "This Java source provides a set of module-level functions centered on encoding a sensory frame from a Minecraft server world context. The code references ServerWorld, various Entity subtypes (LivingEntity, HostileEntity, ItemEntity), spatial types (Box, BlockPos), UUID, and a custom ModBlocks class, indicating it inspects world state and entities to produce an encoded representation. The module exposes an encoder entry point (SensoryFrameEncoder), an encode function that performs the translation of world and entity information into the sensory frame output, and a clamp helper function used to constrain numeric values during encoding.\n"
-        },
-        "schema_version": "2.0.0",
-        "tokens_input": 1027,
-        "tokens_output": 1290
-      },
-      "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:21:50Z",
-      "model": "gpt-5-mini",
-      "source_sha": "04f91f9f85da64338e37b70e6b0e914e9a84d494"
+      "source_sha": "8a37b399419f063f73935d1fbfd54bfc165b69ff"
     },
     "src/main/java/com/chongnaojihua/entity/BroodMotherEntity.java": {
       "description": {
@@ -331,19 +279,19 @@
             "is_enum": false,
             "is_protocol": false,
             "is_pydantic_model": false,
-            "line_end": 190,
-            "line_start": 26,
+            "line_end": 268,
+            "line_start": 31,
             "name": "BroodMotherEntity",
             "qualified_name": "BroodMotherEntity",
             "response": {
-              "purpose": "BroodMotherEntity represents the domain entity for a brood mother within the com.chongnaojihua.entity package. It acts as the in-memory representation of brood mother data used across persistence and service layers.\n",
+              "purpose": "BroodMotherEntity is a data representation class that models a brood mother record within the application. It encapsulates the identity and state of a brood mother for persistence and transfer between layers.\n",
               "responsibilities": [
-                "Model the brood mother concept as an entity within the application's domain.",
-                "Serve as the data carrier for brood mother information between layers (for example, persistence, service, and presentation).",
-                "Participate in persistence operations (e.g., being mapped to a database table or document) and serialization/deserialization as needed.",
-                "Provide a single, centralized representation of brood mother data to ensure consistency across the module."
+                "Serve as a container for brood mother related data used across the module.",
+                "Provide a stable structure for persisting brood mother information to storage or mapping from storage.",
+                "Act as a transfer object when passing brood mother data between service, repository, and presentation layers.",
+                "Support serialization and deserialization needs of the module (e.g., for JSON or database mapping)."
               ],
-              "role_in_module": "As an entity class in the module, BroodMotherEntity is the canonical data model for brood mother records and is used wherever brood mother state must be created, stored, retrieved, or passed between components."
+              "role_in_module": "This class functions as the domain/entity representation of a brood mother within the module, enabling consistent handling of brood mother data across repositories and services. It is the primary object used when interacting with brood mother records in persistence and business logic."
             }
           }
         ],
@@ -358,13 +306,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 37,
-            "line_start": 34,
+            "line_end": 42,
+            "line_start": 39,
             "name": "BroodMotherEntity",
             "qualified_name": "BroodMotherEntity",
             "response": {
               "parameters_summary": null,
-              "purpose": "Constructor for the BroodMotherEntity class that creates a new BroodMotherEntity instance tied to a specific EntityType and the game World. It initializes the entity with the provided type and world context (typically by delegating to the superclass AnimalEntity constructor).\n",
+              "purpose": "Constructor that creates and initializes a new BroodMotherEntity instance using the provided entity type and the world/context the entity will exist in. It sets up the entity with the given AnimalEntity subtype information and associates it with the specified World.\n",
               "returns_summary": null
             },
             "signature": "def BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world):"
@@ -377,13 +325,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 50,
-            "line_start": 47,
+            "line_end": 55,
+            "line_start": 52,
             "name": "initGoals",
             "qualified_name": "initGoals",
             "response": {
               "parameters_summary": null,
-              "purpose": "Initializes the entity's AI goal list and registers the behavior goals this BroodMotherEntity should run. This method sets up the various tasks and priorities the entity will use to select actions during gameplay.\n",
+              "purpose": "Initializes and registers the AI goals and behavior tasks for the BroodMotherEntity instance, setting up how the entity will act in the game world (for example movement, targeting, and other goal-driven behaviors). It configures the entity's goal selectors so it executes its intended behaviors during gameplay.\n",
               "returns_summary": null
             },
             "signature": "def initGoals():"
@@ -396,13 +344,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 91,
-            "line_start": 53,
+            "line_end": 112,
+            "line_start": 58,
             "name": "tick",
             "qualified_name": "tick",
             "response": {
               "parameters_summary": null,
-              "purpose": "Updates the BroodMotherEntity once per game tick. This method advances the entity's internal state such as AI, movement, animation, and any time-based behaviors that must be evaluated every tick.\n",
+              "purpose": "Performs the per-tick update for the BroodMotherEntity, running the entity's regular periodic logic such as state updates, AI progression, movement, timers, and interactions that must be handled each game tick. This method is called once every tick to advance the entity's behavior and internal state in the game world.\n",
               "returns_summary": null
             },
             "signature": "def tick():"
@@ -415,13 +363,51 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 102,
-            "line_start": 93,
+            "line_end": 130,
+            "line_start": 114,
+            "name": "executeMotorCommand",
+            "qualified_name": "executeMotorCommand",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Execute a motor control instruction represented by a MotorCommand on this entity, using the provided confidence value to influence how strongly or reliably the command is applied. The method sends or applies the command to the entity's motor/actuation subsystem and may adjust behavior based on the confidence parameter.\n",
+              "returns_summary": null
+            },
+            "signature": "def executeMotorCommand(com.chongnaojihua.brain.MotorCommand command, float confidence):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 166,
+            "line_start": 133,
+            "name": "interactMob",
+            "qualified_name": "interactMob",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handles a player interaction with this mob entity. It receives the player performing the interaction and which hand they used, and implements the interaction logic and any resulting state changes or effects on the entity or player.\n",
+              "returns_summary": "Returns an interaction result indicating the outcome of the interaction (e.g., success, failure, or pass) so the game can determine how to proceed."
+            },
+            "signature": "def interactMob(PlayerEntity player, Hand hand):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 177,
+            "line_start": 168,
             "name": "chooseEggType",
             "qualified_name": "chooseEggType",
             "response": {
               "parameters_summary": null,
-              "purpose": "Selects or determines which type of egg the brood mother should produce or use. The function encapsulates the logic for choosing an egg type based on the brood mother's state or related criteria.\n",
+              "purpose": "Determines and selects which type of egg the brood mother should produce or use. This function encapsulates the logic for choosing an egg type based on the BroodMotherEntity's internal state or game rules.\n",
               "returns_summary": null
             },
             "signature": "def chooseEggType():"
@@ -434,13 +420,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 110,
-            "line_start": 105,
+            "line_end": 185,
+            "line_start": 180,
             "name": "switch",
             "qualified_name": "switch",
             "response": {
               "parameters_summary": null,
-              "purpose": "Performs a switch operation using the provided eggType value. The function uses the eggType parameter to determine and execute a particular switching behavior within the BroodMotherEntity context.\n",
+              "purpose": "Performs behavior selection based on the provided eggType value; it likely switches internal state or chooses actions/processing paths appropriate for that egg type. The function acts as a dispatcher that applies different logic depending on which eggType is passed in.\n",
               "returns_summary": null
             },
             "signature": "def switch(eggType):"
@@ -453,13 +439,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 115,
-            "line_start": 113,
+            "line_end": 190,
+            "line_start": 188,
             "name": "feedMother",
             "qualified_name": "feedMother",
             "response": {
               "parameters_summary": null,
-              "purpose": "Provides nutrition to the brood mother by applying the given amount of nutritional value. It updates the mother entity's state to reflect being fed with the specified nutrition level.\n",
+              "purpose": "Provides nutrition to the brood mother by applying the specified amount of nutritional value to the entity. It uses the given float value to increase or modify the mother entity's internal nutrition/state accordingly.\n",
               "returns_summary": null
             },
             "signature": "def feedMother(float nutrition):"
@@ -472,14 +458,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 119,
-            "line_start": 117,
+            "line_end": 194,
+            "line_start": 192,
             "name": "getSaturationSystem",
             "qualified_name": "getSaturationSystem",
             "response": {
               "parameters_summary": null,
-              "purpose": "Returns the value of the saturationSystem property from the BroodMotherEntity. This is a simple accessor method (getter) for that field.\n",
-              "returns_summary": "The current value of the saturationSystem field from this entity."
+              "purpose": "Returns the current saturation system value for this BroodMotherEntity. It is a simple accessor (getter) that provides external code access to the entity's saturation system property.\n",
+              "returns_summary": "The method returns the saturation system value associated with this entity (the specific type is the entity's saturationSystem property)."
             },
             "signature": "def getSaturationSystem():"
           },
@@ -491,14 +477,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 123,
-            "line_start": 121,
+            "line_end": 198,
+            "line_start": 196,
             "name": "getTaskManager",
             "qualified_name": "getTaskManager",
             "response": {
               "parameters_summary": null,
-              "purpose": "Getter method that returns the task manager associated with this BroodMotherEntity instance. It provides access to the entity's taskManager property.\n",
-              "returns_summary": null
+              "purpose": "Returns the task manager associated with this BroodMotherEntity. This is a simple accessor that provides external code access to the entity's task manager field.\n",
+              "returns_summary": "The method returns the TaskManager instance (or whatever object is stored in the entity's task manager field) associated with this BroodMotherEntity."
             },
             "signature": "def getTaskManager():"
           },
@@ -510,14 +496,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 127,
-            "line_start": 125,
+            "line_end": 202,
+            "line_start": 200,
             "name": "getBrainSnapshot",
             "qualified_name": "getBrainSnapshot",
             "response": {
               "parameters_summary": null,
-              "purpose": "Retrieves a snapshot of the BroodMotherEntity's internal brain state. This method provides a current, read-only capture of whatever data structure represents the entity's brain.\n",
-              "returns_summary": "Returns the current brain snapshot object representing the BroodMotherEntity's internal cognitive/state information."
+              "purpose": "Returns the entity's brain snapshot, providing access to the stored representation of the entity's current brain state or related cognitive data.\n",
+              "returns_summary": null
             },
             "signature": "def getBrainSnapshot():"
           },
@@ -529,13 +515,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 135,
-            "line_start": 130,
+            "line_end": 210,
+            "line_start": 205,
             "name": "remove",
             "qualified_name": "remove",
             "response": {
-              "parameters_summary": "reason: an Entity.RemovalReason value that indicates why the entity is being removed (for example killed, unloaded, explicit discard, etc.), allowing the method to handle cleanup appropriately based on the cause.",
-              "purpose": "Removes this BroodMotherEntity from the world for the given removal reason. It triggers whatever cleanup and state changes are associated with removing an entity according to that reason.\n",
+              "parameters_summary": "reason identifies why the entity is being removed (for example: despawn, killed, unloaded), and the method may alter its behavior based on that reason to handle different cleanup or drop logic.",
+              "purpose": "Removes this BroodMotherEntity from the world or game state, performing any necessary cleanup and side effects associated with its removal. The method uses the provided removal reason to determine how the entity should be removed and what additional processing (such as drops, state updates, or notifications) should occur.\n",
               "returns_summary": null
             },
             "signature": "def remove(Entity.RemovalReason reason):"
@@ -548,13 +534,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 159,
-            "line_start": 138,
+            "line_end": 234,
+            "line_start": 213,
             "name": "readCustomDataFromNbt",
             "qualified_name": "readCustomDataFromNbt",
             "response": {
-              "parameters_summary": "nbt is the NbtCompound that contains the serialized data for the entity; the method extracts values from this compound to repopulate the entity's fields.",
-              "purpose": "Reads the entity's custom persistent data from the given NBT compound and restores the BroodMotherEntity's internal state from that serialized data. This is used when loading the entity from disk or when synchronizing stored properties after deserialization.\n",
+              "parameters_summary": null,
+              "purpose": "Reads the entity's custom state and properties from the provided NBT compound so the BroodMotherEntity can restore its persistent data (such as custom attributes, timers, or flags) when loaded from disk or transferred. Typically this method deserializes values stored in the NBT into the entity's fields.\n",
               "returns_summary": null
             },
             "signature": "def readCustomDataFromNbt(NbtCompound nbt):"
@@ -567,13 +553,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 170,
-            "line_start": 162,
+            "line_end": 245,
+            "line_start": 237,
             "name": "writeCustomDataToNbt",
             "qualified_name": "writeCustomDataToNbt",
             "response": {
               "parameters_summary": null,
-              "purpose": "Serializes the BroodMotherEntity's custom state and data into the provided NbtCompound so that the entity's persistent properties can be saved. This method writes any additional fields or gameplay-relevant information specific to BroodMotherEntity into the NBT structure for storage or world saving.\n",
+              "purpose": "Writes the entity's custom persistent data into the provided NbtCompound so that the BroodMotherEntity's state can be saved (for example when the world is stored). It serializes any additional fields or properties that need to persist across game loads into the given NBT object.\n",
               "returns_summary": null
             },
             "signature": "def writeCustomDataToNbt(NbtCompound nbt):"
@@ -586,13 +572,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 178,
-            "line_start": 173,
+            "line_end": 256,
+            "line_start": 248,
             "name": "onDeath",
             "qualified_name": "onDeath",
             "response": {
-              "parameters_summary": "source provides the DamageSource that caused the entity's death (e.g., what or what type of damage killed it), which the method can use to tailor death handling.",
-              "purpose": "Called when the BroodMotherEntity dies, this method handles the entity's death logic and any side effects that should occur at the moment of death. It uses information about what caused the death to determine appropriate behavior.\n",
+              "parameters_summary": null,
+              "purpose": "Called when the BroodMotherEntity dies; this method executes the entity's death handling logic using information about what caused the death. It is responsible for performing any cleanup, effects, or game-state updates that should occur at the moment of death.\n",
               "returns_summary": null
             },
             "signature": "def onDeath(DamageSource source):"
@@ -605,14 +591,14 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 184,
-            "line_start": 182,
+            "line_end": 262,
+            "line_start": 260,
             "name": "createChild",
             "qualified_name": "createChild",
             "response": {
               "parameters_summary": null,
-              "purpose": "Creates a child entity in the given ServerWorld using the provided PassiveEntity. This method handles instantiation or spawning of a child related to the BroodMotherEntity within the specified world context.\n",
-              "returns_summary": null
+              "purpose": "Creates a child entity in the given server world associated with the provided passive entity (presumably acting as the parent or template). The method handles instantiation and placement of the new child within the specified ServerWorld.\n",
+              "returns_summary": "Returns the created child entity instance, or null if creation fails."
             },
             "signature": "def createChild(ServerWorld world, PassiveEntity entity):"
           },
@@ -624,13 +610,13 @@
             "is_method": false,
             "is_property": false,
             "is_staticmethod": false,
-            "line_end": 189,
-            "line_start": 187,
+            "line_end": 267,
+            "line_start": 265,
             "name": "isBreedingItem",
             "qualified_name": "isBreedingItem",
             "response": {
               "parameters_summary": null,
-              "purpose": "Checks whether the given ItemStack is considered a valid breeding item for the BroodMotherEntity. This function is used to determine if the provided item can be used to initiate or influence breeding behavior.\n",
+              "purpose": "Determines whether the provided ItemStack can be used as a breeding item for the BroodMotherEntity. The method inspects the given stack and returns true if it qualifies as a breeding item and false otherwise.\n",
               "returns_summary": null
             },
             "signature": "def isBreedingItem(ItemStack stack):"
@@ -639,28 +625,857 @@
         "language": "Java",
         "overview": {
           "key_responsibilities": [
-            "Initialize and register AI goals for the brood mother via initGoals.",
-            "Perform per-tick updates and drive ongoing entity behavior in tick.",
-            "Select egg types and manage breeding-related state with chooseEggType, switch, and isBreedingItem.",
-            "Handle interactions such as feeding (feedMother) and child creation (createChild).",
-            "Expose and manage internal subsystems: getSaturationSystem, getTaskManager, and getBrainSnapshot, and persist state with readCustomDataFromNbt/writeCustomDataToNbt."
+            "Initialize and manage entity AI goals and behaviors (initGoals).",
+            "Advance per-tick processing and motor command execution for the entity (tick, executeMotorCommand).",
+            "Handle interactions and player or entity-triggered actions including feeding, switching modes, and choosing egg types (interactMob, feedMother, chooseEggType, switch).",
+            "Persist and restore entity state through NBT serialization and respond to removal and death events (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).",
+            "Expose access to internal systems and managers used by the entity such as the saturation system, task manager, and brain snapshot (getSaturationSystem, getTaskManager, getBrainSnapshot)."
           ],
           "notable_patterns": [
-            "Integrates with external subsystems for cognition and tasks (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder, TaskManager).",
-            "Follows typical game-entity lifecycle methods (initGoals, tick, onDeath, remove).",
-            "Provides explicit serialization/deserialization hooks using NBT (readCustomDataFromNbt, writeCustomDataToNbt).",
-            "Interacts with the host game's AI goal framework (LookAtEntityGoal, WanderAroundFarGoal)."
+            "Integrates with Minecraft-style entity lifecycle and AI goal system (Entity, EntityType, LookAtEntityGoal, WanderAroundFarGoal).",
+            "Collaborates with separate brain and sensory components (BrainSnapshot, MotherBrainThread, SensoryFrameEncoder) for decision-making.",
+            "Uses structured persistence and lifecycle hooks for save/load and cleanup (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath).",
+            "Encapsulates domain-specific subsystems and types (SaturationSystem, TaskManager, EggType, RelationMode, MotherRegistry) to coordinate behavior and state."
           ],
-          "summary": "BroodMotherEntity is an entity class that models a \"brood mother\" within the application's game or simulation layer. The class integrates gameplay systems such as a brain snapshot and mother brain thread, a sensory frame encoder, a task manager, and a saturation system, and it ties into Minecraft entity concepts (EntityType, Entity, AI goals). It exposes lifecycle and behavior hooks \u2014 including goal initialization, per-tick updates, breeding and egg selection logic, serialization/deserialization via NBT, and death/removal handling \u2014 as well as accessors for its internal subsystems (saturation system, task manager, brain snapshot).\n\nThe entity includes routines for deciding egg types and switching states, accepting feeding interactions, spawning children, and determining breeding items. Its responsibilities are oriented around managing internal state and subsystems (brain, tasks, saturation), integrating with the host game's AI goal system, and persisting/restoring its state across save/load and lifecycle events like removal or death.\n"
+          "summary": "BroodMotherEntity is an entity class that represents a brood mother within the application world. It integrates game-entity lifecycle and behavior management by providing initialization of AI goals, per-tick processing, motor command execution, and interaction handling with players or other entities. The class exposes domain-specific behaviors such as choosing egg types, feeding, breeding item checks, and creation of child entities. It also coordinates with supporting subsystems and components including a brain snapshot, a mother brain thread, a sensory frame encoder, a task manager, a saturation system, and a mother registry.\n\nThe entity handles persistence and cleanup through NBT serialization and removal hooks (readCustomDataFromNbt, writeCustomDataToNbt, remove, onDeath), and it exposes getters for internal managers and snapshot state (getSaturationSystem, getTaskManager, getBrainSnapshot). Overall, BroodMotherEntity centralizes the logic for the brood mother's behavior, lifecycle events, interaction responses, and collaboration with the surrounding AI and world systems.\n"
         },
         "schema_version": "2.0.0",
-        "tokens_input": 3584,
-        "tokens_output": 3343
+        "tokens_input": 4026,
+        "tokens_output": 4057
       },
       "extraction_quality": "regex_fallback",
-      "generated_at": "2026-12-25T00:22:12Z",
+      "generated_at": "2026-12-25T00:50:40Z",
       "model": "gpt-5-mini",
-      "source_sha": "a09aa753d94d5c83da47025b43b69d5493a1e434"
+      "source_sha": "6bd45dc2465ee0df5e40cd7f69c5354ce84dff95"
+    },
+    "src/main/java/com/chongnaojihua/system/SaturationSystem.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/system/SaturationSystem.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 16,
+            "line_start": 14,
+            "name": "SaturationSystem",
+            "qualified_name": "SaturationSystem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructor that creates and initializes a new instance of the SaturationSystem class. It sets up the object's initial state so it is ready for use within the system.\n",
+              "returns_summary": null
+            },
+            "signature": "def SaturationSystem():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 30,
+            "line_start": 18,
+            "name": "SaturationSystem",
+            "qualified_name": "SaturationSystem",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constructs a new SaturationSystem instance. This initializes a SaturationSystem object so it is ready for use within the application.\n",
+              "returns_summary": null
+            },
+            "signature": "def SaturationSystem():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 34,
+            "line_start": 32,
+            "name": "tick",
+            "qualified_name": "tick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs a single update step for the SaturationSystem; it advances the system's state by one tick, applying whatever per-frame or periodic logic the system implements (such as updating saturation-related components or processing entities).\n",
+              "returns_summary": null
+            },
+            "signature": "def tick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 41,
+            "line_start": 36,
+            "name": "feed",
+            "qualified_name": "feed",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Feeds the saturation system with a specified amount of nutrition. It applies the given nutritional value to the system, updating internal saturation or related state accordingly.\n",
+              "returns_summary": null
+            },
+            "signature": "def feed(float nutrition):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 46,
+            "line_start": 43,
+            "name": "canReproduce",
+            "qualified_name": "canReproduce",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determines whether an entity associated with the provided EggType is capable of reproducing under the system's current rules or conditions. It evaluates reproduction eligibility based on the characteristics or category represented by the eggType parameter.\n",
+              "returns_summary": null
+            },
+            "signature": "def canReproduce(EggType eggType):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 55,
+            "line_start": 48,
+            "name": "consumeEgg",
+            "qualified_name": "consumeEgg",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Consumes or uses an egg of the specified type within the saturation system, applying whatever side effects or state changes are associated with consuming that egg in the system.\n",
+              "returns_summary": null
+            },
+            "signature": "def consumeEgg(EggType eggType):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 60,
+            "line_start": 57,
+            "name": "refundEgg",
+            "qualified_name": "refundEgg",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Processes a refund operation for the specified egg type, reversing or returning any previously consumed or credited egg associated with that EggType. It updates the system state to reflect the refunded egg (for example restoring inventory or adjusting user balance).\n",
+              "returns_summary": null
+            },
+            "signature": "def refundEgg(EggType eggType):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 64,
+            "line_start": 62,
+            "name": "getSaturation",
+            "qualified_name": "getSaturation",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the system's current saturation value. This accessor retrieves or computes the saturation level managed by the SaturationSystem component.\n",
+              "returns_summary": null
+            },
+            "signature": "def getSaturation():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 68,
+            "line_start": 66,
+            "name": "getCapacity",
+            "qualified_name": "getCapacity",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Gets the current capacity value associated with the SaturationSystem. It provides access to the system's configured or measured capacity so callers can inspect how much capacity is available or allotted.\n",
+              "returns_summary": "Returns the system capacity, typically as a numeric value (for example an int or double) representing the capacity in whatever units the SaturationSystem uses."
+            },
+            "signature": "def getCapacity():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 72,
+            "line_start": 70,
+            "name": "getDecayPerTick",
+            "qualified_name": "getDecayPerTick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the amount of saturation that should decay each game tick for the SaturationSystem. It provides the per-tick decay rate used by the system to reduce saturation over time.\n",
+              "returns_summary": "A numeric value representing the saturation decay applied every tick (the per-tick decay rate)."
+            },
+            "signature": "def getDecayPerTick():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 76,
+            "line_start": 74,
+            "name": "setDecayPerTick",
+            "qualified_name": "setDecayPerTick",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Sets the rate at which saturation decays each game tick for this SaturationSystem. This method updates the internal decay-per-tick value used when applying periodic saturation reduction.\n",
+              "returns_summary": null
+            },
+            "signature": "def setDecayPerTick(float decayPerTick):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 80,
+            "line_start": 78,
+            "name": "getRelationMode",
+            "qualified_name": "getRelationMode",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the current relation mode used by the SaturationSystem. This function provides access to whatever internal setting or state identifies how relations are handled or interpreted within the system.\n",
+              "returns_summary": "Returns the relation mode value representing the system's current relation-handling configuration."
+            },
+            "signature": "def getRelationMode():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 94,
+            "line_start": 82,
+            "name": "setRelationMode",
+            "qualified_name": "setRelationMode",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Sets the system's relation mode to the provided RelationMode value, updating the SaturationSystem's internal configuration or state to use that relation mode for subsequent operations. This method assigns the given relationMode so the system will behave according to the specified relation semantics.\n",
+              "returns_summary": null
+            },
+            "signature": "def setRelationMode(RelationMode relationMode):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 99,
+            "line_start": 96,
+            "name": "setCustomFactors",
+            "qualified_name": "setCustomFactors",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Sets custom multiplier values used by the SaturationSystem: one controlling the rate at which food is converted and another controlling the strength of influence effects. This method updates the system's internal configuration so subsequent calculations use the provided factors.\n",
+              "returns_summary": null
+            },
+            "signature": "def setCustomFactors(float foodConversionRate, float influenceStrength):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 103,
+            "line_start": 101,
+            "name": "getFoodConversionRate",
+            "qualified_name": "getFoodConversionRate",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Retrieves the current food-to-saturation conversion rate used by the saturation system. This value determines how much saturation a unit of food provides when processed by the system.\n",
+              "returns_summary": "Returns the numeric conversion rate (likely a floating-point value) that represents how much saturation is gained per unit of food."
+            },
+            "signature": "def getFoodConversionRate():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 107,
+            "line_start": 105,
+            "name": "getInfluenceStrength",
+            "qualified_name": "getInfluenceStrength",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Retrieves the current influence strength used by the SaturationSystem. This value represents how strongly components or agents affect each other within the system and is used in the system's saturation computations.\n",
+              "returns_summary": "Returns the current numeric influence strength value that the SaturationSystem uses to scale or weight influence between entities."
+            },
+            "signature": "def getInfluenceStrength():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 111,
+            "line_start": 109,
+            "name": "setSaturation",
+            "qualified_name": "setSaturation",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Sets the saturation level used by the SaturationSystem. It updates the system's internal saturation value to the provided float, affecting how colors or related processing will be rendered or computed.\n",
+              "returns_summary": null
+            },
+            "signature": "def setSaturation(float saturation):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 115,
+            "line_start": 113,
+            "name": "clamp",
+            "qualified_name": "clamp",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Constrains the given floating-point input to a permitted range, returning a bounded version of the value. This is typically used to ensure the value does not exceed predefined minimum or maximum limits.\n",
+              "returns_summary": null
+            },
+            "signature": "def clamp(float value):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 119,
+            "line_start": 117,
+            "name": "clampFactor",
+            "qualified_name": "clampFactor",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Ensures a saturation factor value falls within the system's acceptable bounds by clamping the supplied float to the allowed range. This prevents out-of-range factor values from being used elsewhere in the saturation system.\n",
+              "returns_summary": "A float containing the input value adjusted to lie within the permitted range (i.e., the clamped result)."
+            },
+            "signature": "def clampFactor(float value):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Maintain and expose saturation-related state via getters (getSaturation, getCapacity, getDecayPerTick, getRelationMode, getFoodConversionRate, getInfluenceStrength).",
+            "Mutate saturation state through operations that simulate time and interactions (tick, feed, consumeEgg, refundEgg, setSaturation).",
+            "Provide reproduction logic by checking if saturation meets a reproduction threshold (canReproduce).",
+            "Allow adjustment of system behavior through configuration setters (setDecayPerTick, setRelationMode, setCustomFactors).",
+            "Ensure numeric inputs remain within valid bounds using helper clamps (clamp, clampFactor)."
+          ],
+          "notable_patterns": [
+            "Module-level procedural API with separate getters, setters, action functions, and small utility helpers.",
+            "Use of constants for default capacity and a reproduction threshold to drive behavior.",
+            "Pairing of domain actions (feed, consumeEgg, refundEgg) with query functions (getFoodConversionRate, getInfluenceStrength) and clamping utilities."
+          ],
+          "summary": "This source file implements a saturation management system centered around a set of module-level functions and constants. It defines two constants for a default capacity and a reproduction threshold, and exposes functions to advance the system state (tick), modify saturation through feeding and egg consumption/refund, query properties (saturation, capacity, decay per tick, relation mode, food conversion rate, influence strength), and adjust behavior with setters for decay per tick, relation mode, custom factors, and direct saturation assignment. Utility clamp functions are provided to constrain values and factors within allowed ranges.\n\nTogether these operations allow callers to manage an entity's saturation level, handle reproduction-related checks (canReproduce), apply periodic decay, and configure how external influences and conversion rates affect saturation. The API separates state mutation (feed, consumeEgg, refundEgg, setSaturation, tick) from configuration (setDecayPerTick, setRelationMode, setCustomFactors) and from small helper utilities (clamp, clampFactor).\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 3913,
+        "tokens_output": 3805
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:50:40Z",
+      "model": "gpt-5-mini",
+      "source_sha": "7198dee002abfbf12e1255ddb7babcef63473b28"
+    },
+    "src/main/java/com/chongnaojihua/world/MotherRegistry.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/world/MotherRegistry.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 30,
+            "line_start": 22,
+            "name": "get",
+            "qualified_name": "get",
+            "response": {
+              "parameters_summary": "server is the MinecraftServer whose associated MotherRegistry should be returned; it identifies the server context for the registry.",
+              "purpose": "Retrieve the MotherRegistry associated with a given MinecraftServer instance, providing access to the registry tied to that server (likely creating it if necessary).\n",
+              "returns_summary": "The MotherRegistry instance that corresponds to the provided MinecraftServer."
+            },
+            "signature": "def get(MinecraftServer server):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 42,
+            "line_start": 32,
+            "name": "fromNbt",
+            "qualified_name": "fromNbt",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Reads and restores this object's state from NBT (Named Binary Tag) data. The method reconstructs internal fields and registry entries using serialized NBT information so the object reflects previously saved state.\n",
+              "returns_summary": null
+            },
+            "signature": "def fromNbt():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 85,
+            "line_start": 79,
+            "name": "writeNbt",
+            "qualified_name": "writeNbt",
+            "response": {
+              "parameters_summary": "nbt is the target NbtCompound that will be populated with registry data; registryLookup is used to access and resolve registries or entries that should be written into the NBT structure.",
+              "purpose": "Writes registry-related data into the provided NbtCompound using the given registry lookup. It serializes or records necessary registry information from the RegistryWrapper.WrapperLookup into the NbtCompound for persistence or transfer.\n",
+              "returns_summary": null
+            },
+            "signature": "def writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a get function to obtain the registry instance tied to a ServerWorld or MinecraftServer context.",
+            "Deserialize registry state from an NbtCompound via fromNbt to reconstruct persisted data such as UUID entries or registry contents.",
+            "Serialize registry state into an NbtCompound via writeNbt so the registry can be saved into the world's persistent data.",
+            "Use RegistryWrapper, PersistentState and Minecraft server types to integrate the registry with the server/world persistence lifecycle."
+          ],
+          "notable_patterns": [
+            "Integrates with Minecraft server persistence using PersistentState and ServerWorld types",
+            "Performs NBT-based serialization/deserialization with NbtCompound",
+            "Uses UUIDs and RegistryWrapper indicating registry-style storage tied to game identities and registries"
+          ],
+          "summary": "This source file provides module-level functions that implement a server-side persistent registry for a \"mother\" concept within the mod. The code integrates with Minecraft's server lifecycle by using PersistentState and ServerWorld types and it handles serialization to and from NBT (NbtCompound). It also makes use of RegistryWrapper and UUID handling, and references the mod main class for access to shared mod state or identifiers.\n\nThe three functions exposed at module level are responsible for obtaining the registry instance from a server world context, reconstructing registry state from an NBT compound, and serializing registry state back into NBT. Together they enable storing and restoring the registry across world saves and server restarts while interoperating with Minecraft's registry/serialization APIs.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1002,
+        "tokens_output": 981
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:50:08Z",
+      "model": "gpt-5-mini",
+      "source_sha": "8a1ac061114d5c7e09f872197a9a84eb30363f48"
+    },
+    "src/main/java/com/chongnaojihua/world/MotherSpawner.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/main/java/com/chongnaojihua/world/MotherSpawner.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 10,
+            "line_start": 9,
+            "name": "MotherSpawner",
+            "qualified_name": "MotherSpawner",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates and initializes a new MotherSpawner instance. This constructor sets up any internal state required for spawning mother entities within the world module.\n",
+              "returns_summary": null
+            },
+            "signature": "def MotherSpawner():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 42,
+            "line_start": 12,
+            "name": "trySpawn",
+            "qualified_name": "trySpawn",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Attempts to spawn an entity (likely the \"mother\" or related mob) into the given server world at the specified block position, orienting it with the provided yaw. The method performs the necessary checks and placement logic to place the entity into the world environment.\n",
+              "returns_summary": null
+            },
+            "signature": "def trySpawn(ServerWorld world, BlockPos pos, float yaw):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 56,
+            "line_start": 44,
+            "name": "SpawnResult",
+            "qualified_name": "SpawnResult",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Creates a SpawnResult object that represents the outcome of an attempt to spawn a BroodMotherEntity. It records whether the spawn succeeded, an informational or error message, and the spawned BroodMotherEntity instance when applicable.\n",
+              "returns_summary": null
+            },
+            "signature": "def SpawnResult(boolean spawned, String message, BroodMotherEntity mother):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 47,
+            "line_start": 45,
+            "name": "success",
+            "qualified_name": "success",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handles the successful outcome or completion related to a BroodMotherEntity named mother, performing whatever follow-up actions are required when that entity reaches a success state.\n",
+              "returns_summary": "Does not return a value; the method performs side effects (void)."
+            },
+            "signature": "def success(BroodMotherEntity mother):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 51,
+            "line_start": 49,
+            "name": "failed",
+            "qualified_name": "failed",
+            "response": {
+              "parameters_summary": "message: a String containing a human-readable description of the failure or error to be handled.",
+              "purpose": "Indicates or handles a failure condition using the provided message. The function accepts a textual description of the failure and performs the class's failure-handling behaviour (for example logging, signaling, or cleaning up) based on that message.\n",
+              "returns_summary": null
+            },
+            "signature": "def failed(String message):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 55,
+            "line_start": 53,
+            "name": "rejected",
+            "qualified_name": "rejected",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handles a rejection event or condition using the provided message. The function accepts a textual message that represents the reason or content of the rejection and performs whatever processing the caller expects for a rejected state.\n",
+              "returns_summary": null
+            },
+            "signature": "def rejected(String message):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Attempt to spawn a BroodMotherEntity at a specified BlockPos within a ServerWorld using trySpawn.",
+            "Provide a SpawnResult type to describe the outcome of a spawn attempt.",
+            "Offer helper constructors success, failed, and rejected to create standardized SpawnResult instances.",
+            "Refer to the BroodMotherEntity and ModEntities imports to ensure the spawn uses the correct entity registration."
+          ],
+          "notable_patterns": [
+            "Factory-style helper functions (success, failed, rejected) for constructing result objects",
+            "Separation of action (trySpawn) from result construction (SpawnResult helpers)",
+            "Server-side spatial operation: uses ServerWorld and BlockPos for world-aware spawning"
+          ],
+          "summary": "This source file provides a small spawn management utility focused on creating BroodMotherEntity instances in a Minecraft ServerWorld. It exposes a trySpawn function that attempts to spawn a BroodMotherEntity (from ModEntities) at a given BlockPos in a ServerWorld and returns a SpawnResult describing the outcome. The module also defines a SpawnResult representation and three helper constructors \u2014 success, failed, and rejected \u2014 to produce canonical result objects for the different possible outcomes of a spawn attempt.\n\nThe file centralizes spawn-related logic and result construction so calling code can invoke trySpawn and handle the returned SpawnResult uniformly. The presence of imports for ServerWorld and BlockPos indicates the spawn operation is intended to run server-side at a specific world position, and the BroodMotherEntity/ModEntities imports identify the specific entity type managed by this utility.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1575,
+        "tokens_output": 1490
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:50:13Z",
+      "model": "gpt-5-mini",
+      "source_sha": "230b79f5a6dbc260d7146b59fa4bbbc35d011795"
+    },
+    "src/test/java/com/chongnaojihua/system/SystemSmokeTest.java": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src/test/java/com/chongnaojihua/system/SystemSmokeTest.java",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 5,
+            "line_start": 4,
+            "name": "SystemSmokeTest",
+            "qualified_name": "SystemSmokeTest",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This is the no-argument constructor for the SystemSmokeTest class. It initializes an instance of the SystemSmokeTest test class (typically used to set up or prepare the test fixture for system-level smoke tests).\n",
+              "returns_summary": null
+            },
+            "signature": "def SystemSmokeTest():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 13,
+            "line_start": 7,
+            "name": "main",
+            "qualified_name": "main",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Defines the standard Java entry point for running the SystemSmokeTest class. This main method accepts command-line arguments and is intended to start whatever test or execution logic the enclosing class provides.\n",
+              "returns_summary": null
+            },
+            "signature": "def main(String[] args):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 30,
+            "line_start": 15,
+            "name": "testRelationModeEffects",
+            "qualified_name": "testRelationModeEffects",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Runs a test that verifies the effects or behavior of different relation modes within the system. The function likely exercises relation-mode-specific logic and asserts expected outcomes to ensure relation modes behave correctly under the system smoke test suite.\n",
+              "returns_summary": null
+            },
+            "signature": "def testRelationModeEffects():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 32,
+            "name": "testEggCosts",
+            "qualified_name": "testEggCosts",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This is a test method that verifies behavior related to egg costs in the system smoke tests. It likely exercises code paths that calculate, validate, or assert expected egg cost values to ensure they remain correct under basic conditions.\n",
+              "returns_summary": null
+            },
+            "signature": "def testEggCosts():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 51,
+            "line_start": 39,
+            "name": "testSaturationConsumption",
+            "qualified_name": "testSaturationConsumption",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This is a unit/integration test that verifies the system's behavior under saturation consumption conditions. It likely exercises consumption until a saturation point is reached and asserts that the system responds correctly (for example by enforcing limits, returning expected errors, or maintaining stability).\n",
+              "returns_summary": null
+            },
+            "signature": "def testSaturationConsumption():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 64,
+            "line_start": 53,
+            "name": "testRelationAndCustomFactors",
+            "qualified_name": "testRelationAndCustomFactors",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "This test verifies the behavior of system relations and any custom factor logic in the application. It likely exercises functionality that ensures relationships between entities and custom-defined factors operate correctly as part of a smoke test suite.\n",
+              "returns_summary": null
+            },
+            "signature": "def testRelationAndCustomFactors():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 70,
+            "line_start": 66,
+            "name": "assertTrue",
+            "qualified_name": "assertTrue",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks that the given boolean condition is true and signals a test failure if it is not. When the condition evaluates to false, the provided message is used to describe the failure.\n",
+              "returns_summary": null
+            },
+            "signature": "def assertTrue(boolean condition, String message):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 76,
+            "line_start": 72,
+            "name": "assertEquals",
+            "qualified_name": "assertEquals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks that two float values are equal and reports a failure with the provided message if they are not. It is used in tests to assert that the actual value matches the expected float value.\n",
+              "returns_summary": null
+            },
+            "signature": "def assertEquals(float expected, float actual, String message):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 82,
+            "line_start": 78,
+            "name": "assertEquals",
+            "qualified_name": "assertEquals",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Checks that the provided actual value is equal to the expected value and fails the test with the given message if they differ. It is used in test code to assert equality between expected and observed results.\n",
+              "returns_summary": null
+            },
+            "signature": "def assertEquals(Object expected, Object actual, String message):"
+          }
+        ],
+        "language": "Java",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a main entry point to run the suite of smoke tests in this file.",
+            "Validate relation mode behavior through the testRelationModeEffects function.",
+            "Verify cost calculations using the testEggCosts function.",
+            "Check resource or saturation consumption logic via testSaturationConsumption.",
+            "Exercise combined effects of relation and custom factors in testRelationAndCustomFactors."
+          ],
+          "notable_patterns": [
+            "Defines multiple test functions targeting different functional areas (relation modes, costs, consumption, combined factors).",
+            "Includes simple assertion helper functions (assertTrue and assertEquals) used by the test functions.",
+            "Provides a main function to run the tests from the command line or other runners."
+          ],
+          "summary": "This Java source file defines a collection of top-level test functions that exercise core system behaviors as a smoke test suite. The file includes a main entry point and a set of test functions named to verify specific aspects of the system: relation mode effects, egg costs, saturation consumption, and interactions between relation and custom factors. It also supplies simple assertion helpers (assertTrue, assertEquals) for use by the tests.\n\nThe tests are organized as independent module-level functions rather than methods on a test class, and they are focused on validating high-level functional characteristics of the system rather than low-level unit details. The main function acts as an entry to run the smoke tests, and the specific test functions encapsulate the scenarios that are considered important to verify quickly in a system smoke run.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2047,
+        "tokens_output": 1794
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-25T00:50:22Z",
+      "model": "gpt-5-mini",
+      "source_sha": "e2fbd408ebdfdd5aeab1d6e89c9d0a5d8038230d"
     }
   },
   "schema_version": "1.0.0"

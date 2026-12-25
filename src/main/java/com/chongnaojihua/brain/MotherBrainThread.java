@@ -1,7 +1,7 @@
 package com.chongnaojihua.brain;
 
 import java.util.Map;
-import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.UUID;
@@ -10,7 +10,9 @@ import com.chongnaojihua.ModMain;
 import net.minecraft.util.math.Vec3d;
 
 public final class MotherBrainThread implements AutoCloseable {
-    private static final ArrayBlockingQueue<SensoryJob> INPUT_QUEUE = new ArrayBlockingQueue<>(512);
+    private static final LinkedBlockingQueue<UUID> INPUT_QUEUE = new LinkedBlockingQueue<>();
+    private static final ConcurrentHashMap<UUID, SensoryFrame> LATEST_FRAMES = new ConcurrentHashMap<>();
+    private static final java.util.Set<UUID> PENDING = ConcurrentHashMap.newKeySet();
     private static final ConcurrentHashMap<UUID, AtomicReference<BrainSnapshot>> SNAPSHOTS =
             new ConcurrentHashMap<>();
     private static final Thread WORKER;
@@ -28,7 +30,11 @@ public final class MotherBrainThread implements AutoCloseable {
     }
 
     public boolean offer(SensoryFrame frame) {
-        return INPUT_QUEUE.offer(new SensoryJob(ownerUuid, frame));
+        LATEST_FRAMES.put(ownerUuid, frame);
+        if (PENDING.add(ownerUuid)) {
+            return INPUT_QUEUE.offer(ownerUuid);
+        }
+        return true;
     }
 
     public BrainSnapshot readSnapshot() {
@@ -39,13 +45,16 @@ public final class MotherBrainThread implements AutoCloseable {
     private static void runWorker() {
         while (true) {
             try {
-                SensoryJob job = INPUT_QUEUE.take();
-                AtomicReference<BrainSnapshot> snapshot = SNAPSHOTS.get(job.ownerUuid());
+                UUID ownerUuid = INPUT_QUEUE.take();
+                PENDING.remove(ownerUuid);
+                SensoryFrame frame = LATEST_FRAMES.remove(ownerUuid);
+                AtomicReference<BrainSnapshot> snapshot = SNAPSHOTS.get(ownerUuid);
                 if (snapshot == null) {
                     continue;
                 }
-                snapshot.set(createSnapshot(job.frame()));
-                Thread.sleep(50L);
+                if (frame != null) {
+                    snapshot.set(createSnapshot(frame));
+                }
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 break;
@@ -124,7 +133,7 @@ public final class MotherBrainThread implements AutoCloseable {
     @Override
     public void close() {
         SNAPSHOTS.remove(ownerUuid);
+        LATEST_FRAMES.remove(ownerUuid);
+        PENDING.remove(ownerUuid);
     }
-
-    private record SensoryJob(UUID ownerUuid, SensoryFrame frame) {}
 }

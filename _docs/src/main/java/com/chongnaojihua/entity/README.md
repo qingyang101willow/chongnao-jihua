@@ -4,11 +4,11 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua/entity",
-  "directory_hash": "23dad732795e967f849a0f7706c9c165fe73216b378ce6da055d40722d69c7e4",
+  "directory_hash": "f8b3c1d756f22961ed2c3a51058387e01d001aff252bc225b658c152b11bc02a",
   "file_count": 7,
   "file_hashes": {
     "BroodMasterEntity.java": "7b8d7d564e5a93bd",
-    "BroodMotherEntity.java": "0b7cb8040779b02d",
+    "BroodMotherEntity.java": "930da7b5e8c454e1",
     "CarrierBeeEntity.java": "bd4a205c3a1c7132",
     "CocoonEntity.java": "f3835743dc3e40e9",
     "CommonWormEntity.java": "69e7c4e70c699dde",
@@ -26,7 +26,7 @@
 
 # 📁 entity
 
-> **Purpose:** Holds Java entity classes and registration code defining custom game entities (mobs) used by the mod, including their behaviors and registration of entity types and attributes.
+> **Purpose:** Contains Java entity classes and a module-level registration helper that define custom game entities and their attributes for the mod.
 > 
 
 ![Organization: Flat](https://img.shields.io/badge/Organization-Flat-blue)
@@ -43,14 +43,14 @@
 
 ## Overview
 
-This directory contains Java source files that define custom game entities (mobs) and the module-level registration logic for those entities. At the root level there are seven files: six entity classes (BroodMasterEntity, BroodMotherEntity, CarrierBeeEntity, CocoonEntity, CommonWormEntity, HunterBeeEntity) each representing a distinct in-game passive or mob-like entity with domain-specific behaviors, and ModEntities.java which centralizes entity type registration and default attribute configuration for the mod. The individual entity classes encapsulate the data and behavior for their corresponding mob types (for example brain snapshot handling or lifecycle management mentioned for BroodMotherEntity), while ModEntities ties these classes into the runtime by creating entity types and registering attributes needed by the game engine.
+This directory holds the concrete Java entity class implementations used by the mod and a central registration helper. At the root there are six entity classes (BroodMasterEntity, BroodMotherEntity, CarrierBeeEntity, CocoonEntity, CommonWormEntity, HunterBeeEntity) each implementing a specific in-game mob or passive animal, and one ModEntities class that centralizes registration and default attribute setup for those types. The individual entity files focus on representing the behavior and data model for their respective mobs; for example, CommonWormEntity explicitly integrates with the game's entity and AI systems, while CarrierBeeEntity and HunterBeeEntity represent different bee-like mob types and CocoonEntity represents a cocoon-like passive animal.
 
-Together these components form the entity layer of the mod: entity classes implement behavior and AI integration, and ModEntities provides the entry point for registering those entities with the game environment (including default attributes). This directory is therefore responsible for the definition and registration of custom mobs used elsewhere in the codebase; other systems (world generation, item interactions, rendering) will reference the entity types and attributes defined here. The structure is intentionally flat: each file maps to a single entity or the registration module, making it straightforward to locate, modify, or extend a specific mob or the registration logic.
+Together these files provide both the domain models for custom mobs and the glue required to expose them to the runtime: ModEntities serves as the module-level functionality to register each custom entity type and to establish their default attributes. Developers working in this directory will typically edit one of the entity classes to change behavior or add properties, and then update ModEntities if a new entity type must be registered or its default attributes changed. This directory therefore plays the role of defining game-world actors and ensuring they are properly registered so the rest of the mod can instantiate and use them.
 
 
 ### File Organization
 
-Files are organized one-to-one: each entity has its own Java source file and ModEntities.java centralizes registration and attribute defaults. This flat layout makes each entity implementation easy to find and keeps registration logic separate.
+All files are placed at the package root and grouped by role: six concrete entity classes (one per file) plus a single registration/helper file (ModEntities). This flat layout makes it easy to find individual entity implementations and the central registration entry point.
 
 ## 📂 All Files
 
@@ -70,19 +70,13 @@ Files are organized one-to-one: each entity has its own Java source file and Mod
 
 | Dependency | Usage |
 | --- | --- |
-| `Fabric-based mod runtime` | ModEntities.java registers entity types and attributes for a Fabric-based Minecraft mod (as noted in the ModEntities purpose). |
-
-### Internal Dependencies
-
-| Dependency | Usage |
-| --- | --- |
-| [game engine entity/AI systems](../game engine entity/AI systems.md) | Entity classes integrate with the game's entity and AI systems to implement behavior, lifecycle, and brain snapshot handling (as described by the individual entity files). |
+| `Fabric (mod loader)` | ModEntities.java is written to register entities in a Fabric-based Minecraft mod environment; entity classes are intended to run within the game's runtime and registration system. |
+| `Game entity/AI systems` | Entity classes (e.g., CommonWormEntity) integrate with the game's entity and AI frameworks to implement behavior and interactions. |
 
 ## Architecture Notes
 
-- Each entity is implemented in its own Java file for single-responsibility and ease of modification.
-- ModEntities.java centralizes registration, keeping wiring separate from implementation so entity classes remain focused on behavior.
-- The directory is intentionally flat: entity implementations and registration coexist at the same level for discoverability.
+- Entity implementations are separated into one-class-per-file to keep behavior and data model localized and easy to maintain.
+- ModEntities centralizes registration and default attribute definitions so entity wiring is in a single place rather than scattered across entity classes.
 
 ---
 

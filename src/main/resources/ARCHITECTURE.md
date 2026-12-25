@@ -1,5 +1,7 @@
 # 虫巢计划 - 架构设计文档
 
+> 1.1.0.4 修订：母虫以服务器持久化 `MotherRegistry` 保持全存档唯一；生成、繁殖和母虫卵入口统一要求世界加入成功后才提交副作用；主线程消费 `MotorCommand`；脑线程只接收不可变 `SensoryFrame`。
+
 > 版本：Review-1.1  
 > 适用阶段：第一阶段 - 搭神经管道，造会动的母虫  
 > 参考实现：blendi-remade/fly-brain-minecraft  

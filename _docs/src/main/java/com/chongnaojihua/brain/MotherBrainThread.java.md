@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java", "source_sha": "67c32cc7013d41e0d698a0caa10739d117a782d2", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:22:12Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java", "source_sha": "8a37b399419f063f73935d1fbfd54bfc165b69ff", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,15 +6,15 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java",
-  "source_hash": "9a8b8ce7b773a53ee4968952cce92f59d908648ff8e1bab2c6dc8ac0bafe46f0",
-  "last_updated": "2026-12-25T00:21:53.994276+00:00",
-  "git_sha": "67c32cc7013d41e0d698a0caa10739d117a782d2",
-  "tokens_used": 3359,
+  "source_hash": "5d12836366ef4939152f9569a166ab6aba9daff5b5f605f03f80e454b40b1a14",
+  "last_updated": "2026-12-25T00:50:20.684714+00:00",
+  "git_sha": "8a37b399419f063f73935d1fbfd54bfc165b69ff",
+  "tokens_used": 3497,
   "complexity_score": 1,
-  "estimated_review_time_minutes": 6,
+  "estimated_review_time_minutes": 7,
   "external_dependencies": [
     "import java.util.Map;",
-    "import java.util.concurrent.ArrayBlockingQueue;",
+    "import java.util.concurrent.LinkedBlockingQueue;",
     "import java.util.concurrent.ConcurrentHashMap;",
     "import java.util.concurrent.atomic.AtomicReference;",
     "import java.util.UUID;",
@@ -34,7 +34,7 @@
 
 > **File:** `src/main/java/com/chongnaojihua/brain/MotherBrainThread.java`
 
-![Complexity: Low](https://img.shields.io/badge/Complexity-Low-green) ![Review Time: 6min](https://img.shields.io/badge/Review_Time-6min-blue)
+![Complexity: Low](https://img.shields.io/badge/Complexity-Low-green) ![Review Time: 7min](https://img.shields.io/badge/Review_Time-7min-blue)
 
 ## 📑 Table of Contents
 
@@ -49,9 +49,7 @@
 
 ## Overview
 
-This file defines a threaded worker component named MotherBrainThread that coordinates sensory input processing and snapshot creation for other parts of the application. It exposes functions to offer sensory tasks, read the latest snapshot, run the worker loop, create snapshots, and close the thread. The code interacts with concurrent Java primitives (ArrayBlockingQueue, ConcurrentHashMap, AtomicReference) and uses a UUID and Vec3d types, indicating that sensory jobs include positional data and unique identifiers.
-
-The module-level functions include an entry that represents the thread itself (MotherBrainThread), an offer method to submit SensoryJob instances into the queue, a runWorker loop that processes queued jobs, createSnapshot and readSnapshot functions for capturing and retrieving aggregated state, and a close function to stop the worker. There is also a SensoryJob construct for representing individual sensory tasks processed by the thread.
+This source file implements a dedicated worker thread responsible for collecting, storing, and serving position snapshots and related events for the "Mother Brain" system. It exposes a constructor and functions to offer new items into a processing queue, run the worker loop that consumes that queue, create snapshots of the current internal state, and provide read access to those snapshots. The implementation uses concurrent data structures to coordinate access to queued work and to maintain a mapping keyed by UUID, with Vec3d used for spatial data and an AtomicReference used to hold the most recent snapshot.
 
 ## Dependencies
 
@@ -60,7 +58,7 @@ The module-level functions include an entry that represents the thread itself (M
 | Module | Usage |
 | --- | --- |
 | `import java.util.Map;` | import java.util.Map; |
-| `import java.util.concurrent.ArrayBlockingQueue;` | import java.util.concurrent.ArrayBlockingQueue; |
+| `import java.util.concurrent.LinkedBlockingQueue;` | import java.util.concurrent.LinkedBlockingQueue; |
 | `import java.util.concurrent.ConcurrentHashMap;` | import java.util.concurrent.ConcurrentHashMap; |
 | `import java.util.concurrent.atomic.AtomicReference;` | import java.util.concurrent.atomic.AtomicReference; |
 | `import java.util.UUID;` | import java.util.UUID; |
@@ -73,18 +71,19 @@ This file is part of the **brain** directory. View the [directory index](./READM
 
 ## Architecture Notes
 
-- Uses concurrent primitives: ArrayBlockingQueue for work queuing and ConcurrentHashMap for shared state.
-- Holds shared references with AtomicReference to expose the latest snapshot atomically.
-- Sensory jobs carry positional information (Vec3d) and unique identifiers (UUID).
-- Module exposes a small set of functions to control lifecycle: offer, runWorker, createSnapshot, readSnapshot, and close.
+- Uses concurrent collections (LinkedBlockingQueue, ConcurrentHashMap) for thread-safe queuing and storage
+- Uses an AtomicReference to hold and publish the latest snapshot atomically
+- Worker thread pattern: runWorker consumes a queue and updates state in the background
+- UUID-to-Vec3d mapping for tracking spatial data keyed by unique identifiers
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Accept sensory work items via offer and enqueue them for processing.
-- Run a worker loop (runWorker) that consumes queued SensoryJob instances and updates shared state.
-- Create and store snapshots of the aggregated sensory state with createSnapshot and expose them via readSnapshot.
-- Manage concurrent access to sensory data using thread-safe structures and provide a close mechanism to stop processing.
+- Accept new work items via offer and enqueue them for background processing.
+- Run a background worker loop (runWorker) that consumes the queue and updates internal state.
+- Create a point-in-time representation of internal state with createSnapshot and expose it via readSnapshot.
+- Maintain a concurrent mapping from UUID to Vec3d and coordinate access using LinkedBlockingQueue, ConcurrentHashMap, and AtomicReference.
+- Provide a close operation to shut down the worker and clean up resources.
 
 
 ---
@@ -104,9 +103,9 @@ def MotherBrainThread(UUID ownerUuid):
 
 #### Description
 
-Constructor that creates a new MotherBrainThread instance associated with a specific owner identified by the provided UUID.
+Constructs and initializes a MotherBrainThread instance that is associated with the provided owner UUID.
 
-It initializes the thread's internal state and ties the newly created thread to the given owner identifier so the thread can operate on or represent that owner's context.
+This constructor ties the new thread's internal state and behavior to the specified owner so it can operate on behalf of that entity.
 
 #### Parameters
 
@@ -134,12 +133,14 @@ def offer(SensoryFrame frame):
 
 #### Description
 
-Submits a SensoryFrame to the MotherBrainThread for handling or processing.
+Accepts a SensoryFrame for the MotherBrainThread to process or enqueue.
 
-This method hands the provided sensory input to the thread so it can integrate or act on that frame within the brain's processing loop.
+It hands off incoming sensory data (a frame) to the thread's internal handling logic.
 
 
-frame is a SensoryFrame representing one unit of sensory input to be offered to the MotherBrainThread for processing; its name and type indicate it carries the sensory data the thread will consume.
+frame is the SensoryFrame instance representing a chunk of sensory input to be offered to the MotherBrainThread for processing or queuing.
+
+The extracted signature does not specify a return type, so the return behavior is not indicated in the provided information.
 
 #### Parameters
 
@@ -167,9 +168,9 @@ def readSnapshot():
 
 #### Description
 
-Reads a saved snapshot for the MotherBrainThread and restores or updates the thread's internal state from that snapshot source.
+Reads a snapshot for the MotherBrainThread, loading persisted state or a saved point-in-time representation so the thread can restore or update its internal state.
 
-It is responsible for loading the persisted state so the thread can continue processing from the saved point.
+The method name implies it accesses stored snapshot data and integrates it into the running thread's context.
 
 #### Complexity
 
@@ -191,9 +192,9 @@ def runWorker():
 
 #### Description
 
-Starts and executes the worker logic for the MotherBrainThread component.
+Executes the worker logic for the MotherBrainThread, performing the thread's main task loop and managing worker lifecycle and task processing.
 
-It runs the thread's work loop, coordinating tasks, processing events, or handling background operations associated with a worker instance.
+It encapsulates the runtime behavior of a worker thread within the MotherBrainThread class.
 
 #### Complexity
 
@@ -215,9 +216,12 @@ def createSnapshot(SensoryFrame frame):
 
 #### Description
 
-Create a snapshot representation of the given sensory input frame, capturing the current state of sensory data for later use or processing.
+Create an internal snapshot representation from the provided sensory input frame so the MotherBrainThread can capture the current perceived state.
 
-This function converts or records the provided SensoryFrame into an internal snapshot format managed by the MotherBrainThread.
+The method translates the incoming SensoryFrame into a stored snapshot that the thread can use for processing, decision-making, or logging.
+
+
+Returns a snapshot object (an internal representation of the sensory state) that encapsulates the information extracted from the given SensoryFrame for later use by the thread.
 
 #### Parameters
 
@@ -245,38 +249,9 @@ def close():
 
 #### Description
 
-Performs shutdown and cleanup for the MotherBrainThread instance, releasing any held resources and stopping any ongoing background work when the thread is no longer needed.
+Close performs shutdown/cleanup for the MotherBrainThread.
 
-#### Complexity
-
-Not analyzed
-
----
-
-
-
-### SensoryJob
-
-![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
-
-#### Signature
-
-```java
-def SensoryJob(UUID ownerUuid, SensoryFrame frame):
-```
-
-#### Description
-
-Constructs a SensoryJob that packages a sensory input frame together with the identity of its owner so it can be scheduled or processed by the MotherBrainThread.
-
-It initializes a job object representing work to be performed on the provided SensoryFrame for the specified owner.
-
-#### Parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `UUID ownerUuid` | `Unknown` | ✅ | — |
-| `SensoryFrame frame` | `Unknown` | ✅ | — |
+It releases any held resources and stops or signals termination of the thread's ongoing activity.
 
 #### Complexity
 

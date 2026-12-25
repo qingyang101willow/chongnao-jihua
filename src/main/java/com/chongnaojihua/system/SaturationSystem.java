@@ -37,7 +37,7 @@ public final class SaturationSystem {
         if (nutrition <= 0.0f) {
             return;
         }
-        saturation = clamp(saturation + nutrition * foodConversionRate);
+        saturation = clamp(saturation + nutrition * foodConversionRate * influenceStrength);
     }
 
     public boolean canReproduce(EggType eggType) {
@@ -52,6 +52,11 @@ public final class SaturationSystem {
         }
         saturation = clamp(saturation - cost);
         return true;
+    }
+
+    public void refundEgg(EggType eggType) {
+        float cost = EggCost.forType(eggType) * 10.0f;
+        saturation = clamp(saturation + cost);
     }
 
     public float getSaturation() {
@@ -76,6 +81,16 @@ public final class SaturationSystem {
 
     public void setRelationMode(RelationMode relationMode) {
         this.relationMode = relationMode == null ? RelationMode.SYMBIOTIC : relationMode;
+        if (this.relationMode == RelationMode.SYMBIOTIC) {
+            foodConversionRate = 1.0f;
+            influenceStrength = 1.0f;
+        } else if (this.relationMode == RelationMode.COMPETITIVE) {
+            foodConversionRate = 0.75f;
+            influenceStrength = 1.25f;
+        } else if (this.relationMode == RelationMode.OBSERVER) {
+            foodConversionRate = 0.50f;
+            influenceStrength = 0.75f;
+        }
     }
 
     public void setCustomFactors(float foodConversionRate, float influenceStrength) {

@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/system/SaturationSystem.java", "source_sha": "95b619f12e409186bf3104d44fbb632e6bef9372", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-24T10:47:15Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/system/SaturationSystem.java", "source_sha": "7198dee002abfbf12e1255ddb7babcef63473b28", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,11 +6,12 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/system/SaturationSystem.java",
-  "source_hash": "0fe20638cf6af3f71474f5121ca41658530b93796959f68d6ad89f303a6c72a9",
-  "last_updated": "2026-12-24T10:47:15.935432+00:00",
-  "git_sha": "95b619f12e409186bf3104d44fbb632e6bef9372",
+  "source_hash": "94c10333815aa3461896367d3081a3f5d8c350b721f3b1ad9d88a19a280fb2b0",
+  "last_updated": "2026-12-25T00:50:40.720511+00:00",
+  "git_sha": "7198dee002abfbf12e1255ddb7babcef63473b28",
+  "tokens_used": 7718,
   "complexity_score": 2,
-  "estimated_review_time_minutes": 5,
+  "estimated_review_time_minutes": 6,
   "external_dependencies": []
 }
 ```
@@ -25,7 +26,7 @@
 
 > **File:** `src/main/java/com/chongnaojihua/system/SaturationSystem.java`
 
-![Complexity: Low](https://img.shields.io/badge/Complexity-Low-green) ![Review Time: 5min](https://img.shields.io/badge/Review_Time-5min-blue)
+![Complexity: Low](https://img.shields.io/badge/Complexity-Low-green) ![Review Time: 6min](https://img.shields.io/badge/Review_Time-6min-blue)
 
 ## 📑 Table of Contents
 
@@ -40,9 +41,9 @@
 
 ## Overview
 
-This file implements a saturation management system centered on a set of module-level functions and constants. It exposes functionality to track and modify a numeric saturation value with a defined capacity and decay behavior, supports feeding and reproduction checks, and provides conversion and influence parameters related to food and reproduction mechanics. Utility functions for clamping values and factors are included alongside getters and setters for configurable parameters such as decay rate, relation mode, custom factors, conversion rate, and influence strength.
+This source file implements a saturation management system centered around a set of module-level functions and constants. It defines two constants for a default capacity and a reproduction threshold, and exposes functions to advance the system state (tick), modify saturation through feeding and egg consumption/refund, query properties (saturation, capacity, decay per tick, relation mode, food conversion rate, influence strength), and adjust behavior with setters for decay per tick, relation mode, custom factors, and direct saturation assignment. Utility clamp functions are provided to constrain values and factors within allowed ranges.
 
-The module defines two constants for default capacity and a reproduction threshold, and provides functions for ticking the system (applying decay), adding food (feed), consuming eggs, and querying whether reproduction can occur. It also exposes accessors for current saturation, capacity, decay per tick, and relation mode, plus methods to set saturation directly and apply custom factor arrays. Helper functions ensure values remain within valid ranges via clamping operations.
+Together these operations allow callers to manage an entity's saturation level, handle reproduction-related checks (canReproduce), apply periodic decay, and configure how external influences and conversion rates affect saturation. The API separates state mutation (feed, consumeEgg, refundEgg, setSaturation, tick) from configuration (setDecayPerTick, setRelationMode, setCustomFactors) and from small helper utilities (clamp, clampFactor).
 
 ## Dependencies
 
@@ -54,17 +55,18 @@ This file is part of the **system** directory. View the [directory index](./READ
 
 ## Architecture Notes
 
-- Module-level getter and setter functions for mutable configuration (getX / setX pattern)
-- Use of constants for key numeric thresholds (DEFAULT_CAPACITY, REPRODUCTION_THRESHOLD)
-- Separation of domain operations (tick, feed, consumeEgg, canReproduce) from utility operations (clamp, clampFactor)
+- Module-level procedural API with separate getters, setters, action functions, and small utility helpers.
+- Use of constants for default capacity and a reproduction threshold to drive behavior.
+- Pairing of domain actions (feed, consumeEgg, refundEgg) with query functions (getFoodConversionRate, getInfluenceStrength) and clamping utilities.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Maintain and modify a saturation value with a defined DEFAULT_CAPACITY and per-tick decay via tick, getSaturation, and setSaturation.
-- Allow external inputs to change saturation through feed and consumeEgg and to determine eligibility for reproduction using canReproduce compared against REPRODUCTION_THRESHOLD.
-- Provide configuration accessors and mutators for decay rate, relation mode, custom factors, food conversion rate, and influence strength.
-- Supply utility functions clamp and clampFactor to constrain numeric values and factors to acceptable ranges.
+- Maintain and expose saturation-related state via getters (getSaturation, getCapacity, getDecayPerTick, getRelationMode, getFoodConversionRate, getInfluenceStrength).
+- Mutate saturation state through operations that simulate time and interactions (tick, feed, consumeEgg, refundEgg, setSaturation).
+- Provide reproduction logic by checking if saturation meets a reproduction threshold (canReproduce).
+- Allow adjustment of system behavior through configuration setters (setDecayPerTick, setRelationMode, setCustomFactors).
+- Ensure numeric inputs remain within valid bounds using helper clamps (clamp, clampFactor).
 
 
 ---
@@ -95,9 +97,9 @@ def SaturationSystem():
 
 #### Description
 
-Constructor for the SaturationSystem class.
+Constructor that creates and initializes a new instance of the SaturationSystem class.
 
-It creates and initializes a new instance of SaturationSystem.
+It sets up the object's initial state so it is ready for use within the system.
 
 #### Complexity
 
@@ -119,9 +121,9 @@ def SaturationSystem():
 
 #### Description
 
-Constructs a new instance of the SaturationSystem class.
+Constructs a new SaturationSystem instance.
 
-This constructor initializes the SaturationSystem object so it is ready for use within the application.
+This initializes a SaturationSystem object so it is ready for use within the application.
 
 #### Complexity
 
@@ -143,9 +145,7 @@ def tick():
 
 #### Description
 
-Advances the saturation system by one tick, performing whatever per-frame or per-step updates the system requires (for example updating internal state, processing entities, or applying saturation-related logic).
-
-This method encapsulates the periodic update logic that should be called regularly to keep the system in sync with the rest of the application.
+Performs a single update step for the SaturationSystem; it advances the system's state by one tick, applying whatever per-frame or periodic logic the system implements (such as updating saturation-related components or processing entities).
 
 #### Complexity
 
@@ -167,9 +167,9 @@ def feed(float nutrition):
 
 #### Description
 
-Applies a given amount of nutritional input to the saturation system, updating its internal state to reflect that nutrition.
+Feeds the saturation system with a specified amount of nutrition.
 
-This function consumes the provided float value (nutrition) and uses it to modify saturation/hunger-related values within the system.
+It applies the given nutritional value to the system, updating internal saturation or related state accordingly.
 
 #### Parameters
 
@@ -197,14 +197,9 @@ def canReproduce(EggType eggType):
 
 #### Description
 
-Determines whether a given egg type is capable of reproducing.
+Determines whether an entity associated with the provided EggType is capable of reproducing under the system's current rules or conditions.
 
-The function evaluates the reproductive capability associated with the provided EggType and returns the result as a boolean value.
-
-
-eggType is an EggType value that identifies the kind of egg whose ability to reproduce is being queried.
-
-Returns a boolean: true if the specified egg type can reproduce, false otherwise.
+It evaluates reproduction eligibility based on the characteristics or category represented by the eggType parameter.
 
 #### Parameters
 
@@ -232,12 +227,37 @@ def consumeEgg(EggType eggType):
 
 #### Description
 
-Consumes an egg of the specified EggType within the SaturationSystem, performing whatever state changes or effects are associated with consuming that egg.
+Consumes or uses an egg of the specified type within the saturation system, applying whatever side effects or state changes are associated with consuming that egg in the system.
 
-It is the method to trigger the system's handling of an egg being consumed.
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `EggType eggType` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
 
 
-This method does not return a value (void); it performs side effects on the SaturationSystem state.
+
+### refundEgg
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def refundEgg(EggType eggType):
+```
+
+#### Description
+
+Processes a refund operation for the specified egg type, reversing or returning any previously consumed or credited egg associated with that EggType.
+
+It updates the system state to reflect the refunded egg (for example restoring inventory or adjusting user balance).
 
 #### Parameters
 
@@ -265,12 +285,9 @@ def getSaturation():
 
 #### Description
 
-Retrieves the current saturation value managed by the SaturationSystem.
+Returns the system's current saturation value.
 
-This function provides read access to whatever internal saturation metric the system tracks.
-
-
-Returns the current saturation value (the numeric representation of the system's saturation state).
+This accessor retrieves or computes the saturation level managed by the SaturationSystem component.
 
 #### Complexity
 
@@ -292,12 +309,12 @@ def getCapacity():
 
 #### Description
 
-Returns the current capacity of the SaturationSystem.
+Gets the current capacity value associated with the SaturationSystem.
 
-This accessor retrieves the system's capacity metric without taking any arguments.
+It provides access to the system's configured or measured capacity so callers can inspect how much capacity is available or allotted.
 
 
-The current capacity value of the saturation system, returned using the method's declared return type.
+Returns the system capacity, typically as a numeric value (for example an int or double) representing the capacity in whatever units the SaturationSystem uses.
 
 #### Complexity
 
@@ -319,9 +336,12 @@ def getDecayPerTick():
 
 #### Description
 
-Returns the configured decay amount that the SaturationSystem applies on each tick; essentially a getter for the per-tick decay value used by the system.
+Returns the amount of saturation that should decay each game tick for the SaturationSystem.
 
-The numeric decay value applied every tick (the per-tick decay amount).
+It provides the per-tick decay rate used by the system to reduce saturation over time.
+
+
+A numeric value representing the saturation decay applied every tick (the per-tick decay rate).
 
 #### Complexity
 
@@ -343,9 +363,9 @@ def setDecayPerTick(float decayPerTick):
 
 #### Description
 
-Sets the per-tick decay rate used by the SaturationSystem.
+Sets the rate at which saturation decays each game tick for this SaturationSystem.
 
-This updates the system's internal decayPerTick value so subsequent ticks will reduce saturation by the provided amount.
+This method updates the internal decay-per-tick value used when applying periodic saturation reduction.
 
 #### Parameters
 
@@ -373,12 +393,12 @@ def getRelationMode():
 
 #### Description
 
-Fetches and returns the current relation mode from the SaturationSystem.
+Returns the current relation mode used by the SaturationSystem.
 
-It provides read access to whatever internal state represents the system's relation mode.
+This function provides access to whatever internal setting or state identifies how relations are handled or interpreted within the system.
 
 
-Returns the current relation mode of the SaturationSystem (the specific type — e.g., an enum or numeric code — is determined by the implementation).
+Returns the relation mode value representing the system's current relation-handling configuration.
 
 #### Complexity
 
@@ -400,9 +420,9 @@ def setRelationMode(RelationMode relationMode):
 
 #### Description
 
-Sets the system's relation mode to the provided RelationMode value.
+Sets the system's relation mode to the provided RelationMode value, updating the SaturationSystem's internal configuration or state to use that relation mode for subsequent operations.
 
-This method updates the SaturationSystem's internal configuration so it uses the given relation mode for subsequent operations.
+This method assigns the given relationMode so the system will behave according to the specified relation semantics.
 
 #### Parameters
 
@@ -430,9 +450,9 @@ def setCustomFactors(float foodConversionRate, float influenceStrength):
 
 #### Description
 
-Sets custom scaling factors used by the SaturationSystem: one that controls how food is converted into whatever internal resource or effect, and another that controls the strength of influence (e.g., how strongly entities or effects propagate).
+Sets custom multiplier values used by the SaturationSystem: one controlling the rate at which food is converted and another controlling the strength of influence effects.
 
-This allows callers to override default conversion and influence multipliers at runtime.
+This method updates the system's internal configuration so subsequent calculations use the provided factors.
 
 #### Parameters
 
@@ -461,9 +481,12 @@ def getFoodConversionRate():
 
 #### Description
 
-Retrieves the current food conversion rate used by the SaturationSystem.
+Retrieves the current food-to-saturation conversion rate used by the saturation system.
 
-This value represents how food intake is converted into some internal metric (e.g., saturation or energy) within the system.
+This value determines how much saturation a unit of food provides when processed by the system.
+
+
+Returns the numeric conversion rate (likely a floating-point value) that represents how much saturation is gained per unit of food.
 
 #### Complexity
 
@@ -485,12 +508,12 @@ def getInfluenceStrength():
 
 #### Description
 
-Returns the current influence strength used by the SaturationSystem.
+Retrieves the current influence strength used by the SaturationSystem.
 
-This value is used to scale or modulate saturation-related effects within the system.
+This value represents how strongly components or agents affect each other within the system and is used in the system's saturation computations.
 
 
-A numeric value representing the current influence strength (e.g., a float or double) used by the system.
+Returns the current numeric influence strength value that the SaturationSystem uses to scale or weight influence between entities.
 
 #### Complexity
 
@@ -514,7 +537,7 @@ def setSaturation(float saturation):
 
 Sets the saturation level used by the SaturationSystem.
 
-This method updates the system's internal saturation value to the provided float, affecting subsequent operations that depend on the saturation setting.
+It updates the system's internal saturation value to the provided float, affecting how colors or related processing will be rendered or computed.
 
 #### Parameters
 
@@ -542,9 +565,9 @@ def clamp(float value):
 
 #### Description
 
-Constrains the given float value to a predefined allowable range and returns the adjusted value.
+Constrains the given floating-point input to a permitted range, returning a bounded version of the value.
 
-It ensures the result does not fall outside the system's clamping bounds.
+This is typically used to ensure the value does not exceed predefined minimum or maximum limits.
 
 #### Parameters
 
@@ -572,12 +595,12 @@ def clampFactor(float value):
 
 #### Description
 
-Ensures a provided factor value falls within the system's allowed range by clamping it to valid bounds.
+Ensures a saturation factor value falls within the system's acceptable bounds by clamping the supplied float to the allowed range.
 
-It is used to sanitize or constrain a floating-point factor before further processing.
+This prevents out-of-range factor values from being used elsewhere in the saturation system.
 
 
-Returns the resulting clamped float value (the input adjusted to lie within the allowed factor range).
+A float containing the input value adjusted to lie within the permitted range (i.e., the clamped result).
 
 #### Parameters
 

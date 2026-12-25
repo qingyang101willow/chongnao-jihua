@@ -4,17 +4,17 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua/brain",
-  "directory_hash": "e0ed113e1f7ac4146b94bdaa3f8387718d71defd72c15a7b70ed8433b0dc1c8c",
+  "directory_hash": "757947f02055313f1e9848a8672b8670b94377070042b2f73395545e58630563",
   "file_count": 8,
   "file_hashes": {
     "ActionType.java": "307deb9069a9b5a2",
     "BrainSnapshot.java": "bdd4f0cf197fd2b8",
     "Intent.java": "1e0c8231e4c9acec",
     "IntentType.java": "bd5345d53b3c523c",
-    "MotherBrainThread.java": "15f3fe8159d83e0f",
+    "MotherBrainThread.java": "49fdc1b3bf9b299e",
     "MotorCommand.java": "947c22906e05e5ac",
-    "SensoryFrame.java": "68ea5a1cfc9ae07b",
-    "SensoryFrameEncoder.java": "bf53523102298bce"
+    "SensoryFrame.java": "3bd6cb22d8e0dbce",
+    "SensoryFrameEncoder.java": "6fe84345100b7d19"
   }
 }
 ```
@@ -27,7 +27,7 @@
 
 # 📁 brain
 
-> **Purpose:** Houses classes and utilities that represent and manage agent intent, sensory frames, motor commands, and a background snapshot service used by the mod's AI/brain subsystem.
+> **Purpose:** Houses core agent brain logic for snapshotting, intent/motor representations, and a dedicated thread to collect and serve positional and sensory data for the Mother Brain system.
 > 
 
 ![Organization: Flat](https://img.shields.io/badge/Organization-Flat-blue)
@@ -44,14 +44,14 @@
 
 ## Overview
 
-This directory contains Java source files that implement the core data types and a background worker for the mod's brain subsystem. At the root level there are enum types (ActionType, IntentType) that enumerate discrete actions and high-level behaviors; data-like modules or small APIs (BrainSnapshot, SensoryFrame, MotorCommand, Intent) that expose creation/access convenience and empty-instance helpers; a background worker (MotherBrainThread) that collects and serves position/state snapshots; and a small encoder utility (SensoryFrameEncoder) for producing encoded sensory frames in a Minecraft server context.
+This directory contains Java source files that implement the core components of an agent "brain" used to capture and serve positional snapshots, represent high-level intents and motor commands, encode sensory frames, and run a dedicated worker thread for the Mother Brain system. At the root level there are enum types (ActionType, IntentType) that enumerate discrete categories used by other components, data/representation modules (BrainSnapshot, SensoryFrame, MotorCommand, Intent) that expose constructor-like functions and convenience idle states, a SensoryFrameEncoder that builds encoded sensory frames from a Minecraft server world context, and a MotherBrainThread that orchestrates collection, storage, and serving of snapshots and related events.
 
-Together these components provide a compact API surface for representing what an agent perceives (SensoryFrame and SensoryFrameEncoder), what it intends to do (Intent and IntentType), how to express low-level commands (MotorCommand and ActionType), and a snapshotting facility (BrainSnapshot and MotherBrainThread) to record or serve state over time. The enums standardize discrete values used across the other classes, while the background thread collects and buffers snapshots that other parts of the mod can request. This directory therefore encapsulates the brain-related models, helpers, and runtime snapshot service that higher-level systems in the mod will use to drive agent behavior and state recording.
+Together these components provide a small, focused subsystem: Intent and IntentType describe high-level agent behavior; MotorCommand and ActionType represent low-level movement or action commands; BrainSnapshot captures positional snapshots; SensoryFrame and SensoryFrameEncoder capture and encode environmental observations; and MotherBrainThread runs continuously to collect and serve position snapshots and events. The files are organized to separate type/enum declarations from runtime components and encoding utilities, enabling other parts of the system to depend on concise representations (enums and data constructors) while MotherBrainThread provides the runtime collection and serving functionality.
 
 
 ### File Organization
 
-All files are placed at the package root and grouped by role: enums (ActionType, IntentType), data/utility modules (BrainSnapshot, SensoryFrame, MotorCommand, Intent), a background service (MotherBrainThread), and an encoder utility (SensoryFrameEncoder). This flat structure keeps closely related brain primitives and their helpers together for easy discovery and import.
+Files are organized at a single package level (com.chongnaojihua.brain). Enums and lightweight data/constructor modules are separated from the runtime worker thread and encoder utilities. This keeps representation types (ActionType, IntentType) and data constructors (BrainSnapshot, Intent, MotorCommand, SensoryFrame) easily importable, while operational logic (MotherBrainThread, SensoryFrameEncoder) implements behavior that uses those representations.
 
 ## 📂 All Files
 
@@ -72,13 +72,18 @@ All files are placed at the package root and grouped by role: enums (ActionType,
 
 | Dependency | Usage |
 | --- | --- |
-| `net.minecraft.util.math` | Used by Intent.java and MotorCommand.java for BlockPos and Vec3d types referenced in intent and motor command representations. |
-| `java.util.UUID` | Imported by Intent.java for identifying intent instances or linking to entities. |
+| `net.minecraft.util.math.BlockPos and Vec3d` | Used by Intent.java and MotorCommand.java for positional and vector data referenced by intents and motor commands. |
+
+### Internal Dependencies
+
+| Dependency | Usage |
+| --- | --- |
+| [package com.chongnaojihua.brain types](../package com/chongnaojihua/brain types.md) | Files within this directory depend on shared enums and constructors (ActionType, IntentType, BrainSnapshot, SensoryFrame) to exchange data and coordinate behavior. |
 
 ## Architecture Notes
 
-- Enums (ActionType, IntentType) are separated from data types to keep discrete value sets centralized and reusable.
-- A single background thread (MotherBrainThread) is responsible for snapshot collection and buffering, decoupling snapshot production from consumers.
+- Representation types (enums and constructor-like modules) are separated from operational components (MotherBrainThread and SensoryFrameEncoder) to keep data contracts stable and runtime logic isolated.
+- Idle helper functions (present in Intent, MotorCommand, BrainSnapshot) provide canonical default states to simplify consumers and reduce null handling.
 
 ---
 
