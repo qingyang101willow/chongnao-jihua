@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/SensoryFrame.java", "source_sha": "961ba3f21ab623983c16ef9c7ac8ffa1f2b92629", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-24T10:40:19Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/SensoryFrame.java", "source_sha": "2b3c8a03a21e154bd0ae2bdae56af339d5274e65", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:22:12Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,13 +6,14 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrame.java",
-  "source_hash": "86a8f7d6dcb96c04a3658adf3a88f19e118ed77a80cba9fb5eef378b8de3d6fe",
-  "last_updated": "2026-12-24T10:40:00.049940+00:00",
-  "git_sha": "961ba3f21ab623983c16ef9c7ac8ffa1f2b92629",
-  "tokens_used": 1393,
+  "source_hash": "2882301c2230403d637571b18356c2912dbe0826c8de641da42e7d41ffec0838",
+  "last_updated": "2026-12-25T00:21:44.356175+00:00",
+  "git_sha": "2b3c8a03a21e154bd0ae2bdae56af339d5274e65",
+  "tokens_used": 1380,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
+    "import java.util.UUID;",
     "import net.minecraft.util.math.BlockPos;"
   ]
 }
@@ -43,9 +44,9 @@
 
 ## Overview
 
-This Java source file provides a small API around a SensoryFrame concept and a convenience access point for an empty instance. It exposes two module-level functions: SensoryFrame, which is the primary entry for creating or obtaining a sensory frame, and empty, which returns an empty or default sensory frame. The file also imports net.minecraft.util.math.BlockPos, indicating that sensory frames in this module are used in contexts where Minecraft block positions are relevant.
+This source file provides two module-level functions related to a SensoryFrame concept used in the codebase. The implementation references java.util.UUID and net.minecraft.util.math.BlockPos, indicating that SensoryFrame instances are associated with unique identifiers and positional information in a Minecraft world context. The file exposes a SensoryFrame construction or factory function and an empty helper function that produces an empty or default SensoryFrame value.
 
-The contents are focused and minimal: one function represents the core sensory frame construct and the other supplies an empty/default value for callers that need a placeholder or no-sensing state. This makes the file useful wherever a lightweight representation of spatial sensory state is required alongside a standard empty instance.
+The exported functions allow consumers to create or obtain SensoryFrame values: SensoryFrame likely creates or initializes a frame tied to a UUID and a BlockPos, while empty returns a sentinel or default instance representing the absence of sensory data. These utilities are intended for use by other parts of the project that need to track or represent sensory frames keyed by unique IDs and world positions.
 
 ## Dependencies
 
@@ -53,6 +54,7 @@ The contents are focused and minimal: one function represents the core sensory f
 
 | Module | Usage |
 | --- | --- |
+| `import java.util.UUID;` | import java.util.UUID; |
 | `import net.minecraft.util.math.BlockPos;` | import net.minecraft.util.math.BlockPos; |
 
 ## 📁 Directory
@@ -61,15 +63,16 @@ This file is part of the **brain** directory. View the [directory index](./READM
 
 ## Architecture Notes
 
-- Defines a primary construct and a dedicated empty/default accessor.
-- Integrates with Minecraft types via net.minecraft.util.math.BlockPos
+- References java.util.UUID for unique identification.
+- References net.minecraft.util.math.BlockPos for world position data.
+- Provides a dedicated empty/default factory function alongside a constructor/factory.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Provide a SensoryFrame entry point for constructing or obtaining sensory frame instances.
-- Offer an empty() function that returns a default or empty sensory frame representation.
-- Support use with Minecraft world coordinates by importing and referencing BlockPos.
+- Provide a SensoryFrame function that creates or initializes a sensory frame associated with a UUID and a BlockPos.
+- Provide an empty function that returns a default or empty SensoryFrame instance.
+- Expose utilities that tie sensory frame concepts to unique identifiers and Minecraft world positions.
 
 
 ---
@@ -89,9 +92,9 @@ def SensoryFrame():
 
 #### Description
 
-Constructor for the SensoryFrame class that creates and initializes a new SensoryFrame instance.
+Constructor for the SensoryFrame class.
 
-It sets up the object's initial state when called.
+It initializes a new instance of SensoryFrame, setting up any default state required for the object (e.g., internal fields or UI components) when an instance is created.
 
 #### Complexity
 
@@ -113,12 +116,12 @@ def empty(long tick):
 
 #### Description
 
-Performs the class's 'empty' operation for a given simulation or timeline step.
+Clear or reset the SensoryFrame for the specified time step.
 
-In other words, it executes whatever clearing, resetting, or invalidation behavior this SensoryFrame uses at the specified tick value.
+The method empties any stored sensory data or state associated with the provided tick so the frame is treated as empty at that tick.
 
 
-tick is a long integer representing the discrete time step, timestamp, or tick index at which the empty action should be applied.
+tick is the time step or simulation tick identifier for which the sensory frame should be emptied; it indicates when the reset should apply.
 
 #### Parameters
 

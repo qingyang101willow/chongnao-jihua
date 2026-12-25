@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java", "source_sha": "d8202c0cd2b3bfefd3e283c325c2dde8f380fa58", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-24T10:40:19Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java", "source_sha": "04f91f9f85da64338e37b70e6b0e914e9a84d494", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:22:12Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,18 +6,22 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/brain/SensoryFrameEncoder.java",
-  "source_hash": "1aa5c24c78812210793899a55b0a6251782a10e0bcc328d9cdc5817aed292281",
-  "last_updated": "2026-12-24T10:40:03.262392+00:00",
-  "git_sha": "d8202c0cd2b3bfefd3e283c325c2dde8f380fa58",
-  "tokens_used": 1833,
+  "source_hash": "0b4584c1190c112969c44ee73f419691368859d32f1aa636b7864a26b006b6a9",
+  "last_updated": "2026-12-25T00:21:50.661931+00:00",
+  "git_sha": "04f91f9f85da64338e37b70e6b0e914e9a84d494",
+  "tokens_used": 2317,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
     "import net.minecraft.entity.Entity;",
+    "import net.minecraft.entity.ItemEntity;",
+    "import net.minecraft.entity.LivingEntity;",
     "import net.minecraft.entity.mob.HostileEntity;",
     "import net.minecraft.server.world.ServerWorld;",
     "import net.minecraft.util.math.BlockPos;",
-    "import net.minecraft.util.math.Box;"
+    "import net.minecraft.util.math.Box;",
+    "import java.util.UUID;",
+    "import com.chongnaojihua.block.ModBlocks;"
   ]
 }
 ```
@@ -47,9 +51,7 @@
 
 ## Overview
 
-This source file provides a small utility for producing encoded sensory frames in a Minecraft server context. It exposes three top-level functions: SensoryFrameEncoder, encode, and clamp. The implementation interacts with server-side game types (ServerWorld, Entity, HostileEntity, BlockPos, Box) to collect and convert spatial and entity information from the world into an encoded representation suitable for downstream consumption by other systems in the codebase.
-
-The encode function is the primary operation for creating a sensory snapshot: it queries entities and world geometry within spatial bounds and applies value normalization via the clamp helper. SensoryFrameEncoder acts as the enclosing constructor or entry point that assembles or initializes the encoder behavior, while clamp enforces numerical limits on values produced during encoding. Together these functions encapsulate the work of scanning a ServerWorld region and producing bounded numeric outputs representing sensory data.
+This Java source provides a set of module-level functions centered on encoding a sensory frame from a Minecraft server world context. The code references ServerWorld, various Entity subtypes (LivingEntity, HostileEntity, ItemEntity), spatial types (Box, BlockPos), UUID, and a custom ModBlocks class, indicating it inspects world state and entities to produce an encoded representation. The module exposes an encoder entry point (SensoryFrameEncoder), an encode function that performs the translation of world and entity information into the sensory frame output, and a clamp helper function used to constrain numeric values during encoding.
 
 ## Dependencies
 
@@ -58,10 +60,14 @@ The encode function is the primary operation for creating a sensory snapshot: it
 | Module | Usage |
 | --- | --- |
 | `import net.minecraft.entity.Entity;` | import net.minecraft.entity.Entity; |
+| `import net.minecraft.entity.ItemEntity;` | import net.minecraft.entity.ItemEntity; |
+| `import net.minecraft.entity.LivingEntity;` | import net.minecraft.entity.LivingEntity; |
 | `import net.minecraft.entity.mob.HostileEntity;` | import net.minecraft.entity.mob.HostileEntity; |
 | `import net.minecraft.server.world.ServerWorld;` | import net.minecraft.server.world.ServerWorld; |
 | `import net.minecraft.util.math.BlockPos;` | import net.minecraft.util.math.BlockPos; |
 | `import net.minecraft.util.math.Box;` | import net.minecraft.util.math.Box; |
+| `import java.util.UUID;` | import java.util.UUID; |
+| `import com.chongnaojihua.block.ModBlocks;` | import com.chongnaojihua.block.ModBlocks; |
 
 ## 📁 Directory
 
@@ -69,15 +75,17 @@ This file is part of the **brain** directory. View the [directory index](./READM
 
 ## Architecture Notes
 
-- Interacts directly with Minecraft server types (ServerWorld, Entity, HostileEntity, BlockPos, Box).
-- Separates concerns between encoding logic (encode) and numeric validation/clamping (clamp).
+- Interacts directly with Minecraft server types (ServerWorld, Entity, LivingEntity, HostileEntity, ItemEntity).
+- Uses spatial primitives (Box, BlockPos) for area-based queries and processing.
+- Contains a small set of module-level functions including an encoder entry point and a numeric utility (clamp).
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Provide an entry point (SensoryFrameEncoder) that sets up or represents the sensory frame encoder.
-- Collect and encode sensory information from a ServerWorld and its entities via the encode function.
-- Apply numeric constraints to produced values using the clamp helper function to ensure outputs stay within expected ranges.
+- Expose SensoryFrameEncoder as the primary entry point for constructing or initializing the sensory-frame encoding process.
+- Provide an encode function that reads ServerWorld state, entities (including LivingEntity, HostileEntity, ItemEntity), block positions and types (via BlockPos and ModBlocks), and produces an encoded sensory frame.
+- Offer a clamp utility function that limits numeric values to a specified range for use during encoding calculations.
+- Work with entity identity data such as UUID and spatial queries defined by Box to select and process relevant objects in the world.
 
 
 ---
@@ -97,9 +105,9 @@ def SensoryFrameEncoder():
 
 #### Description
 
-Constructor for the SensoryFrameEncoder class.
+Constructor that initializes a SensoryFrameEncoder instance.
 
-It initializes a new instance of an encoder responsible for converting or preparing sensory frame data for further processing within the system.
+It sets up the object's internal state and any necessary default configuration used to encode sensory frame data for the surrounding system.
 
 #### Complexity
 
@@ -116,14 +124,17 @@ Not analyzed
 #### Signature
 
 ```java
-def encode(ServerWorld world, Entity mother):
+def encode(ServerWorld world, Entity mother, UUID entityUuid):
 ```
 
 #### Description
 
-Encodes a sensory frame using information from the provided ServerWorld and the specified mother Entity.
+Create and encode a sensory frame for a specified entity in the given server world context, using the provided mother's entity context and the entity's UUID.
 
-The method processes the world and entity context to produce the encoded representation used by the SensoryFrameEncoder.
+The function packages whatever sensor/state information is needed into an encoded form tied to that entity and world.
+
+
+Returns an encoded representation of the sensory frame for the specified entity (suitable for transmission or storage).
 
 #### Parameters
 
@@ -131,6 +142,7 @@ The method processes the world and entity context to produce the encoded represe
 | --- | --- | --- | --- |
 | `ServerWorld world` | `Unknown` | ✅ | — |
 | `Entity mother` | `Unknown` | ✅ | — |
+| `UUID entityUuid` | `Unknown` | ✅ | — |
 
 #### Complexity
 
@@ -152,12 +164,12 @@ def clamp(float value):
 
 #### Description
 
-Constrains a floating-point input to a predefined acceptable range (i.e., performs a clamp operation) so the returned value lies within the encoder's allowed bounds.
+Constrains a floating-point input to the function's allowed range (i.e., performs a clamp) and returns the resulting value.
 
-It adjusts the provided value if it falls outside that range and leaves it unchanged if already inside.
+It ensures the provided value does not fall outside the encoder's expected bounds.
 
 
-The float value after being clamped to the function's allowed range.
+Returns the input as a float after it has been constrained to the function's predefined allowable range.
 
 #### Parameters
 
