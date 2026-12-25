@@ -175,13 +175,26 @@ public class BroodMotherEntity extends AnimalEntity {
             case ATTACK -> {
                 HostileEntity target = this.getWorld().getEntitiesByClass(
                                 HostileEntity.class,
-                                this.getBoundingBox().expand(3.0),
+                                this.getBoundingBox().expand(16.0),
                                 entity -> entity.isAlive())
                         .stream()
                         .min(java.util.Comparator.comparingDouble(this::squaredDistanceTo))
                         .orElse(null);
                 if (target != null && this.squaredDistanceTo(target) <= 9.0) {
                     target.damage(this.getDamageSources().mobAttack(this), 4.0f * strength);
+                } else if (target != null) {
+                    Vec3d direction = new Vec3d(
+                            target.getX() - this.getX(),
+                            0.0,
+                            target.getZ() - this.getZ()
+                    ).normalize();
+                    float targetYaw = (float) (Math.atan2(-direction.x, direction.z) * 180.0 / Math.PI);
+                    this.setYaw(targetYaw);
+                    double speed = Math.min(
+                            this.getAttributeValue(EntityAttributes.GENERIC_MOVEMENT_SPEED),
+                            0.16
+                    ) * strength;
+                    this.setVelocity(direction.x * speed, this.getVelocity().y, direction.z * speed);
                 }
             }
             default -> {

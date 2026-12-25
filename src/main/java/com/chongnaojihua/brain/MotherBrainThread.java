@@ -108,7 +108,7 @@ public final class MotherBrainThread implements AutoCloseable {
             );
             command = new MotorCommand(
                     directionFromYaw(yaw).multiply(0.16),
-                    180.0f,
+                    0.0f,
                     0.0f,
                     false,
                     true,
@@ -138,7 +138,7 @@ public final class MotherBrainThread implements AutoCloseable {
                     frame.resourceDensity()
             );
         } else {
-            float yaw = frame.proprioception()[3] * 360.0f + 45.0f;
+            float yaw = frame.proprioception()[3] * 360.0f;
             intent = new Intent(
                     IntentType.EXPLORE,
                     frame.motherPos(),
@@ -148,7 +148,7 @@ public final class MotherBrainThread implements AutoCloseable {
             );
             command = new MotorCommand(
                     directionFromYaw(yaw).multiply(0.12),
-                    45.0f,
+                    0.0f,
                     0.0f,
                     false,
                     false,

@@ -47,7 +47,7 @@ public final class SensoryFrameEncoder {
 
         BlockPos motherPos = mother.getBlockPos();
         BlockPos nearestResourcePos = motherPos;
-        float nearestHostileDistance = 16.0f;
+        float nearestHostileDistance = 32.0f;
 
         Box extendedRange = mother.getBoundingBox().expand(32.0);
         float nearestResourceDistance = 32.0f;
