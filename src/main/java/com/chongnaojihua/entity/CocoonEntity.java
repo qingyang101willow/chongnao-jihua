@@ -119,7 +119,7 @@ public class CocoonEntity extends AnimalEntity {
                 world.playSound(
                         null,
                         this.getBlockPos(),
-                        SoundEvents.BLOCK_TURTLE_EGG_HATCH,
+                        SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME,
                         SoundCategory.BLOCKS,
                         0.8f,
                         1.1f
