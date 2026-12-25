@@ -1,5 +1,6 @@
 # 虫巢计划 - 架构设计文档
 
+> 1.1.0.7 修订：狩猎虫不再主动选取生物为目标，只保留受击反击；任务按意图类别复用并更新目标，避免每 Tick 重复堆积；母虫外观和虫茧孵化反馈得到区分；喂食反馈包含实际增加值与粒子/音效。
 > 1.1.0.6 修订：有效蜂巢缓存不再因母虫离巢而丢弃，并跨区块卸载和实体存档保留；`IDLE` 明确停止水平运动，`BUILD` 当前仅用于移动到建造位置，不执行方块放置；`/brood status` 报告感官采样耗时。
 > 1.1.0.5 修订：主线程执行完整运动指令并限制速度；蜂巢位置使用缓存和限频搜索；Registry 跟踪维度并区分永久移除与跨维度传送；Worker 在后续帧到达时可恢复；状态查询跨所有已加载维度读取母虫实体。
 > 1.1.0.4 修订：母虫以服务器持久化 `MotherRegistry` 保持全存档唯一；生成、繁殖和母虫卵入口统一要求世界加入成功后才提交副作用；主线程消费 `MotorCommand`；脑线程只接收不可变 `SensoryFrame`。
@@ -123,7 +124,7 @@ world.getEntity(uuid)
 | **L2** | 母虫神经层 | 中央处理单元，接收感官帧，输出运动指令 | `MotherBrainThread`, `BrainSnapshot` | 独立后台线程 |
 | **L3** | 意图提取层 | 根据感官快照产生意图和动作指令 | `Intent`, `IntentType`, `MotorCommand` | 脑线程内 |
 | **L4** | 子代理层 | 当前实现 Scout 与 Warrior 两个任务代理；Harvester 与 Brood 尚未实现 | `ScoutAgent`, `WarriorAgent`, `TaskManager` | 主线程 |
-| **L5** | 普通虫执行层 | 个体单元执行具体行为，汇报执行结果 | `CommonWormEntity`, `TaskExecutor` | 主线程 |
+| **L5** | 普通虫实体层 | 当前包含普通虫、狩猎虫、工虫与指挥虫实体；统一任务执行和结果汇报尚未完成 | `CommonWormEntity`, `HunterBeeEntity`, `CarrierBeeEntity`, `BroodMasterEntity` | 主线程 |
 
 ### 第一阶段最小实现范围（L1-L2-L3 核心闭环）
 - ✅ **L1**：`SensoryFrame` + `SensoryFrameEncoder`
@@ -131,6 +132,8 @@ world.getEntity(uuid)
 - ✅ **L3**：`Intent` / `IntentType` + `MotorCommand`
 - ◐ **L4**：Scout/Warrior 基础代理已实现；Harvester/Brood 和完整任务执行闭环待后续阶段
 - ⏳ **L5**：普通虫群的完整任务执行与反馈闭环待后续阶段
+
+狩猎虫默认仅自主漫游，不会主动锁定敌对生物；`RevengeGoal` 允许其在自身受到攻击后反击。当前尚无把母虫派发的狩猎任务绑定到狩猎虫实体的完整执行器。
 
 ---
 
@@ -185,6 +188,8 @@ world.getEntity(uuid)
 
 The current implementation does not use a ring buffer or maintain dropped-frame counters. `SensoryFrameEncoder` tracks the last and maximum successful sample duration and total sample count. `/brood status` reports the registered mother's UUID, dimension, loaded state, brain-frame age, worker state, pending frame count, sample timings, saturation, and task count across all loaded dimensions. Population counts remain scoped to the command's current dimension and nearby range.
 
+`TaskManager` reuses the active task for a repeated intent type and refreshes its target instead of appending one task per sensory frame. Terminal and expired tasks are removed during each entity tick. This bounds active entries by the number of supported intent types, while task execution remains a separate incomplete feature.
+
 
 ---
 
@@ -212,6 +217,8 @@ N+1                    编码下一帧                        生成并发布新
 ```
 
 当前 `SubAgent` 接口仅由 `ScoutAgent` 和 `WarriorAgent` 实现。`BUILD` 动作目前只消费速度向量作为前往建造位置的移动指令；`MotorCommand` 尚无方块/材料参数，因此不会修改世界或放置方块。`IDLE` 将水平速度设为零并关闭冲刺。
+
+玩家可通过右键向母虫喂食牛肉、猪排、腐肉、蜂蜜瓶、苹果或小麦；默认每 Tick 衰减 0.02 饱食度。`/brood status` 报告当前母虫的实际衰减参数，方便实测后再调整平衡。
 
 ### 8.2 信息素系统接口（预留）
 

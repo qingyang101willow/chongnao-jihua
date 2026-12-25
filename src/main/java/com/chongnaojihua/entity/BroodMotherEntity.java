@@ -29,6 +29,9 @@ import net.minecraft.item.Items;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.particle.ParticleTypes;
 import com.chongnaojihua.block.ModBlocks;
 import com.chongnaojihua.brain.ActionType;
 import com.chongnaojihua.brain.MotorCommand;
@@ -48,6 +51,8 @@ public class BroodMotherEntity extends AnimalEntity {
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
         motherBrain = world.isClient ? null : new MotherBrainThread(this.getUuid());
+        this.setCustomName(net.minecraft.text.Text.literal("母虫"));
+        this.setCustomNameVisible(true);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -274,11 +279,13 @@ public class BroodMotherEntity extends AnimalEntity {
             nutrition = 4.0f;
         }
         if (nutrition <= 0.0f) {
+            player.sendMessage(net.minecraft.text.Text.literal("这不是母虫可食用的食物。"), true);
             return ActionResult.PASS;
         }
         float before = saturationSystem.getSaturation();
         feedMother(nutrition);
-        if (saturationSystem.getSaturation() <= before) {
+        float gained = saturationSystem.getSaturation() - before;
+        if (gained <= 0.0f) {
             player.sendMessage(net.minecraft.text.Text.literal("母虫已经饱食。"), true);
             return ActionResult.CONSUME;
         }
@@ -289,8 +296,29 @@ public class BroodMotherEntity extends AnimalEntity {
             }
         }
         player.sendMessage(net.minecraft.text.Text.literal(
-                "母虫饱食度: " + String.format(java.util.Locale.ROOT, "%.1f",
-                        saturationSystem.getSaturation())), true);
+                "喂食成功，饱食度 +" + String.format(java.util.Locale.ROOT, "%.1f", gained)
+                        + "（当前 " + String.format(java.util.Locale.ROOT, "%.1f",
+                        saturationSystem.getSaturation()) + "）"), true);
+        ServerWorld serverWorld = (ServerWorld) this.getWorld();
+        serverWorld.playSound(
+                null,
+                this.getBlockPos(),
+                SoundEvents.ENTITY_GENERIC_EAT,
+                SoundCategory.NEUTRAL,
+                0.8f,
+                0.9f + this.getRandom().nextFloat() * 0.2f
+        );
+        serverWorld.spawnParticles(
+                ParticleTypes.HEART,
+                this.getX(),
+                this.getY() + this.getHeight() + 0.2,
+                this.getZ(),
+                3,
+                0.25,
+                0.15,
+                0.25,
+                0.0
+        );
         return ActionResult.CONSUME;
     }
 

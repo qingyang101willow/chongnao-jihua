@@ -7,10 +7,10 @@ import net.minecraft.util.math.BlockPos;
 
 public final class Task {
     private final UUID taskId;
-    private final Intent intent;
-    private final int priority;
-    private final BlockPos targetPos;
-    private final UUID targetEntityUuid;
+    private Intent intent;
+    private int priority;
+    private BlockPos targetPos;
+    private UUID targetEntityUuid;
     private final long createdAtTick;
     private final long timeoutTicks;
     private TaskState state;
@@ -83,6 +83,13 @@ public final class Task {
 
     public void expire() {
         state = TaskState.EXPIRED;
+    }
+
+    public void updateIntent(Intent intent, int priority) {
+        this.intent = intent;
+        this.priority = priority;
+        this.targetPos = intent.targetPos();
+        this.targetEntityUuid = intent.targetEntity();
     }
 
     public boolean isExpired(long currentTick) {
