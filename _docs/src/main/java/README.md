@@ -4,7 +4,7 @@
 
 # 📁 java
 
-> **Purpose:** Root Java source directory that serves as the package root for the project's Java code and exposes subpackages (no Java files at this level).
+> **Purpose:** Top-level Java source root that groups the project's Java packages and exposes the package hierarchy used by the application runtime and mod entry point.
 > 
 
 ![Organization: Hierarchical](https://img.shields.io/badge/Organization-Hierarchical-blue)
@@ -20,14 +20,14 @@
 
 ## Overview
 
-This directory (src/main/java) is the top-level Java source root for the project. At the root level there are no Java source files; instead the directory organizes code by Java package subdirectories. Developers will not find direct source files here — this location mainly functions as the package root recognized by the build system.
+This directory is the source root for Java code and does not contain Java source files directly at its root. Its primary function is to act as the package root under which all Java packages for the project are organized. At this level you will find only package directories (for example, 'com'), and the actual implementation lives inside those nested package folders.
 
-The single subdirectory present is com/, which acts as the top-level package directory. The com/ subdirectory contains (or exposes) the chongnaojihua package that implements the mod entry point and runtime code. Together, the root directory and its package subdirectories form the expected Java package layout that build tools and IDEs rely on to compile and locate application classes.
+The present subdirectory 'com' is the top-level Java package directory. It groups the project packages and specifically contains the 'chongnaojihua' package which implements the mod entry point and the organized runtime code. Together, this directory and its subpackages form the Java namespace used by the rest of the build tooling and runtime: the build system expects Java sources under this root, and runtime classloading expects the resulting package layout produced from these folders. Developers should navigate into the package subdirectories (for example com/chongnaojihua) to find implementation, entry points, and other Java classes for the project.
 
 
 ### File Organization
 
-The directory is organized as a hierarchical Java package root: no files at the root level, with package namespaces represented as subdirectories (currently com/). This mirrors standard Java source layouts so tooling and build systems can discover classes by package path.
+This directory acts as a hierarchical package root: it contains package directories (e.g., 'com') rather than individual Java files at the top level. Actual Java source files are placed inside nested package folders following standard Java package conventions (com/<project>/<subpackages>). This keeps namespace organization clear and aligns with Java build tools that compile sources from the src/main/java root.
 
 ## 📂 Subdirectories
 
@@ -42,8 +42,8 @@ This directory contains the following subdirectories:
 ---
 ## Architecture Notes
 
-- This directory functions strictly as the Java package root — package namespaces are represented by subdirectories (e.g., com/).
-- Keeping no source files at the root enforces a clean package-based organization expected by Java build tools.
+- This directory is strictly the Java package root (src/main/java) and intentionally contains package folders rather than source files at the top level to preserve standard Java package organization.
+- All implementation and entry points are expected to live in nested package directories (for example com/chongnaojihua), aligning with Java namespace and build-tool expectations.
 
 ---
 
