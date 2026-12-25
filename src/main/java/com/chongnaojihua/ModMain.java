@@ -8,7 +8,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
-import net.minecraft.util.math.Box;
+import com.chongnaojihua.world.MotherRegistry;
+import com.chongnaojihua.world.MotherSpawner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,14 +35,13 @@ public final class ModMain implements ModInitializer {
                             if (!(player.getWorld() instanceof ServerWorld world)) {
                                 return 0;
                             }
-                            var mother = new com.chongnaojihua.entity.BroodMotherEntity(
-                                    ModEntities.BROOD_MOTHER, world);
-                            mother.refreshPositionAndAngles(
-                                    player.getX(), player.getY(), player.getZ(),
-                                    player.getYaw(), 0.0f);
-                            world.spawnEntity(mother);
-                            source.sendFeedback(() -> Text.literal("Spawned brood mother."), false);
-                            return 1;
+                            var result = MotherSpawner.trySpawn(
+                                    world,
+                                    player.getBlockPos(),
+                                    player.getYaw()
+                            );
+                            source.sendFeedback(() -> Text.literal(result.message()), false);
+                            return result.spawned() ? 1 : 0;
                         })));
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
@@ -55,27 +55,29 @@ public final class ModMain implements ModInitializer {
                                         return 0;
                                     }
 
-                                    Box range = player.getBoundingBox().expand(512.0);
-                                    var motherEntities = world.getEntitiesByType(
-                                            ModEntities.BROOD_MOTHER,
-                                            range,
-                                            entity -> true
-                                    );
-                                    int mothers = motherEntities.size();
+                                    MotherRegistry registry = MotherRegistry.get(world.getServer());
+                                    var range = player.getBoundingBox().expand(512.0);
                                     int masters = world.getEntitiesByType(ModEntities.BROOD_MASTER, range, entity -> true).size();
                                     int hunters = world.getEntitiesByType(ModEntities.HUNTER_BEE, range, entity -> true).size();
                                     int carriers = world.getEntitiesByType(ModEntities.CARRIER_BEE, range, entity -> true).size();
                                     int cocoons = world.getEntitiesByType(ModEntities.COCOON, range, entity -> true).size();
                                     float totalSaturation = 0.0f;
                                     int totalTasks = 0;
-                                    for (var mother : motherEntities) {
-                                        totalSaturation += mother.getSaturationSystem().getSaturation();
-                                        totalTasks += mother.getTaskManager().size();
+                                    var registeredUuid = registry.getMotherUuid();
+                                    if (registeredUuid != null) {
+                                        var motherEntity = world.getEntity(registeredUuid);
+                                        if (motherEntity instanceof com.chongnaojihua.entity.BroodMotherEntity mother) {
+                                            totalSaturation = mother.getSaturationSystem().getSaturation();
+                                            totalTasks = mother.getTaskManager().size();
+                                        }
                                     }
                                     final float finalTotalSaturation = totalSaturation;
                                     final int finalTotalTasks = totalTasks;
+                                    final String finalDimension = registry.getDimensionId();
                                     source.sendFeedback(() -> Text.literal(
-                                            "虫族生态状态: 母虫=" + mothers
+                                            "虫族生态状态: 母虫=" + (registeredUuid == null ? 0 : 1)
+                                                    + " UUID=" + (registeredUuid == null ? "-" : registeredUuid)
+                                                    + " 维度=" + (finalDimension == null || finalDimension.isEmpty() ? "-" : finalDimension)
                                                     + " 指挥虫=" + masters
                                                     + "/4 狩猎虫=" + hunters
                                                     + " 工虫=" + carriers
@@ -89,6 +91,6 @@ public final class ModMain implements ModInitializer {
         ServerWorldEvents.LOAD.register((server, world) ->
                 LOGGER.info("虫族生态世界已加载: {}", world.getRegistryKey().getValue()));
 
-        LOGGER.info("虫族设想模组 1.1.0.1 已加载");
+        LOGGER.info("虫巢计划模组 1.1.0.4 已加载");
     }
 }

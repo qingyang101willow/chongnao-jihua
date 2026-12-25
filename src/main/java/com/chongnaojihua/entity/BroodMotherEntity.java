@@ -7,6 +7,7 @@ import com.chongnaojihua.agent.TaskManager;
 import com.chongnaojihua.system.EggType;
 import com.chongnaojihua.system.RelationMode;
 import com.chongnaojihua.system.SaturationSystem;
+import com.chongnaojihua.world.MotherRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
@@ -22,6 +23,10 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.item.Items;
+import net.minecraft.util.math.Vec3d;
 
 public class BroodMotherEntity extends AnimalEntity {
     private int eggCooldown = 400;
@@ -54,9 +59,17 @@ public class BroodMotherEntity extends AnimalEntity {
         super.tick();
         if (!this.getWorld().isClient) {
             saturationSystem.tick();
+            ServerWorld serverWorld = (ServerWorld) this.getWorld();
+            MotherRegistry registry = MotherRegistry.get(serverWorld.getServer());
+            if (!registry.isRegistered(this.getUuid())
+                    && (registry.isEmpty() ? !registry.tryClaim(this.getUuid(), serverWorld)
+                    : !this.getUuid().equals(registry.getMotherUuid()))) {
+                this.discard();
+                return;
+            }
         }
         if (!this.getWorld().isClient && --sensoryFrameCooldown <= 0) {
-            sensoryFrameCooldown = 20;
+            sensoryFrameCooldown = 1;
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
             if (motherBrain != null) {
                 motherBrain.offer(SensoryFrameEncoder.encode(serverWorld, this, this.getUuid()));
@@ -69,25 +82,87 @@ public class BroodMotherEntity extends AnimalEntity {
             if (snapshot.tick() != dispatchedBrainTick) {
                 dispatchedBrainTick = snapshot.tick();
                 taskManager.dispatch(snapshot.intent(), this.getWorld().getTime());
+                executeMotorCommand(snapshot.motorCommand(), snapshot.confidence());
             }
             taskManager.expireTasks(this.getWorld().getTime());
         }
         if (!this.getWorld().isClient && --eggCooldown <= 0) {
             EggType eggType = chooseEggType();
             if (saturationSystem.consumeEgg(eggType)) {
-                eggCooldown = 600 + this.getRandom().nextInt(400);
                 CocoonEntity cocoon = ModEntities.COCOON.create((ServerWorld) this.getWorld());
                 if (cocoon != null) {
                     cocoon.refreshPositionAndAngles(this.getX() + (this.getRandom().nextDouble() - 0.5) * 3,
                             this.getY(), this.getZ() + (this.getRandom().nextDouble() - 0.5) * 3,
                             this.getRandom().nextFloat() * 360.0f, 0.0f);
                     cocoon.setCocoonType(toCocoonType(eggType));
-                    this.getWorld().spawnEntity(cocoon);
+                    if (this.getWorld().spawnEntity(cocoon)) {
+                        eggCooldown = 600 + this.getRandom().nextInt(400);
+                    } else {
+                        saturationSystem.refundEgg(eggType);
+                        eggCooldown = 100;
+                    }
+                } else {
+                    saturationSystem.refundEgg(eggType);
+                    eggCooldown = 100;
                 }
             } else {
                 eggCooldown = 100;
             }
         }
+    }
+
+    private void executeMotorCommand(com.chongnaojihua.brain.MotorCommand command, float confidence) {
+        if (confidence < 0.20f || command.actionStrength() < 0.20f) {
+            return;
+        }
+        this.setYaw(this.getYaw() + command.yawDelta());
+        switch (command.action()) {
+            case FLEE, MOVE, GATHER, INTERACT -> {
+                Vec3d direction = this.getRotationVector();
+                float speed = command.action() == com.chongnaojihua.brain.ActionType.FLEE
+                        ? 0.13f
+                        : 0.08f;
+                this.setVelocity(direction.multiply(speed * command.actionStrength()));
+            }
+            default -> {
+            }
+        }
+    }
+
+    @Override
+    public ActionResult interactMob(PlayerEntity player, Hand hand) {
+        ItemStack stack = player.getStackInHand(hand);
+        boolean wasHoneyBottle = stack.isOf(Items.HONEY_BOTTLE);
+        if (this.getWorld().isClient) {
+            return ActionResult.CONSUME;
+        }
+        float nutrition = 0.0f;
+        if (stack.isOf(Items.BEEF) || stack.isOf(Items.PORKCHOP)
+                || stack.isOf(Items.ROTTEN_FLESH)) {
+            nutrition = 8.0f;
+        } else if (stack.isOf(Items.HONEY_BOTTLE) || stack.isOf(Items.APPLE)
+                || stack.isOf(Items.WHEAT)) {
+            nutrition = 4.0f;
+        }
+        if (nutrition <= 0.0f) {
+            return ActionResult.PASS;
+        }
+        float before = saturationSystem.getSaturation();
+        feedMother(nutrition);
+        if (saturationSystem.getSaturation() <= before) {
+            player.sendMessage(net.minecraft.text.Text.literal("母虫已经饱食。"), true);
+            return ActionResult.CONSUME;
+        }
+        if (!player.getAbilities().creativeMode) {
+            stack.decrement(1);
+            if (wasHoneyBottle) {
+                player.giveItemStack(new ItemStack(Items.GLASS_BOTTLE));
+            }
+        }
+        player.sendMessage(net.minecraft.text.Text.literal(
+                "母虫饱食度: " + String.format(java.util.Locale.ROOT, "%.1f",
+                        saturationSystem.getSaturation())), true);
+        return ActionResult.CONSUME;
     }
 
     private EggType chooseEggType() {
@@ -174,6 +249,9 @@ public class BroodMotherEntity extends AnimalEntity {
         super.onDeath(source);
         if (!this.getWorld().isClient) {
             this.dropStack(new ItemStack(com.chongnaojihua.ModItems.BROOD_EGG), 1.0f);
+            if (this.getWorld() instanceof ServerWorld serverWorld) {
+                MotherRegistry.get(serverWorld.getServer()).release(this.getUuid());
+            }
         }
     }
 

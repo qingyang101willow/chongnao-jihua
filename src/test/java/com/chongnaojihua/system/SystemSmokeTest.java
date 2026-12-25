@@ -8,7 +8,25 @@ public final class SystemSmokeTest {
         testEggCosts();
         testSaturationConsumption();
         testRelationAndCustomFactors();
+        testRelationModeEffects();
         System.out.println("System smoke tests passed");
+    }
+
+    private static void testRelationModeEffects() {
+        SaturationSystem symbiotic = new SaturationSystem();
+        symbiotic.feed(10.0f);
+        assertEquals(100.0f, symbiotic.getSaturation(), "symbiotic feeding at capacity");
+
+        SaturationSystem competitive = new SaturationSystem();
+        competitive.setRelationMode(RelationMode.COMPETITIVE);
+        competitive.feed(10.0f);
+        assertEquals(100.0f, competitive.getSaturation(), "competitive feeding at capacity");
+
+        SaturationSystem observer = new SaturationSystem();
+        observer.setSaturation(20.0f);
+        observer.setRelationMode(RelationMode.OBSERVER);
+        observer.feed(10.0f);
+        assertEquals(23.75f, observer.getSaturation(), "observer feeding should use mode factors");
     }
 
     private static void testEggCosts() {
