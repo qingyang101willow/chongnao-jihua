@@ -27,6 +27,12 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.item.Items;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
+import com.chongnaojihua.block.ModBlocks;
+import com.chongnaojihua.brain.ActionType;
+import com.chongnaojihua.brain.MotorCommand;
+import net.minecraft.entity.mob.HostileEntity;
 
 public class BroodMotherEntity extends AnimalEntity {
     private int eggCooldown = 400;
@@ -35,6 +41,9 @@ public class BroodMotherEntity extends AnimalEntity {
     private final TaskManager taskManager = new TaskManager();
     private int sensoryFrameCooldown;
     private long dispatchedBrainTick = -1L;
+    private BlockPos cachedHivePos;
+    private int hiveSearchCooldown;
+    private String cachedHiveDimension;
 
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
         super(type, world);
@@ -61,18 +70,29 @@ public class BroodMotherEntity extends AnimalEntity {
             saturationSystem.tick();
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
             MotherRegistry registry = MotherRegistry.get(serverWorld.getServer());
-            if (!registry.isRegistered(this.getUuid())
-                    && (registry.isEmpty() ? !registry.tryClaim(this.getUuid(), serverWorld)
-                    : !this.getUuid().equals(registry.getMotherUuid()))) {
+            if (registry.isEmpty()) {
+                if (!registry.tryClaim(this.getUuid(), serverWorld)) {
+                    this.discard();
+                    return;
+                }
+            } else if (!registry.isRegistered(this.getUuid())) {
                 this.discard();
                 return;
+            } else {
+                registry.updateDimension(this.getUuid(), serverWorld);
             }
         }
         if (!this.getWorld().isClient && --sensoryFrameCooldown <= 0) {
             sensoryFrameCooldown = 1;
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
             if (motherBrain != null) {
-                motherBrain.offer(SensoryFrameEncoder.encode(serverWorld, this, this.getUuid()));
+                updateCachedHivePos(serverWorld);
+                motherBrain.offer(SensoryFrameEncoder.encode(
+                        serverWorld,
+                        this,
+                        this.getUuid(),
+                        cachedHivePos == null ? this.getBlockPos() : cachedHivePos
+                ));
             }
         }
         if (!this.getWorld().isClient) {
@@ -111,22 +131,105 @@ public class BroodMotherEntity extends AnimalEntity {
         }
     }
 
-    private void executeMotorCommand(com.chongnaojihua.brain.MotorCommand command, float confidence) {
-        if (confidence < 0.20f || command.actionStrength() < 0.20f) {
+    private void executeMotorCommand(MotorCommand command, float confidence) {
+        if (command == null || command.velocity() == null
+                || !Float.isFinite(confidence)
+                || !Float.isFinite(command.actionStrength())
+                || !Float.isFinite(command.yawDelta())
+                || !Float.isFinite(command.pitchDelta())
+                || !Double.isFinite(command.velocity().x)
+                || !Double.isFinite(command.velocity().y)
+                || !Double.isFinite(command.velocity().z)
+                || command.action() == null
+                || confidence < 0.20f || command.actionStrength() < 0.20f) {
             return;
         }
+        float strength = MathHelper.clamp(command.actionStrength(), 0.0f, 1.0f);
         this.setYaw(this.getYaw() + command.yawDelta());
+        this.setPitch(MathHelper.clamp(this.getPitch() + command.pitchDelta(), -90.0f, 90.0f));
+        this.setSprinting(command.sprint());
+        if (command.jump() && this.isOnGround()) {
+            this.setVelocity(this.getVelocity().x, 0.42, this.getVelocity().z);
+        }
         switch (command.action()) {
             case FLEE, MOVE, GATHER, INTERACT -> {
-                Vec3d direction = this.getRotationVector();
-                float speed = command.action() == com.chongnaojihua.brain.ActionType.FLEE
-                        ? 0.13f
-                        : 0.08f;
-                this.setVelocity(direction.multiply(speed * command.actionStrength()));
+                Vec3d requestedVelocity = command.velocity();
+                double requestedSpeed = requestedVelocity.horizontalLength();
+                if (requestedSpeed > 1.0E-5) {
+                    double maxSpeed = this.getAttributeValue(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+                    if (command.sprint()) {
+                        maxSpeed *= 1.35;
+                    }
+                    Vec3d horizontalVelocity = requestedVelocity.multiply(
+                            Math.min(1.0, maxSpeed / requestedSpeed) * strength
+                    );
+                    double yVelocity = Math.abs(requestedVelocity.y) > 1.0E-5
+                            ? MathHelper.clamp(requestedVelocity.y * strength, -0.42, 0.42)
+                            : this.getVelocity().y;
+                    if (command.jump() && this.isOnGround()) {
+                        yVelocity = Math.max(yVelocity, 0.42);
+                    }
+                    this.setVelocity(horizontalVelocity.x, yVelocity, horizontalVelocity.z);
+                }
+            }
+            case ATTACK -> {
+                HostileEntity target = this.getWorld().getEntitiesByClass(
+                                HostileEntity.class,
+                                this.getBoundingBox().expand(3.0),
+                                entity -> entity.isAlive())
+                        .stream()
+                        .min(java.util.Comparator.comparingDouble(this::squaredDistanceTo))
+                        .orElse(null);
+                if (target != null && this.squaredDistanceTo(target) <= 9.0) {
+                    target.damage(this.getDamageSources().mobAttack(this), 4.0f * strength);
+                }
             }
             default -> {
+                this.setSprinting(false);
             }
         }
+    }
+
+    private void updateCachedHivePos(ServerWorld world) {
+        String currentDimension = world.getRegistryKey().getValue().toString();
+        if (!currentDimension.equals(cachedHiveDimension)) {
+            cachedHivePos = null;
+            hiveSearchCooldown = 0;
+            cachedHiveDimension = currentDimension;
+        }
+        if (cachedHivePos != null
+                && (!world.getBlockState(cachedHivePos).isOf(ModBlocks.HIVE_BLOCK)
+                || cachedHivePos.getSquaredDistance(this.getBlockPos()) > 64.0)) {
+            cachedHivePos = null;
+            hiveSearchCooldown = 0;
+        }
+        if (cachedHivePos != null) {
+            return;
+        }
+        if (--hiveSearchCooldown <= 0) {
+            cachedHivePos = findNearbyHive(world, this.getBlockPos());
+            hiveSearchCooldown = 200;
+        }
+    }
+
+    @Nullable
+    private BlockPos findNearbyHive(ServerWorld world, BlockPos origin) {
+        for (int radius = 0; radius <= 8; radius++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dy = -radius; dy <= radius; dy++) {
+                    for (int dz = -radius; dz <= radius; dz++) {
+                        if (Math.max(Math.max(Math.abs(dx), Math.abs(dy)), Math.abs(dz)) != radius) {
+                            continue;
+                        }
+                        BlockPos candidate = origin.add(dx, dy, dz);
+                        if (world.getBlockState(candidate).isOf(ModBlocks.HIVE_BLOCK)) {
+                            return candidate.toImmutable();
+                        }
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     @Override
@@ -204,7 +307,12 @@ public class BroodMotherEntity extends AnimalEntity {
     @Override
     public void remove(Entity.RemovalReason reason) {
         if (motherBrain != null) {
-            motherBrain.close();
+            motherBrain.close(reason == Entity.RemovalReason.CHANGED_DIMENSION);
+        }
+        if (!this.getWorld().isClient
+                && (reason == Entity.RemovalReason.KILLED || reason == Entity.RemovalReason.DISCARDED)
+                && this.getWorld() instanceof ServerWorld serverWorld) {
+            MotherRegistry.get(serverWorld.getServer()).release(this.getUuid());
         }
         super.remove(reason);
     }

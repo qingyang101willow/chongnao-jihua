@@ -1,6 +1,7 @@
 package com.chongnaojihua;
 
 import com.chongnaojihua.block.ModBlocks;
+import com.chongnaojihua.brain.MotherBrainThread;
 import com.chongnaojihua.entity.ModEntities;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -64,20 +65,35 @@ public final class ModMain implements ModInitializer {
                                     float totalSaturation = 0.0f;
                                     int totalTasks = 0;
                                     var registeredUuid = registry.getMotherUuid();
+                                    com.chongnaojihua.entity.BroodMotherEntity loadedMother = null;
+                                    ServerWorld motherWorld = null;
                                     if (registeredUuid != null) {
-                                        var motherEntity = world.getEntity(registeredUuid);
-                                        if (motherEntity instanceof com.chongnaojihua.entity.BroodMotherEntity mother) {
-                                            totalSaturation = mother.getSaturationSystem().getSaturation();
-                                            totalTasks = mother.getTaskManager().size();
+                                        for (ServerWorld candidateWorld : world.getServer().getWorlds()) {
+                                            var motherEntity = candidateWorld.getEntity(registeredUuid);
+                                            if (motherEntity instanceof com.chongnaojihua.entity.BroodMotherEntity mother) {
+                                                loadedMother = mother;
+                                                motherWorld = candidateWorld;
+                                                totalSaturation = mother.getSaturationSystem().getSaturation();
+                                                totalTasks = mother.getTaskManager().size();
+                                                break;
+                                            }
                                         }
                                     }
                                     final float finalTotalSaturation = totalSaturation;
                                     final int finalTotalTasks = totalTasks;
                                     final String finalDimension = registry.getDimensionId();
+                                    final String loadedState = loadedMother == null ? "未加载" : "已加载";
+                                    final long brainAge = loadedMother == null
+                                            ? -1L
+                                            : Math.max(0L, motherWorld.getTime() - loadedMother.getBrainSnapshot().tick());
                                     source.sendFeedback(() -> Text.literal(
                                             "虫族生态状态: 母虫=" + (registeredUuid == null ? 0 : 1)
                                                     + " UUID=" + (registeredUuid == null ? "-" : registeredUuid)
                                                     + " 维度=" + (finalDimension == null || finalDimension.isEmpty() ? "-" : finalDimension)
+                                                    + " 状态=" + loadedState
+                                                    + " 脑帧年龄=" + (brainAge < 0 ? "-" : brainAge + "t")
+                                                    + " 脑线程=" + (MotherBrainThread.isWorkerRunning() ? "运行" : "停止")
+                                                    + " 待处理帧=" + MotherBrainThread.pendingFrameCount()
                                                     + " 指挥虫=" + masters
                                                     + "/4 狩猎虫=" + hunters
                                                     + " 工虫=" + carriers
@@ -91,6 +107,6 @@ public final class ModMain implements ModInitializer {
         ServerWorldEvents.LOAD.register((server, world) ->
                 LOGGER.info("虫族生态世界已加载: {}", world.getRegistryKey().getValue()));
 
-        LOGGER.info("虫巢计划模组 1.1.0.4 已加载");
+        LOGGER.info("虫巢计划模组 1.1.0.5 已加载");
     }
 }

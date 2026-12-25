@@ -1,5 +1,6 @@
 # 虫巢计划 - 架构设计文档
 
+> 1.1.0.5 修订：主线程执行完整运动指令并限制速度；蜂巢位置使用缓存和限频搜索；Registry 跟踪维度并区分永久移除与跨维度传送；Worker 在后续帧到达时可恢复；状态查询跨所有已加载维度读取母虫实体。
 > 1.1.0.4 修订：母虫以服务器持久化 `MotherRegistry` 保持全存档唯一；生成、繁殖和母虫卵入口统一要求世界加入成功后才提交副作用；主线程消费 `MotorCommand`；脑线程只接收不可变 `SensoryFrame`。
 
 > 版本：Review-1.1  
@@ -14,21 +15,21 @@
 ```mermaid
 flowchart TB
     subgraph 主线程[主线程 - 每Tick]
-        A[World Tick] --> B[WorldSensor.collect]
+        A[World Tick] --> B[SensoryFrameEncoder.encode]
         B --> C[SensoryFrame]
-        C --> D[写入输入环形缓冲区]
-        H[读取BrainSnapshot] --> I[MotherBugEntity.apply]
-        I --> J[MotherBugEntity]
+        C --> D[覆盖待处理的最新感官帧]
+        H[读取BrainSnapshot] --> I[执行MotorCommand]
+        I --> J[BroodMotherEntity]
     end
 
-    subgraph 脑线程[脑线程 - 每50ms]
+    subgraph 脑线程[共享后台脑线程]
         D --> E[MotherBrainThread.brainCycle]
-        E --> F[神经网络前向推理]
+        E --> F[规则推理]
         F --> G[产出 BrainSnapshot]
-        G --> K[写入双缓冲BrainSnapshot]
+        G --> K[原子发布BrainSnapshot]
     end
 
-    K -.->|volatile双缓冲切换| H
+    K -.->|AtomicReference| H
 
     style 主线程 fill:#e3f2fd,stroke:#1565c0
     style 脑线程 fill:#fff3e0,stroke:#ef6c00
@@ -40,27 +41,27 @@ flowchart TB
 ┌─────────────────────────────────────────────────────────────────┐
 │                    主线程 (Main Thread) - 每 Tick                │
 │  ┌──────────┐   ┌────────────────┐   ┌──────────────┐           │
-│  │ World    │──▶│ WorldSensor    │──▶│ 输入环形缓冲区  │           │
-│  │ Tick     │   │ .collect()     │   │ (lock-free)  │           │
+│  │ World    │──▶│ WorldSensor    │──▶│ 最新感官帧槽    │           │
+│  │ Tick     │   │ .encode()      │   │ (latest only)│           │
 │  └──────────┘   └────────────────┘   └──────┬───────┘           │
 │                                              │                   │
 │  ┌────────────────┐   ┌──────────────┐      │                   │
-│  │ MotherBugEntity│◀──│ BrainSnapshot │◀────┘                   │
-│  │ .apply()       │   │ (volatile双缓冲)  │                       │
+│  │ BroodMother    │◀──│ BrainSnapshot │◀────┘                   │
+│  │ 执行指令       │   │ (AtomicReference) │                      │
 │  └────────────────┘   └──────────────┘                           │
 └─────────────────────────────────────────────────────────────────┘
                                ▲
-                               │ 每 50ms 唤醒
+                               │ 有新帧时唤醒
                                │
 ┌─────────────────────────────────────────────────────────────────┐
-│                    脑线程 (Brain Thread) - 固定频率              │
+│                    脑线程 (Brain Thread) - 最新帧驱动            │
 │  ┌──────────────┐   ┌────────────────┐   ┌──────────────────┐  │
-│  │ 读取输入缓冲  │──▶│ 神经网络前向推理 │──▶│ 产出 BrainSnapshot│  │
+│  │ 读取最新帧   │──▶│ 规则推理       │──▶│ 产出 BrainSnapshot│  │
 │  └──────────────┘   └────────────────┘   └────────┬─────────┘  │
 │                                                    │             │
 │                                          ┌─────────▼─────────┐  │
 │                                          │ 写入BrainSnapshot │  │
-│                                          │ (双缓冲原子切换)   │  │
+│                                          │ (原子引用更新)     │  │
 │                                          └───────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -117,16 +118,16 @@ world.getEntity(uuid)
 
 | 层级 | 名称 | 职责 | 核心类/接口 | 运行线程 |
 |------|------|------|-------------|----------|
-| **L1** | 世界接口层 | 从游戏世界采样状态，编码为标准化感官帧 | `WorldSensor`, `SensoryFrame` | 主线程 |
+| **L1** | 世界接口层 | 从游戏世界采样状态，编码为标准化感官帧 | `SensoryFrameEncoder`, `SensoryFrame` | 主线程 |
 | **L2** | 母虫神经层 | 中央处理单元，接收感官帧，输出运动指令 | `MotherBrainThread`, `BrainSnapshot` | 独立后台线程 |
-| **L3** | 意图提取层 | 将母虫原始输出解析为语义化高层意图 | `Intent`, `ExploreIntent`, `AttackIntent` | 脑线程内 |
+| **L3** | 意图提取层 | 根据感官快照产生意图和动作指令 | `Intent`, `IntentType`, `MotorCommand` | 脑线程内 |
 | **L4** | 四子代理层 | 四个专项代理分工协作，将意图细化为群体指令 | `ScoutAgent`, `HarvesterAgent`, `WarriorAgent`, `BroodAgent` | 主线程/脑线程 |
 | **L5** | 普通虫执行层 | 个体单元执行具体行为，汇报执行结果 | `CommonWormEntity`, `TaskExecutor` | 主线程 |
 
 ### 第一阶段最小实现范围（L1-L2-L3 核心闭环）
-- ✅ **L1**：`SensoryFrame` + `WorldSensor`
-- ✅ **L2**：`MotherBrainThread` + 双缓冲 `BrainSnapshot`
-- ✅ **L3**：`Intent` sealed interface 体系
+- ✅ **L1**：`SensoryFrame` + `SensoryFrameEncoder`
+- ✅ **L2**：`MotherBrainThread` + `AtomicReference<BrainSnapshot>`
+- ✅ **L3**：`Intent` / `IntentType` + `MotorCommand`
 - ⏳ **L4/L5**：第二阶段实现
 
 ---
@@ -135,75 +136,22 @@ world.getEntity(uuid)
 
 ### 4.1 SensoryFrame（感官帧）
 
-```java
-public final class SensoryFrame {
-    public final long worldSeed;
-    public final int frameTick;
-    public final float playerX, playerY, playerZ;
-    public final float entityX, entityY, entityZ;
-    public final int dimensionId;
-    public final Presence nearbyEntityPresence;
-    public final String nearbyEntityType;
-    public final float nearestEntityDistance;
-    public final boolean isDark;
-    public final float daylight;
-    public final int healthPercent;
-    public final int ammoCount;
-}
-```
+当前 `SensoryFrame` 是记录类型，包含 Tick、实体 UUID、视觉/本体感觉/化学/空间数组、附近实体数量、威胁与资源密度，以及母虫和蜂巢位置。
 
-- **所有字段 final** - 不可变设计
-- **无 setter** - 防止意外修改
-- **生产者**：`WorldSensor.collect()` (主线程)
-- **消费者**：`MotherBrainThread.brainCycle()` (脑线程)
+- **生产者**：`SensoryFrameEncoder.encode()` (主线程)
+- **消费者**：`MotherBrainThread` (共享后台 Worker)
 
 ### 4.2 BrainSnapshot（神经快照，双缓冲）
 
-```java
-public final class BrainSnapshot {
-    public final long producingTick;
-    public final boolean valid;
-    public final float moveForward;      // -1..1
-    public final float strafe;           // -1..1
-    public final boolean jump;
-    public final boolean attack;
-    public final MotorAction action;
-    public final float confidence;
-    public final String debugReason;
-}
-```
-
-- **所有字段 final** - 不可变设计
-- **双缓冲机制**：`volatile BrainSnapshot head, tail`
-- **工厂方法**：`BrainSnapshot.idle(tick)`, `BrainSnapshot.of(...)`
+`BrainSnapshot` 保存生成 Tick、`MotorCommand`、`Intent`、置信度和时间戳；快照通过 UUID 对应的 `AtomicReference` 发布。
 
 ### 4.3 Intent（高层意图，sealed interface）
 
-```java
-public sealed interface Intent permits ExploreIntent, AttackIntent, GatherIntent, ReturnHomeIntent, IdleIntent {
-    float priority();
-    String type();
-}
-
-// 各实现类均使用 UUID 标识目标，不持有 Entity 引用
-record ExploreIntent(UUID targetLocationId, float radius, long timestamp) implements Intent {}
-record AttackIntent(UUID targetEntityId, float maxRange, long timestamp) implements Intent {}
-record GatherIntent(UUID resourceId, int amount, long timestamp) implements Intent {}
-record ReturnHomeIntent(long timestamp) implements Intent {}
-record IdleIntent(long timestamp) implements Intent {}
-```
+`Intent` 使用 `IntentType`、目标方块位置或目标 UUID、优先级和参数表描述当前意图，不保存 `Entity` 引用。
 
 ### 4.4 MotorCommand（运动指令）
 
-```java
-public final class MotorCommand {
-    public final float forward;
-    public final float strafe;
-    public final boolean jump;
-    public final boolean attack;
-    public final float confidence;
-}
-```
+`MotorCommand` 是记录类型，包含目标速度向量、偏航/俯仰变化、跳跃/冲刺标志、`ActionType` 和动作强度。
 
 ---
 
@@ -213,112 +161,41 @@ public final class MotorCommand {
 
 | 线程 | 名称 | 调度方式 | 周期 | 核心职责 |
 |------|------|----------|------|----------|
-| 主线程 | `Server Thread` | Minecraft Tick 驱动 | 50ms (20 TPS) | 世界采样、实体更新 |
-| 脑线程 | `MotherBrainThread` | `ScheduledExecutorService` | 50ms (20Hz) | 神经推理、快照生成 |
+| 主线程 | `Server Thread` | Minecraft Tick 驱动 | 每 Tick | 世界采样、执行 `MotorCommand`、实体更新 |
+| 脑线程 | `MotherBrainThread` | 单个共享后台 Worker | 最新帧到达时 | 神经推理、快照生成；不访问 World/Entity |
+
+每只母虫只保留一个待处理最新感官帧，避免积压旧帧。蜂巢位置由实体缓存；缓存失效后每 200 Tick 最多搜索一次附近 17×17×17 区域，缓存有效时不重复搜索。
 
 ### 5.2 生命周期管理
 
-```java
-// ChongNaoJiHuaMod.java
-public class ChongNaoJiHuaMod implements ModInitializer {
-    private static volatile MotherBrainThread brain;
-    private static volatile MotherBugEntity motherBugInstance;
-
-    @Override
-    public void onInitialize() {
-        // 脑线程在模组初始化时启动（不依赖世界加载）
-        brain = new MotherBrainThread();
-        brain.startBrain();
-        
-        // 注册服务器生命周期事件
-        ServerLifecycleEvents.SERVER_STARTING.register(s -> {
-            server = s;
-        });
-        ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
-            brain.stopBrain();
-        });
-        
-        // 注册 Tick 事件
-        ServerTickEvents.END_WORLD_TICK.register(world -> {
-            if (brain == null || !brain.isRunning()) return;
-            if (motherBugInstance == null || !motherBugInstance.isAlive()) return;
-            
-            WorldSensor.collect(world, null, motherBugInstance);
-            brain.feed(WorldSensor.peek());
-        });
-    }
-    
-    // 母虫生成时注册
-    public static void registerMotherBug(MotherBugEntity bug) {
-        motherBugInstance = bug;
-    }
-}
-```
-
-**注意**：当前实现为启动时固定创建脑线程。后续可扩展为：
-- 母虫生成时启动脑线程
-- 母虫死亡时关闭脑线程
-- 由 `HiveController` 统一管理
+脑 Worker 是共享 daemon 线程；创建母虫或提交帧时会确保 Worker 存活。实体永久移除时清理该 UUID 的快照和待处理帧；跨维度迁移时保留快照，避免释放全局母虫登记。
 
 ---
 
-## 6. 环形缓冲区与丢帧统计
+## 6. 最新帧队列与诊断
 
-### 6.1 SensoryFrameRingBuffer
+### 6.1 实际帧调度
 
 ```java
-public class SensoryFrameRingBuffer {
-    private final SensoryFrame[] buffer;
-    private final AtomicInteger writeIndex;
-    private final AtomicInteger readIndex;
-    private final AtomicInteger count;
-    private final AtomicInteger droppedFrames;  // 丢弃帧计数
-    private final AtomicInteger totalFrames;     // 总帧数
-    
-    public float getDropRate() { ... }  // 丢帧率
-    public void resetStats() { ... }     // 重置统计
-}
+// MotherBrainThread keeps one latest SensoryFrame per UUID and a pending UUID queue.
 ```
 
-### 6.2 调试命令
+The current implementation does not use a ring buffer or maintain dropped-frame counters. `/brood status` reports the registered mother's UUID, dimension, loaded state, brain-frame age, worker state, pending frame count, saturation, and task count across all loaded dimensions. Population counts remain scoped to the command's current dimension and nearby range.
 
-```
-/brain status  - 显示脑线程状态、缓冲大小、丢帧率
-/brain reset   - 重置丢帧统计
-```
-
-输出示例：
-```
-脑线程状态:
-  运行: true
-  Tick: 12345
-  Action: IDLE
-  Confidence: 0.50
-  缓冲大小: 3/64
-  丢帧率: 0.0%
-```
 
 ---
 
 ## 7. 消息流时序
 
 ```
-时间轴 (ms)          主线程 (20Hz)                    脑线程 (20Hz @ 50ms间隔)
+时间轴                 主线程 (Minecraft Tick)          脑线程 (最新帧驱动)
 ────────────────────────────────────────────────────────────────────────────
-0                    Tick N: WorldSensor.collect()    
-                      写入 ringBuffer                  
-                      读取 BrainSnapshot.current      
-                      MotherBugEntity.apply()          
-                      ──────────────────────────────────▶ (脑线程读取 ringBuffer)
-16                   Tick N+1: 同上                   
-32                   Tick N+2: 同上                   
-50                                                                   唤醒
-                                                          读取最新 SensoryFrame
-                                                          神经网络前向推理
-                                                          产出 BrainSnapshot
-                                                          写入 BrainSnapshot.next
-                                                          volatile 切换 current=next
-                                                          休眠至下一个 50ms
+N                    编码感官帧并覆盖待处理帧
+                       读取 BrainSnapshot
+                       在主线程执行 MotorCommand
+                       ─────────────────────────────────▶ 取出最新感官帧
+N+1                    编码下一帧                        生成并发布新快照
+                       执行最新可用快照                  等待下一个待处理 UUID
 ```
 
 ---

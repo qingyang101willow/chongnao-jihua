@@ -55,6 +55,16 @@ public final class MotherRegistry extends PersistentState {
         return true;
     }
 
+    public synchronized void updateDimension(UUID uuid, ServerWorld world) {
+        if (motherUuid != null && motherUuid.equals(uuid)) {
+            String newDimension = world.getRegistryKey().getValue().toString();
+            if (!newDimension.equals(dimensionId)) {
+                dimensionId = newDimension;
+                markDirty();
+            }
+        }
+    }
+
     public synchronized boolean isRegistered(UUID uuid) {
         return motherUuid != null && motherUuid.equals(uuid);
     }
