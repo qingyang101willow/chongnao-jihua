@@ -140,8 +140,15 @@ public class BroodMotherEntity extends AnimalEntity {
                 || !Double.isFinite(command.velocity().x)
                 || !Double.isFinite(command.velocity().y)
                 || !Double.isFinite(command.velocity().z)
-                || command.action() == null
-                || confidence < 0.20f || command.actionStrength() < 0.20f) {
+                || command.action() == null) {
+            return;
+        }
+        if (command.action() == ActionType.IDLE) {
+            this.setSprinting(false);
+            this.setVelocity(0.0, this.getVelocity().y, 0.0);
+            return;
+        }
+        if (confidence < 0.20f || command.actionStrength() < 0.20f) {
             return;
         }
         float strength = MathHelper.clamp(command.actionStrength(), 0.0f, 1.0f);
@@ -156,7 +163,7 @@ public class BroodMotherEntity extends AnimalEntity {
             this.setVelocity(this.getVelocity().x, 0.42, this.getVelocity().z);
         }
         switch (command.action()) {
-            case FLEE, MOVE, GATHER, INTERACT -> {
+            case FLEE, MOVE, GATHER, INTERACT, BUILD -> {
                 Vec3d requestedVelocity = command.velocity();
                 double requestedSpeed = requestedVelocity.horizontalLength();
                 if (!Double.isFinite(requestedSpeed)) {
@@ -204,8 +211,7 @@ public class BroodMotherEntity extends AnimalEntity {
                     this.setVelocity(direction.x * speed, this.getVelocity().y, direction.z * speed);
                 }
             }
-            default -> {
-                this.setSprinting(false);
+            case IDLE -> {
             }
         }
     }
@@ -218,8 +224,8 @@ public class BroodMotherEntity extends AnimalEntity {
             cachedHiveDimension = currentDimension;
         }
         if (cachedHivePos != null
-                && (!world.getBlockState(cachedHivePos).isOf(ModBlocks.HIVE_BLOCK)
-                || cachedHivePos.getSquaredDistance(this.getBlockPos()) > 64.0)) {
+                && world.isChunkLoaded(cachedHivePos)
+                && !world.getBlockState(cachedHivePos).isOf(ModBlocks.HIVE_BLOCK)) {
             cachedHivePos = null;
             hiveSearchCooldown = 0;
         }
@@ -341,6 +347,13 @@ public class BroodMotherEntity extends AnimalEntity {
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
         eggCooldown = nbt.getInt("EggCooldown");
+        if (nbt.contains("CachedHivePos")) {
+            cachedHivePos = BlockPos.fromLong(nbt.getLong("CachedHivePos"));
+            cachedHiveDimension = nbt.getString("CachedHiveDimension");
+        } else {
+            cachedHivePos = null;
+            cachedHiveDimension = null;
+        }
         if (nbt.contains("MotherSaturation")) {
             saturationSystem.setSaturation(nbt.getFloat("MotherSaturation"));
         }
@@ -365,6 +378,10 @@ public class BroodMotherEntity extends AnimalEntity {
     public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
         nbt.putInt("EggCooldown", eggCooldown);
+        if (cachedHivePos != null && cachedHiveDimension != null) {
+            nbt.putLong("CachedHivePos", cachedHivePos.asLong());
+            nbt.putString("CachedHiveDimension", cachedHiveDimension);
+        }
         nbt.putFloat("MotherSaturation", saturationSystem.getSaturation());
         nbt.putFloat("MotherDecay", saturationSystem.getDecayPerTick());
         nbt.putString("MotherRelationMode", saturationSystem.getRelationMode().name());

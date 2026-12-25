@@ -1,5 +1,6 @@
 # 虫巢计划 - 架构设计文档
 
+> 1.1.0.6 修订：有效蜂巢缓存不再因母虫离巢而丢弃，并跨区块卸载和实体存档保留；`IDLE` 明确停止水平运动，`BUILD` 当前仅用于移动到建造位置，不执行方块放置；`/brood status` 报告感官采样耗时。
 > 1.1.0.5 修订：主线程执行完整运动指令并限制速度；蜂巢位置使用缓存和限频搜索；Registry 跟踪维度并区分永久移除与跨维度传送；Worker 在后续帧到达时可恢复；状态查询跨所有已加载维度读取母虫实体。
 > 1.1.0.4 修订：母虫以服务器持久化 `MotherRegistry` 保持全存档唯一；生成、繁殖和母虫卵入口统一要求世界加入成功后才提交副作用；主线程消费 `MotorCommand`；脑线程只接收不可变 `SensoryFrame`。
 
@@ -41,7 +42,7 @@ flowchart TB
 ┌─────────────────────────────────────────────────────────────────┐
 │                    主线程 (Main Thread) - 每 Tick                │
 │  ┌──────────┐   ┌────────────────┐   ┌──────────────┐           │
-│  │ World    │──▶│ WorldSensor    │──▶│ 最新感官帧槽    │           │
+│  │ World    │──▶│ SensoryFrame   │──▶│ 最新感官帧槽    │           │
 │  │ Tick     │   │ .encode()      │   │ (latest only)│           │
 │  └──────────┘   └────────────────┘   └──────┬───────┘           │
 │                                              │                   │
@@ -121,14 +122,15 @@ world.getEntity(uuid)
 | **L1** | 世界接口层 | 从游戏世界采样状态，编码为标准化感官帧 | `SensoryFrameEncoder`, `SensoryFrame` | 主线程 |
 | **L2** | 母虫神经层 | 中央处理单元，接收感官帧，输出运动指令 | `MotherBrainThread`, `BrainSnapshot` | 独立后台线程 |
 | **L3** | 意图提取层 | 根据感官快照产生意图和动作指令 | `Intent`, `IntentType`, `MotorCommand` | 脑线程内 |
-| **L4** | 四子代理层 | 四个专项代理分工协作，将意图细化为群体指令 | `ScoutAgent`, `HarvesterAgent`, `WarriorAgent`, `BroodAgent` | 主线程/脑线程 |
+| **L4** | 子代理层 | 当前实现 Scout 与 Warrior 两个任务代理；Harvester 与 Brood 尚未实现 | `ScoutAgent`, `WarriorAgent`, `TaskManager` | 主线程 |
 | **L5** | 普通虫执行层 | 个体单元执行具体行为，汇报执行结果 | `CommonWormEntity`, `TaskExecutor` | 主线程 |
 
 ### 第一阶段最小实现范围（L1-L2-L3 核心闭环）
 - ✅ **L1**：`SensoryFrame` + `SensoryFrameEncoder`
 - ✅ **L2**：`MotherBrainThread` + `AtomicReference<BrainSnapshot>`
 - ✅ **L3**：`Intent` / `IntentType` + `MotorCommand`
-- ⏳ **L4/L5**：第二阶段实现
+- ◐ **L4**：Scout/Warrior 基础代理已实现；Harvester/Brood 和完整任务执行闭环待后续阶段
+- ⏳ **L5**：普通虫群的完整任务执行与反馈闭环待后续阶段
 
 ---
 
@@ -165,6 +167,7 @@ world.getEntity(uuid)
 | 脑线程 | `MotherBrainThread` | 单个共享后台 Worker | 最新帧到达时 | 神经推理、快照生成；不访问 World/Entity |
 
 每只母虫只保留一个待处理最新感官帧，避免积压旧帧。蜂巢位置由实体缓存；缓存失效后每 200 Tick 最多搜索一次附近 17×17×17 区域，缓存有效时不重复搜索。
+缓存记录随母虫 NBT 保存。目标方块所在区块未加载时不会读取方块状态或丢弃缓存；区块已加载且目标不再是蜂巢方块时才使缓存失效。离开蜂巢距离不影响缓存有效性。
 
 ### 5.2 生命周期管理
 
@@ -180,7 +183,7 @@ world.getEntity(uuid)
 // MotherBrainThread keeps one latest SensoryFrame per UUID and a pending UUID queue.
 ```
 
-The current implementation does not use a ring buffer or maintain dropped-frame counters. `/brood status` reports the registered mother's UUID, dimension, loaded state, brain-frame age, worker state, pending frame count, saturation, and task count across all loaded dimensions. Population counts remain scoped to the command's current dimension and nearby range.
+The current implementation does not use a ring buffer or maintain dropped-frame counters. `SensoryFrameEncoder` tracks the last and maximum successful sample duration and total sample count. `/brood status` reports the registered mother's UUID, dimension, loaded state, brain-frame age, worker state, pending frame count, sample timings, saturation, and task count across all loaded dimensions. Population counts remain scoped to the command's current dimension and nearby range.
 
 
 ---
@@ -200,18 +203,15 @@ N+1                    编码下一帧                        生成并发布新
 
 ---
 
-## 8. 后续扩展接口 (预留)
+## 8. 后续扩展接口 (规划中，尚未完整实现)
 
 ### 8.1 L4 四子代理接口
 
 ```java
-public sealed interface SubAgent permits ScoutAgent, HarvesterAgent, WarriorAgent, BroodAgent {
-    GroupOrder process(Intent intent, SensoryFrame context);
-    AgentType getType();
-}
-
-public enum AgentType { SCOUT, HARVESTER, WARRIOR, BROOD }
+// Planned additions: HarvesterAgent, BroodAgent and a task execution feedback loop.
 ```
+
+当前 `SubAgent` 接口仅由 `ScoutAgent` 和 `WarriorAgent` 实现。`BUILD` 动作目前只消费速度向量作为前往建造位置的移动指令；`MotorCommand` 尚无方块/材料参数，因此不会修改世界或放置方块。`IDLE` 将水平速度设为零并关闭冲刺。
 
 ### 8.2 信息素系统接口（预留）
 
