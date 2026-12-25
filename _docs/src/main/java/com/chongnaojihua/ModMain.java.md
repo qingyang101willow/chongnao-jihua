@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/ModMain.java", "source_sha": "b03665e11f76cbe397b792b7c8c4db891907be7e", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-22T10:21:56Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/ModMain.java", "source_sha": "f06259d3e061945e734ace4dd5931782edf7afd8", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,13 +6,14 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/ModMain.java",
-  "source_hash": "039ce40cd982e89c877c21e2154aa5a0834155a32ee6397edfac295d61f43811",
-  "last_updated": "2026-12-22T10:21:29.453341+00:00",
-  "git_sha": "b03665e11f76cbe397b792b7c8c4db891907be7e",
-  "tokens_used": 1222,
+  "source_hash": "08f960dbeec55da865254280d9760e783fb671a0a007fe482c80e1f791edbc9d",
+  "last_updated": "2026-12-25T00:50:05.907368+00:00",
+  "git_sha": "f06259d3e061945e734ace4dd5931782edf7afd8",
+  "tokens_used": 1289,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
+    "import com.chongnaojihua.block.ModBlocks;",
     "import com.chongnaojihua.entity.ModEntities;",
     "import net.fabricmc.api.ModInitializer;",
     "import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;",
@@ -20,6 +21,8 @@
     "import net.minecraft.server.command.CommandManager;",
     "import net.minecraft.server.world.ServerWorld;",
     "import net.minecraft.text.Text;",
+    "import com.chongnaojihua.world.MotherRegistry;",
+    "import com.chongnaojihua.world.MotherSpawner;",
     "import org.slf4j.Logger;",
     "import org.slf4j.LoggerFactory;"
   ]
@@ -51,9 +54,9 @@
 
 ## Overview
 
-This source file defines the mod entry point for a Fabric-based Minecraft mod identified by the MOD_ID "chongnaojihua". It exposes a single module-level function onInitialize that is intended to perform mod initialization tasks at startup. The file imports Fabric API hooks for command registration and server world events, the ModEntities class from the mod's entity package, Minecraft server command utilities, and logging through SLF4J, indicating initialization logic likely registers entities, server lifecycle listeners, and commands when the server starts.
+This Java source file defines the main mod entry point for the 'chongnaojihua' mod and provides initialization behavior when the mod is loaded. It declares the mod ID constant and a SLF4J logger instance for runtime logging, and it implements an onInitialize method (from the Fabric ModInitializer interface) that is responsible for triggering registration of mod content and wiring runtime callbacks used by the mod. The file imports registries and runtime handlers for blocks, entities, world generation/spawning, and server-side events and commands, indicating that its initialization coordinates those subsystems.
 
-The file declares two module-level constants: MOD_ID which names the mod, and LOGGER which is an SLF4J logger obtained from that mod id. The presence of imports such as CommandRegistrationCallback, ServerWorldEvents, and CommandManager shows the initializer interacts with server-side lifecycle and command systems, while the ModEntities import indicates entity registration or setup is performed during initialization.
+During initialization the code coordinates registration calls for ModBlocks, ModEntities, MotherRegistry, and MotherSpawner, and it hooks into Fabric server lifecycle and command registration APIs (ServerWorldEvents and CommandRegistrationCallback). The presence of the CommandManager and ServerWorld types in the imports shows the initializer also integrates server command handling and world-level event handling as part of startup behavior. The LOGGER constant provides a consistent logging handle for messages emitted during these processes.
 
 ## Dependencies
 
@@ -61,6 +64,7 @@ The file declares two module-level constants: MOD_ID which names the mod, and LO
 
 | Module | Usage |
 | --- | --- |
+| `import com.chongnaojihua.block.ModBlocks;` | import com.chongnaojihua.block.ModBlocks; |
 | `import com.chongnaojihua.entity.ModEntities;` | import com.chongnaojihua.entity.ModEntities; |
 | `import net.fabricmc.api.ModInitializer;` | import net.fabricmc.api.ModInitializer; |
 | `import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;` | import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback; |
@@ -68,6 +72,8 @@ The file declares two module-level constants: MOD_ID which names the mod, and LO
 | `import net.minecraft.server.command.CommandManager;` | import net.minecraft.server.command.CommandManager; |
 | `import net.minecraft.server.world.ServerWorld;` | import net.minecraft.server.world.ServerWorld; |
 | `import net.minecraft.text.Text;` | import net.minecraft.text.Text; |
+| `import com.chongnaojihua.world.MotherRegistry;` | import com.chongnaojihua.world.MotherRegistry; |
+| `import com.chongnaojihua.world.MotherSpawner;` | import com.chongnaojihua.world.MotherSpawner; |
 | `import org.slf4j.Logger;` | import org.slf4j.Logger; |
 | `import org.slf4j.LoggerFactory;` | import org.slf4j.LoggerFactory; |
 
@@ -77,17 +83,18 @@ This file is part of the **chongnaojihua** directory. View the [directory index]
 
 ## Architecture Notes
 
-- Uses Fabric API hooks (CommandRegistrationCallback, ServerWorldEvents) to integrate with Minecraft server lifecycle and command registration.
-- Centralizes mod-level configuration with constants (MOD_ID, LOGGER) for consistent identification and logging.
-- Imports a dedicated ModEntities class, indicating separation of entity definitions into a distinct module.
+- Implements the Fabric ModInitializer entry point pattern (onInitialize).
+- Uses Fabric API lifecycle hooks for server world events and command registration.
+- Centralized initialization that delegates to specific registries (blocks, entities, world spawn/registry).
+- Consistent logging via an SLF4J Logger instance.
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Provide the mod identifier as the MOD_ID constant for use throughout the mod.
-- Provide a module-level SLF4J LOGGER configured with the mod id for logging during initialization and runtime.
-- Implement onInitialize to run startup tasks such as registering mod entities and wiring into Fabric server lifecycle events.
-- Register server-side command handlers and server world event listeners via the Fabric API during mod initialization.
+- Provide a mod identifier constant (MOD_ID) and a shared SLF4J logger (LOGGER) used by the mod.
+- Implement the onInitialize entry point invoked by the Fabric loader to perform mod startup tasks.
+- Invoke registration of blocks and entities through ModBlocks and ModEntities during initialization.
+- Register world-related components via MotherRegistry and MotherSpawner and hook into server world events and command registration callbacks.
 
 
 ---
@@ -118,9 +125,9 @@ def onInitialize():
 
 #### Description
 
-Called when the mod is initialized; performs startup registration and setup tasks required when the application or mod loader initializes this module.
+This function performs initialization for the ModMain class when the mod is started.
 
-It serves as the entry point for initialization logic tied to the lifecycle start of the mod.
+It contains the startup logic that prepares the mod's state and registers any components needed at launch.
 
 #### Complexity
 
