@@ -24,7 +24,7 @@ public final class TaskManager {
                         || task.getState() == TaskState.RUNNING)
                 .findFirst();
         if (existing.isPresent()) {
-            existing.get().updateIntent(intent, toPriority(intent.priority()));
+            existing.get().updateIntent(intent, toPriority(intent.priority()), currentTick);
             tasks.sort(Comparator.comparingInt(Task::getPriority).reversed());
             return existing;
         }

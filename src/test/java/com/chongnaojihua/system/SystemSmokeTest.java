@@ -43,8 +43,18 @@ public final class SystemSmokeTest {
 
         assertEquals(new BlockPos(999, 64, -999), activeTask.getTargetPos(), "active task target should refresh");
         assertEquals(80.0f, activeTask.getPriority(), "active task priority should refresh");
+        assertEquals(1.0f, manager.size(), "refreshed task should remain active");
+        manager.expireTasks(1598L);
+        assertEquals(1.0f, manager.size(), "task should remain active before refreshed timeout");
+        manager.expireTasks(1599L);
+        assertEquals(0.0f, manager.size(), "task should expire after refreshed timeout");
+
+        activeTask = manager.dispatch(
+                new Intent(IntentType.EXPLORE, BlockPos.ORIGIN, null, 0.8f, java.util.Map.of()),
+                1600L
+        ).orElseThrow();
         manager.complete(activeTask, true);
-        manager.expireTasks(1000L);
+        manager.expireTasks(1601L);
         assertEquals(0.0f, manager.size(), "completed task must be removed");
     }
 

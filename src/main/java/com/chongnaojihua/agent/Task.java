@@ -12,6 +12,7 @@ public final class Task {
     private BlockPos targetPos;
     private UUID targetEntityUuid;
     private final long createdAtTick;
+    private long lastUpdatedAtTick;
     private final long timeoutTicks;
     private TaskState state;
 
@@ -29,6 +30,7 @@ public final class Task {
         this.targetPos = targetPos;
         this.targetEntityUuid = targetEntityUuid;
         this.createdAtTick = createdAtTick;
+        this.lastUpdatedAtTick = createdAtTick;
         this.timeoutTicks = timeoutTicks;
         this.state = TaskState.QUEUED;
     }
@@ -85,17 +87,18 @@ public final class Task {
         state = TaskState.EXPIRED;
     }
 
-    public void updateIntent(Intent intent, int priority) {
+    public void updateIntent(Intent intent, int priority, long currentTick) {
         this.intent = intent;
         this.priority = priority;
         this.targetPos = intent.targetPos();
         this.targetEntityUuid = intent.targetEntity();
+        this.lastUpdatedAtTick = currentTick;
     }
 
     public boolean isExpired(long currentTick) {
         return state != TaskState.SUCCEEDED
                 && state != TaskState.FAILED
                 && state != TaskState.EXPIRED
-                && currentTick - createdAtTick >= timeoutTicks;
+                && currentTick - lastUpdatedAtTick >= timeoutTicks;
     }
 }
