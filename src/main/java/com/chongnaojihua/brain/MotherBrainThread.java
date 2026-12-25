@@ -2,48 +2,49 @@ package com.chongnaojihua.brain;
 
 import java.util.Map;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.UUID;
 
 import com.chongnaojihua.ModMain;
 import net.minecraft.util.math.Vec3d;
 
 public final class MotherBrainThread implements AutoCloseable {
-    private final ArrayBlockingQueue<SensoryFrame> inputQueue = new ArrayBlockingQueue<>(2);
-    private final AtomicReference<BrainSnapshot> snapshot =
-            new AtomicReference<>(BrainSnapshot.empty(0L));
-    private final Thread worker;
-    private volatile boolean running;
+    private static final ArrayBlockingQueue<SensoryJob> INPUT_QUEUE = new ArrayBlockingQueue<>(512);
+    private static final ConcurrentHashMap<UUID, AtomicReference<BrainSnapshot>> SNAPSHOTS =
+            new ConcurrentHashMap<>();
+    private static final Thread WORKER;
+    private final UUID ownerUuid;
 
-    public MotherBrainThread() {
-        running = true;
-        worker = new Thread(this::runWorker, "chongnaojihua-mother-brain");
-        worker.setDaemon(true);
-        worker.start();
+    static {
+        WORKER = new Thread(MotherBrainThread::runWorker, "chongnaojihua-mother-brain");
+        WORKER.setDaemon(true);
+        WORKER.start();
+    }
+
+    public MotherBrainThread(UUID ownerUuid) {
+        this.ownerUuid = ownerUuid;
+        SNAPSHOTS.put(ownerUuid, new AtomicReference<>(BrainSnapshot.empty(0L)));
     }
 
     public boolean offer(SensoryFrame frame) {
-        if (!running) {
-            return false;
-        }
-        if (!inputQueue.offer(frame)) {
-            inputQueue.poll();
-            return inputQueue.offer(frame);
-        }
-        return true;
+        return INPUT_QUEUE.offer(new SensoryJob(ownerUuid, frame));
     }
 
     public BrainSnapshot readSnapshot() {
-        return snapshot.get();
+        AtomicReference<BrainSnapshot> snapshot = SNAPSHOTS.get(ownerUuid);
+        return snapshot == null ? BrainSnapshot.empty(0L) : snapshot.get();
     }
 
-    private void runWorker() {
-        while (running) {
+    private static void runWorker() {
+        while (true) {
             try {
-                SensoryFrame frame = inputQueue.take();
-                if (!running) {
-                    break;
+                SensoryJob job = INPUT_QUEUE.take();
+                AtomicReference<BrainSnapshot> snapshot = SNAPSHOTS.get(job.ownerUuid());
+                if (snapshot == null) {
+                    continue;
                 }
-                snapshot.set(createSnapshot(frame));
+                snapshot.set(createSnapshot(job.frame()));
                 Thread.sleep(50L);
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
@@ -54,7 +55,7 @@ public final class MotherBrainThread implements AutoCloseable {
         }
     }
 
-    private BrainSnapshot createSnapshot(SensoryFrame frame) {
+    private static BrainSnapshot createSnapshot(SensoryFrame frame) {
         Intent intent;
         MotorCommand command;
 
@@ -122,7 +123,8 @@ public final class MotherBrainThread implements AutoCloseable {
 
     @Override
     public void close() {
-        running = false;
-        worker.interrupt();
+        SNAPSHOTS.remove(ownerUuid);
     }
+
+    private record SensoryJob(UUID ownerUuid, SensoryFrame frame) {}
 }
