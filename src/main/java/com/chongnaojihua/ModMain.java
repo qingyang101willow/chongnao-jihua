@@ -2,6 +2,7 @@ package com.chongnaojihua;
 
 import com.chongnaojihua.block.ModBlocks;
 import com.chongnaojihua.brain.MotherBrainThread;
+import com.chongnaojihua.brain.SensoryFrameEncoder;
 import com.chongnaojihua.entity.ModEntities;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -94,6 +95,12 @@ public final class ModMain implements ModInitializer {
                                                     + " 脑帧年龄=" + (brainAge < 0 ? "-" : brainAge + "t")
                                                     + " 脑线程=" + (MotherBrainThread.isWorkerRunning() ? "运行" : "停止")
                                                     + " 待处理帧=" + MotherBrainThread.pendingFrameCount()
+                                                    + " 采样耗时="
+                                                    + (SensoryFrameEncoder.getLastSampleNanos() / 1_000_000.0)
+                                                    + "ms (max "
+                                                    + (SensoryFrameEncoder.getMaxSampleNanos() / 1_000_000.0)
+                                                    + "ms)"
+                                                    + " 采样数=" + SensoryFrameEncoder.getSampleCount()
                                                     + " 指挥虫=" + masters
                                                     + "/4 狩猎虫=" + hunters
                                                     + " 工虫=" + carriers

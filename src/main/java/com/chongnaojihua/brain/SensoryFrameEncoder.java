@@ -8,12 +8,16 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
 public final class SensoryFrameEncoder {
     private static final int VISION_SIZE = 64;
     private static final int PROPRIOCEPTION_SIZE = 12;
     private static final int CHEMICAL_SIZE = 8;
     private static final int SPATIAL_SIZE = 6;
+    private static final AtomicLong LAST_SAMPLE_NANOS = new AtomicLong();
+    private static final AtomicLong MAX_SAMPLE_NANOS = new AtomicLong();
+    private static final AtomicLong SAMPLE_COUNT = new AtomicLong();
 
     private SensoryFrameEncoder() {
     }
@@ -24,6 +28,7 @@ public final class SensoryFrameEncoder {
             UUID entityUuid,
             BlockPos hivePos
     ) {
+        long sampleStartedNanos = System.nanoTime();
         long tick = world.getTime();
         float[] vision = new float[VISION_SIZE];
         float[] proprioception = new float[PROPRIOCEPTION_SIZE];
@@ -77,7 +82,7 @@ public final class SensoryFrameEncoder {
         spatial[4] = clampSigned((float) (hivePos.getX() - motherPos.getX()) / 32.0f);
         spatial[5] = clampSigned((float) (hivePos.getZ() - motherPos.getZ()) / 32.0f);
 
-        return new SensoryFrame(
+        SensoryFrame frame = new SensoryFrame(
                 tick,
                 entityUuid,
                 vision,
@@ -88,8 +93,25 @@ public final class SensoryFrameEncoder {
                 threat,
                 density,
                 motherPos,
-                motherPos
+                hivePos
         );
+        long elapsedNanos = System.nanoTime() - sampleStartedNanos;
+        LAST_SAMPLE_NANOS.set(elapsedNanos);
+        MAX_SAMPLE_NANOS.accumulateAndGet(elapsedNanos, Math::max);
+        SAMPLE_COUNT.incrementAndGet();
+        return frame;
+    }
+
+    public static long getLastSampleNanos() {
+        return LAST_SAMPLE_NANOS.get();
+    }
+
+    public static long getMaxSampleNanos() {
+        return MAX_SAMPLE_NANOS.get();
+    }
+
+    public static long getSampleCount() {
+        return SAMPLE_COUNT.get();
     }
 
     private static float clamp(float value) {
