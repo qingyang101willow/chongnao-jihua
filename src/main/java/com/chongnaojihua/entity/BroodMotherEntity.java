@@ -145,8 +145,12 @@ public class BroodMotherEntity extends AnimalEntity {
             return;
         }
         float strength = MathHelper.clamp(command.actionStrength(), 0.0f, 1.0f);
-        this.setYaw(this.getYaw() + command.yawDelta());
-        this.setPitch(MathHelper.clamp(this.getPitch() + command.pitchDelta(), -90.0f, 90.0f));
+        this.setYaw(this.getYaw() + MathHelper.clamp(command.yawDelta(), -180.0f, 180.0f));
+        this.setPitch(MathHelper.clamp(
+                this.getPitch() + MathHelper.clamp(command.pitchDelta(), -90.0f, 90.0f),
+                -90.0f,
+                90.0f
+        ));
         this.setSprinting(command.sprint());
         if (command.jump() && this.isOnGround()) {
             this.setVelocity(this.getVelocity().x, 0.42, this.getVelocity().z);
@@ -155,6 +159,9 @@ public class BroodMotherEntity extends AnimalEntity {
             case FLEE, MOVE, GATHER, INTERACT -> {
                 Vec3d requestedVelocity = command.velocity();
                 double requestedSpeed = requestedVelocity.horizontalLength();
+                if (!Double.isFinite(requestedSpeed)) {
+                    return;
+                }
                 if (requestedSpeed > 1.0E-5) {
                     double maxSpeed = this.getAttributeValue(EntityAttributes.GENERIC_MOVEMENT_SPEED);
                     if (command.sprint()) {
