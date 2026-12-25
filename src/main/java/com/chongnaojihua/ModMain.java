@@ -87,6 +87,9 @@ public final class ModMain implements ModInitializer {
                                     final long brainAge = loadedMother == null
                                             ? -1L
                                             : Math.max(0L, motherWorld.getTime() - loadedMother.getBrainSnapshot().tick());
+                                    final float motherDecay = loadedMother == null
+                                            ? 0.0f
+                                            : loadedMother.getSaturationSystem().getDecayPerTick();
                                     source.sendFeedback(() -> Text.literal(
                                             "虫族生态状态: 母虫=" + (registeredUuid == null ? 0 : 1)
                                                     + " UUID=" + (registeredUuid == null ? "-" : registeredUuid)
@@ -106,6 +109,10 @@ public final class ModMain implements ModInitializer {
                                                     + " 工虫=" + carriers
                                                     + " 虫卵=" + cocoons
                                                     + " 饱食度=" + String.format(java.util.Locale.ROOT, "%.1f", finalTotalSaturation)
+                                                    + " 衰减/t=" + String.format(
+                                                    java.util.Locale.ROOT,
+                                                    "%.3f",
+                                                    motherDecay)
                                                     + " 活跃任务=" + finalTotalTasks),
                                             false);
                                     return 1;
@@ -114,6 +121,6 @@ public final class ModMain implements ModInitializer {
         ServerWorldEvents.LOAD.register((server, world) ->
                 LOGGER.info("虫族生态世界已加载: {}", world.getRegistryKey().getValue()));
 
-        LOGGER.info("虫巢计划模组 1.1.0.5 已加载");
+        LOGGER.info("虫巢计划模组 1.1.0.7 已加载");
     }
 }

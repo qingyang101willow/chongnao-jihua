@@ -1,14 +1,12 @@
 package com.chongnaojihua.entity;
 
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.entity.ai.goal.RevengeGoal;
 import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.mob.Monster;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.item.ItemStack;
@@ -33,8 +31,7 @@ public class HunterBeeEntity extends AnimalEntity {
     protected void initGoals() {
         this.goalSelector.add(1, new MeleeAttackGoal(this, 1.25, true));
         this.goalSelector.add(2, new WanderAroundFarGoal(this, 1.0));
-        this.targetSelector.add(1, new ActiveTargetGoal<>(this, LivingEntity.class, 10, true, false,
-                target -> target instanceof Monster));
+        this.targetSelector.add(1, new RevengeGoal(this));
     }
 
     @Nullable

@@ -6,6 +6,9 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
@@ -50,6 +53,17 @@ public class CocoonEntity extends AnimalEntity {
     @Override
     public void tick() {
         super.tick();
+        if (this.getWorld().isClient && this.getWorld().getTime() % 20L == 0L) {
+            this.getWorld().addParticle(
+                    ParticleTypes.WAX_ON,
+                    this.getX(),
+                    this.getY() + this.getHeight() * 0.6,
+                    this.getZ(),
+                    0.0,
+                    0.01,
+                    0.0
+            );
+        }
         if (!this.getWorld().isClient) {
             boolean nearHive = false;
             for (int dx = -1; dx <= 1 && !nearHive; dx++) {
@@ -90,9 +104,33 @@ public class CocoonEntity extends AnimalEntity {
 
         if (hatchling != null) {
             hatchling.refreshPositionAndAngles(this.getX(), this.getY(), this.getZ(), this.getYaw(), 0.0f);
-            world.spawnEntity(hatchling);
+            if (world.spawnEntity(hatchling)) {
+                world.spawnParticles(
+                        ParticleTypes.POOF,
+                        this.getX(),
+                        this.getY() + 0.5,
+                        this.getZ(),
+                        8,
+                        0.35,
+                        0.3,
+                        0.35,
+                        0.02
+                );
+                world.playSound(
+                        null,
+                        this.getBlockPos(),
+                        SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME,
+                        SoundCategory.BLOCKS,
+                        0.8f,
+                        1.1f
+                );
+                this.discard();
+            } else {
+                hatchTicks = 20;
+            }
+        } else {
+            hatchTicks = 20;
         }
-        this.discard();
     }
 
     @Override

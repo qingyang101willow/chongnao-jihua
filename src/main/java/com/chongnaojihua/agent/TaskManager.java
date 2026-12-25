@@ -17,6 +17,17 @@ public final class TaskManager {
     }
 
     public Optional<Task> dispatch(Intent intent, long currentTick) {
+        Optional<Task> existing = tasks.stream()
+                .filter(task -> task.getIntent().type() == intent.type())
+                .filter(task -> task.getState() == TaskState.QUEUED
+                        || task.getState() == TaskState.ASSIGNED
+                        || task.getState() == TaskState.RUNNING)
+                .findFirst();
+        if (existing.isPresent()) {
+            existing.get().updateIntent(intent, toPriority(intent.priority()), currentTick);
+            tasks.sort(Comparator.comparingInt(Task::getPriority).reversed());
+            return existing;
+        }
         for (SubAgent agent : agents) {
             if (agent.canHandle(intent)) {
                 Optional<Task> task = agent.createTask(intent, currentTick);
@@ -28,6 +39,10 @@ public final class TaskManager {
             }
         }
         return Optional.empty();
+    }
+
+    private int toPriority(float priority) {
+        return (int) Math.max(0.0f, Math.min(100.0f, priority * 100.0f));
     }
 
     public void expireTasks(long currentTick) {

@@ -1,5 +1,11 @@
 package com.chongnaojihua.system;
 
+import com.chongnaojihua.agent.Task;
+import com.chongnaojihua.agent.TaskManager;
+import com.chongnaojihua.brain.Intent;
+import com.chongnaojihua.brain.IntentType;
+import net.minecraft.util.math.BlockPos;
+
 public final class SystemSmokeTest {
     private SystemSmokeTest() {
     }
@@ -9,7 +15,47 @@ public final class SystemSmokeTest {
         testSaturationConsumption();
         testRelationAndCustomFactors();
         testRelationModeEffects();
+        testTaskDispatchDeduplication();
         System.out.println("System smoke tests passed");
+    }
+
+    private static void testTaskDispatchDeduplication() {
+        TaskManager manager = new TaskManager();
+        Task activeTask = manager.dispatch(
+                new Intent(IntentType.EXPLORE, BlockPos.ORIGIN, null, 0.25f, java.util.Map.of()),
+                1L
+        ).orElseThrow();
+
+        for (int tick = 2; tick < 1000; tick++) {
+            activeTask = manager.dispatch(
+                    new Intent(
+                            IntentType.EXPLORE,
+                            new BlockPos(tick, 64, -tick),
+                            null,
+                            0.8f,
+                            java.util.Map.of()
+                    ),
+                    tick
+            ).orElseThrow();
+            manager.expireTasks(tick);
+            assertEquals(1.0f, manager.size(), "repeated intent must reuse active task");
+        }
+
+        assertEquals(new BlockPos(999, 64, -999), activeTask.getTargetPos(), "active task target should refresh");
+        assertEquals(80.0f, activeTask.getPriority(), "active task priority should refresh");
+        assertEquals(1.0f, manager.size(), "refreshed task should remain active");
+        manager.expireTasks(1598L);
+        assertEquals(1.0f, manager.size(), "task should remain active before refreshed timeout");
+        manager.expireTasks(1599L);
+        assertEquals(0.0f, manager.size(), "task should expire after refreshed timeout");
+
+        activeTask = manager.dispatch(
+                new Intent(IntentType.EXPLORE, BlockPos.ORIGIN, null, 0.8f, java.util.Map.of()),
+                1600L
+        ).orElseThrow();
+        manager.complete(activeTask, true);
+        manager.expireTasks(1601L);
+        assertEquals(0.0f, manager.size(), "completed task must be removed");
     }
 
     private static void testRelationModeEffects() {
