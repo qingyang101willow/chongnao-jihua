@@ -4,10 +4,10 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/src/main/java/com/chongnaojihua/system",
-  "directory_hash": "2fc5b21a82ef09ee97ad8a93d7784aaab9d1839a52818e37b81f3743e4c0fb9d",
+  "directory_hash": "58d891214d8c49dfa9ba60d6cc6a2e2d1965d7c89c3102fb064078454eb4c18c",
   "file_count": 1,
   "file_hashes": {
-    "SaturationSystem.java": "f7924066eb0ed5ef"
+    "SaturationSystem.java": "eb7c1669540e6cc1"
   }
 }
 ```
@@ -20,7 +20,7 @@
 
 # 📁 system
 
-> **Purpose:** Houses the system-level Java code that implements saturation management utilities and related domain types used by higher-level application modules.
+> **Purpose:** Contains code implementing saturation management behavior and related enums/constants used by the system's saturation logic.
 > 
 
 ![Organization: Feature Based](https://img.shields.io/badge/Organization-Feature_Based-blue)
@@ -37,14 +37,14 @@
 
 ## Overview
 
-This directory contains code focused on saturation management for the larger application. At the root level it includes SaturationSystem.java, which implements a saturation management system centered on a set of module-level functions and constants. That file is the primary implementation artifact described for this directory and exposes the core behaviors and configuration values for saturation handling.
+This directory hosts the saturation management implementation and closely related type definitions used by the larger application. At the root level there is a primary Java source, SaturationSystem.java, which implements a saturation management system centered around a set of module-level functions and constants. That file provides the runtime logic and constants that drive saturation behavior.
 
-In addition to the documented root file, there are closely related source files present in this directory (EggCost.java, EggType.java, RelationMode.java) that are not described in detail here but are known to exist alongside SaturationSystem.java. Collectively, these artifacts represent a cohesive set of domain types and system-level utilities that work together: SaturationSystem.java provides the functional entry point and constants for saturation behavior while the adjacent files define domain concepts referenced by or used with the saturation system. This directory therefore plays the role of providing implementation and domain primitives that other packages in the codebase can import and use for managing saturation-related logic.
+Additionally, the directory also contains (but is not documented here in detail) supporting type-definition files named EggCost.java, EggType.java, and RelationMode.java. Those files are present in the same directory and are likely to provide enum-like or constant definitions referenced by the saturation implementation. Together, these components form the local saturation feature: the SaturationSystem.java file implements the core behavior while the other files supply typed values and configuration enumerations used by that implementation. This directory therefore groups the behavior (implementation) and its tightly-coupled domain types in one package so other parts of the application can import and use saturation-related functionality and constants.
 
 
 ### File Organization
 
-Files are organized by domain concern: this package groups saturation-management logic and closely related domain types in the same package so that module-level functions, constants, and domain definitions are colocated for easier maintenance and reuse.
+Files are organized around a single feature area (saturation management). The primary implementation (SaturationSystem.java) lives at the package root along with closely related type/constant files (EggCost.java, EggType.java, RelationMode.java), keeping implementation and domain types co-located for easier navigation.
 
 ## 📂 All Files
 
@@ -58,12 +58,14 @@ Files are organized by domain concern: this package groups saturation-management
 
 | Dependency | Usage |
 | --- | --- |
-| [com.chongnaojihua.system.*](../com/chongnaojihua/system/*.md) | This package provides internal domain types and the saturation management implementation; other packages import these classes to perform saturation-related operations. |
+| [EggCost.java](../EggCost/java.md) | Provides cost constants/types referenced by SaturationSystem's calculations |
+| [EggType.java](../EggType/java.md) | Defines types or enums that categorize items handled by the saturation logic |
+| [RelationMode.java](../RelationMode/java.md) | Supplies relation/mode constants used to alter saturation behavior |
 
 ## Architecture Notes
 
-- SaturationSystem.java is implemented as a module-level collection of functions and constants, indicating a procedural-style API within the package rather than a single large object or service class.
-- Domain types (EggCost, EggType, RelationMode) are colocated in the same package to keep related concepts and behaviors together for easier maintenance.
+- The directory groups feature implementation and its domain types together, favoring feature-based organization to simplify maintenance of saturation-related code.
+- SaturationSystem.java is the single implementation entry point for saturation logic and depends on small, focused type/constant files for configuration, reducing coupling between logic and enumerations.
 
 ---
 
