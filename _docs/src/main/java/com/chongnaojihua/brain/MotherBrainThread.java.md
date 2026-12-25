@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java", "source_sha": "8a37b399419f063f73935d1fbfd54bfc165b69ff", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T00:50:40Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java", "source_sha": "74ca8e5a69f00c9d57bfda6336ee016e10abb7e1", "extraction_quality": "regex_fallback", "model": "gpt-5-mini", "generated_at": "2026-12-25T01:06:10Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,12 +6,12 @@
 {
   "doc_type": "file_overview",
   "file_path": "src/main/java/com/chongnaojihua/brain/MotherBrainThread.java",
-  "source_hash": "5d12836366ef4939152f9569a166ab6aba9daff5b5f605f03f80e454b40b1a14",
-  "last_updated": "2026-12-25T00:50:20.684714+00:00",
-  "git_sha": "8a37b399419f063f73935d1fbfd54bfc165b69ff",
-  "tokens_used": 3497,
-  "complexity_score": 1,
-  "estimated_review_time_minutes": 7,
+  "source_hash": "7d0ab9f778ffb873763b9743cccea106d18f410928547bf0c277eb2e79617846",
+  "last_updated": "2026-12-25T01:05:47.765927+00:00",
+  "git_sha": "74ca8e5a69f00c9d57bfda6336ee016e10abb7e1",
+  "tokens_used": 4502,
+  "complexity_score": 2,
+  "estimated_review_time_minutes": 9,
   "external_dependencies": [
     "import java.util.Map;",
     "import java.util.concurrent.LinkedBlockingQueue;",
@@ -34,7 +34,7 @@
 
 > **File:** `src/main/java/com/chongnaojihua/brain/MotherBrainThread.java`
 
-![Complexity: Low](https://img.shields.io/badge/Complexity-Low-green) ![Review Time: 7min](https://img.shields.io/badge/Review_Time-7min-blue)
+![Complexity: Low](https://img.shields.io/badge/Complexity-Low-green) ![Review Time: 9min](https://img.shields.io/badge/Review_Time-9min-blue)
 
 ## 📑 Table of Contents
 
@@ -49,7 +49,7 @@
 
 ## Overview
 
-This source file implements a dedicated worker thread responsible for collecting, storing, and serving position snapshots and related events for the "Mother Brain" system. It exposes a constructor and functions to offer new items into a processing queue, run the worker loop that consumes that queue, create snapshots of the current internal state, and provide read access to those snapshots. The implementation uses concurrent data structures to coordinate access to queued work and to maintain a mapping keyed by UUID, with Vec3d used for spatial data and an AtomicReference used to hold the most recent snapshot.
+This file defines a thread-oriented component responsible for coordinating work items and state snapshots for the "mother brain" subsystem. It exposes an offer-based queueing API to submit work, facilities to create and read snapshots of the current state, and runtime controls to run and close a worker loop. Concurrency primitives such as LinkedBlockingQueue, ConcurrentHashMap, and AtomicReference are used to manage pending frames, worker state, and shared snapshots, and utility functions include a directionFromYaw conversion likely used to translate yaw angles into Vec3d direction vectors. The module also references ModMain and UUID, indicating integration points with a larger application for identification and main application context.
 
 ## Dependencies
 
@@ -71,19 +71,19 @@ This file is part of the **brain** directory. View the [directory index](./READM
 
 ## Architecture Notes
 
-- Uses concurrent collections (LinkedBlockingQueue, ConcurrentHashMap) for thread-safe queuing and storage
-- Uses an AtomicReference to hold and publish the latest snapshot atomically
-- Worker thread pattern: runWorker consumes a queue and updates state in the background
-- UUID-to-Vec3d mapping for tracking spatial data keyed by unique identifiers
+- Uses concurrent collections (LinkedBlockingQueue, ConcurrentHashMap) for thread-safe queuing and shared state.
+- Employs AtomicReference to hold and update shared snapshot or worker state atomically.
+- Provides a producer-consumer / worker thread model with explicit start/run and close lifecycle functions.
+- Includes a deterministic utility function to convert angular orientation (yaw) into a 3D direction vector (Vec3d).
 - Documentation generated from regex-based extraction for Java; class/function detection is best-effort.
 
 ## Maintenance Notes
 
-- Accept new work items via offer and enqueue them for background processing.
-- Run a background worker loop (runWorker) that consumes the queue and updates internal state.
-- Create a point-in-time representation of internal state with createSnapshot and expose it via readSnapshot.
-- Maintain a concurrent mapping from UUID to Vec3d and coordinate access using LinkedBlockingQueue, ConcurrentHashMap, and AtomicReference.
-- Provide a close operation to shut down the worker and clean up resources.
+- Accept and enqueue work items via offer for processing by a background worker.
+- Track and report worker status with isWorkerRunning and pendingFrameCount.
+- Run the background processing loop through runWorker and gracefully stop processing via two close variants.
+- Capture and expose state with createSnapshot and readSnapshot to support snapshot-based reads of current data.
+- Provide a small utility, directionFromYaw, to compute a Vec3d direction from a yaw angle.
 
 
 ---
@@ -103,9 +103,12 @@ def MotherBrainThread(UUID ownerUuid):
 
 #### Description
 
-Constructs and initializes a MotherBrainThread instance that is associated with the provided owner UUID.
+Constructs and initializes a MotherBrainThread instance that is associated with a specific owner identified by the provided UUID.
 
-This constructor ties the new thread's internal state and behavior to the specified owner so it can operate on behalf of that entity.
+It sets up the new thread object so it can operate on or represent the owner entity within the system.
+
+
+ownerUuid is the UUID of the owner entity that this MotherBrainThread will be associated with; it identifies which entity owns or is linked to the created thread.
 
 #### Parameters
 
@@ -133,20 +136,66 @@ def offer(SensoryFrame frame):
 
 #### Description
 
-Accepts a SensoryFrame for the MotherBrainThread to process or enqueue.
+Accepts a SensoryFrame and hands it to the MotherBrainThread for processing or queuing.
 
-It hands off incoming sensory data (a frame) to the thread's internal handling logic.
-
-
-frame is the SensoryFrame instance representing a chunk of sensory input to be offered to the MotherBrainThread for processing or queuing.
-
-The extracted signature does not specify a return type, so the return behavior is not indicated in the provided information.
+In other words, this method provides new sensory input to the thread so it can incorporate or act on that frame.
 
 #### Parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `SensoryFrame frame` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
+
+
+
+### isWorkerRunning
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def isWorkerRunning():
+```
+
+#### Description
+
+Checks whether the worker thread managed by MotherBrainThread is currently active and running.
+
+It determines the running state of that worker and reports it.
+
+
+Returns a boolean indicating whether the worker thread is currently running (true) or not (false).
+
+#### Complexity
+
+Not analyzed
+
+---
+
+
+
+### pendingFrameCount
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def pendingFrameCount():
+```
+
+#### Description
+
+Returns the number of frames that are currently pending processing by the MotherBrainThread, i.e., how many frames are queued or awaiting handling.
+
+An integer representing the count of pending frames.
 
 #### Complexity
 
@@ -168,9 +217,9 @@ def readSnapshot():
 
 #### Description
 
-Reads a snapshot for the MotherBrainThread, loading persisted state or a saved point-in-time representation so the thread can restore or update its internal state.
+Reads and loads a stored snapshot relevant to the MotherBrainThread, restoring in-memory state from persisted snapshot data so the thread can continue processing from that saved point.
 
-The method name implies it accesses stored snapshot data and integrates it into the running thread's context.
+It encapsulates the logic for retrieving and interpreting the snapshot contents used by the MotherBrainThread.
 
 #### Complexity
 
@@ -192,9 +241,9 @@ def runWorker():
 
 #### Description
 
-Executes the worker logic for the MotherBrainThread, performing the thread's main task loop and managing worker lifecycle and task processing.
+Starts and runs the worker logic for the MotherBrainThread—likely executing the thread's main loop or task processing routine.
 
-It encapsulates the runtime behavior of a worker thread within the MotherBrainThread class.
+It coordinates worker activity and keeps the thread performing its designated work while the thread is active.
 
 #### Complexity
 
@@ -216,18 +265,48 @@ def createSnapshot(SensoryFrame frame):
 
 #### Description
 
-Create an internal snapshot representation from the provided sensory input frame so the MotherBrainThread can capture the current perceived state.
+Create a snapshot representation of the provided sensory input frame.
 
-The method translates the incoming SensoryFrame into a stored snapshot that the thread can use for processing, decision-making, or logging.
-
-
-Returns a snapshot object (an internal representation of the sensory state) that encapsulates the information extracted from the given SensoryFrame for later use by the thread.
+The method captures or converts the given SensoryFrame into an internal snapshot form for later processing, storage, or analysis within the MotherBrainThread.
 
 #### Parameters
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `SensoryFrame frame` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
+
+
+
+### directionFromYaw
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def directionFromYaw(float yawDegrees):
+```
+
+#### Description
+
+Compute a movement or orientation direction based on a yaw angle given in degrees.
+
+The function maps the provided yawDegrees value to a directional result used by the calling code.
+
+
+Returns a value representing the direction corresponding to the given yaw angle (for example a cardinal or relative direction indicator).
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `float yawDegrees` | `Unknown` | ✅ | — |
 
 #### Complexity
 
@@ -249,9 +328,46 @@ def close():
 
 #### Description
 
-Close performs shutdown/cleanup for the MotherBrainThread.
+Closes and cleans up the MotherBrainThread, releasing any resources held by the thread and performing any necessary shutdown operations so the thread can terminate cleanly.
 
-It releases any held resources and stops or signals termination of the thread's ongoing activity.
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `boolean preserveSnapshot` | `Unknown` | ✅ | — |
+
+#### Complexity
+
+Not analyzed
+
+---
+
+
+
+### close
+
+![Type: Sync](https://img.shields.io/badge/Type-Sync-green)
+
+#### Signature
+
+```java
+def close(boolean preserveSnapshot):
+```
+
+#### Description
+
+Shuts down and cleans up the MotherBrainThread, releasing resources and stopping any background activity.
+
+If requested, it optionally preserves or writes out a snapshot of the thread's state before completing the shutdown.
+
+
+preserveSnapshot: when true, the method will keep or persist the thread's current state (a snapshot) as part of the shutdown; when false, it will shut down without saving that snapshot.
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `boolean preserveSnapshot` | `Unknown` | ✅ | — |
 
 #### Complexity
 
