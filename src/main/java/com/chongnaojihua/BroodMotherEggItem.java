@@ -32,8 +32,13 @@ public class BroodMotherEggItem extends Item {
         BroodMotherEntity mother = new BroodMotherEntity(ModEntities.BROOD_MOTHER, serverWorld);
         mother.refreshPositionAndAngles(
                 player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0f);
-        if (!registry.tryClaim(mother.getUuid(), serverWorld)
-                || !serverWorld.spawnEntity(mother)) {
+        if (!registry.tryClaim(mother.getUuid(), serverWorld)) {
+            registry.release(mother.getUuid());
+            player.sendMessage(net.minecraft.text.Text.literal("母虫卵使用失败，母虫未进入世界。"), true);
+            return TypedActionResult.fail(stack);
+        }
+        registry.updateLocation(mother.getUuid(), serverWorld, mother.getBlockPos());
+        if (!serverWorld.spawnEntity(mother)) {
             registry.release(mother.getUuid());
             player.sendMessage(net.minecraft.text.Text.literal("母虫卵使用失败，母虫未进入世界。"), true);
             return TypedActionResult.fail(stack);

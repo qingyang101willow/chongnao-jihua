@@ -6,7 +6,6 @@ import com.chongnaojihua.brain.SensoryFrameEncoder;
 import com.chongnaojihua.agent.TaskManager;
 import com.chongnaojihua.system.EggType;
 import com.chongnaojihua.system.RelationMode;
-import com.chongnaojihua.system.SaturationSystem;
 import com.chongnaojihua.world.MotherRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
@@ -35,12 +34,12 @@ import net.minecraft.particle.ParticleTypes;
 import com.chongnaojihua.block.ModBlocks;
 import com.chongnaojihua.brain.ActionType;
 import com.chongnaojihua.brain.MotorCommand;
+import com.chongnaojihua.brain.Intent;
 import net.minecraft.entity.mob.HostileEntity;
 
-public class BroodMotherEntity extends AnimalEntity {
+public class BroodMotherEntity extends InsectEntity {
     private int eggCooldown = 400;
     private final MotherBrainThread motherBrain;
-    private final SaturationSystem saturationSystem = new SaturationSystem();
     private final TaskManager taskManager = new TaskManager();
     private int sensoryFrameCooldown;
     private long dispatchedBrainTick = -1L;
@@ -49,7 +48,7 @@ public class BroodMotherEntity extends AnimalEntity {
     private String cachedHiveDimension;
 
     public BroodMotherEntity(EntityType<? extends AnimalEntity> type, World world) {
-        super(type, world);
+        super(type, world, 0.02f);
         motherBrain = world.isClient ? null : new MotherBrainThread(this.getUuid());
         this.setCustomName(net.minecraft.text.Text.literal("母虫"));
         this.setCustomNameVisible(true);
@@ -64,6 +63,7 @@ public class BroodMotherEntity extends AnimalEntity {
 
     @Override
     protected void initGoals() {
+        this.goalSelector.add(0, new EatDroppedFoodGoal(this));
         this.goalSelector.add(1, new WanderAroundFarGoal(this, 0.6));
         this.goalSelector.add(2, new LookAtEntityGoal(this, PlayerEntity.class, 8.0f));
     }
@@ -72,7 +72,6 @@ public class BroodMotherEntity extends AnimalEntity {
     public void tick() {
         super.tick();
         if (!this.getWorld().isClient) {
-            saturationSystem.tick();
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
             MotherRegistry registry = MotherRegistry.get(serverWorld.getServer());
             if (registry.isEmpty()) {
@@ -83,9 +82,8 @@ public class BroodMotherEntity extends AnimalEntity {
             } else if (!registry.isRegistered(this.getUuid())) {
                 this.discard();
                 return;
-            } else {
-                registry.updateDimension(this.getUuid(), serverWorld);
             }
+            registry.updateLocation(this.getUuid(), serverWorld, this.getBlockPos());
         }
         if (!this.getWorld().isClient && --sensoryFrameCooldown <= 0) {
             sensoryFrameCooldown = 1;
@@ -96,7 +94,8 @@ public class BroodMotherEntity extends AnimalEntity {
                         serverWorld,
                         this,
                         this.getUuid(),
-                        cachedHivePos == null ? this.getBlockPos() : cachedHivePos
+                        cachedHivePos == null ? this.getBlockPos() : cachedHivePos,
+                        saturationSystem.getSaturation() / saturationSystem.getCapacity()
                 ));
             }
         }
@@ -108,31 +107,51 @@ public class BroodMotherEntity extends AnimalEntity {
                 dispatchedBrainTick = snapshot.tick();
                 taskManager.dispatch(snapshot.intent(), this.getWorld().getTime());
                 executeMotorCommand(snapshot.motorCommand(), snapshot.confidence());
+                if (eggCooldown <= 0 && snapshot.intent().type() == com.chongnaojihua.brain.IntentType.REPRODUCE) {
+                    tryLayEgg(snapshot.intent());
+                }
             }
             taskManager.expireTasks(this.getWorld().getTime());
         }
-        if (!this.getWorld().isClient && --eggCooldown <= 0) {
-            EggType eggType = chooseEggType();
-            if (saturationSystem.consumeEgg(eggType)) {
-                CocoonEntity cocoon = ModEntities.COCOON.create((ServerWorld) this.getWorld());
-                if (cocoon != null) {
-                    cocoon.refreshPositionAndAngles(this.getX() + (this.getRandom().nextDouble() - 0.5) * 3,
-                            this.getY(), this.getZ() + (this.getRandom().nextDouble() - 0.5) * 3,
-                            this.getRandom().nextFloat() * 360.0f, 0.0f);
-                    cocoon.setCocoonType(toCocoonType(eggType));
-                    if (this.getWorld().spawnEntity(cocoon)) {
-                        eggCooldown = 600 + this.getRandom().nextInt(400);
-                    } else {
-                        saturationSystem.refundEgg(eggType);
-                        eggCooldown = 100;
-                    }
-                } else {
-                    saturationSystem.refundEgg(eggType);
-                    eggCooldown = 100;
-                }
-            } else {
-                eggCooldown = 100;
-            }
+        if (!this.getWorld().isClient && eggCooldown > 0) {
+            eggCooldown--;
+        }
+    }
+
+    private void tryLayEgg(Intent intent) {
+        Double eggValue = intent.params().get("egg");
+        if (eggValue == null || !Double.isFinite(eggValue)
+                || eggValue != Math.rint(eggValue)
+                || eggValue < 0 || eggValue >= EggType.values().length) {
+            eggCooldown = 100;
+            return;
+        }
+        EggType eggType = EggType.values()[eggValue.intValue()];
+        if (eggType == EggType.MOTHER || !saturationSystem.consumeEgg(eggType)) {
+            eggCooldown = 100;
+            return;
+        }
+
+        ServerWorld world = (ServerWorld) this.getWorld();
+        CocoonEntity cocoon = ModEntities.COCOON.create(world);
+        if (cocoon == null) {
+            saturationSystem.refundEgg(eggType);
+            eggCooldown = 100;
+            return;
+        }
+        cocoon.refreshPositionAndAngles(
+                this.getX() + 0.5,
+                this.getY(),
+                this.getZ() + 0.5,
+                this.getYaw(),
+                0.0f
+        );
+        cocoon.setCocoonType(toCocoonType(eggType));
+        if (world.spawnEntity(cocoon)) {
+            eggCooldown = 800;
+        } else {
+            saturationSystem.refundEgg(eggType);
+            eggCooldown = 100;
         }
     }
 
@@ -322,17 +341,6 @@ public class BroodMotherEntity extends AnimalEntity {
         return ActionResult.CONSUME;
     }
 
-    private EggType chooseEggType() {
-        float roll = this.getWorld().getRandom().nextFloat();
-        if (roll < 0.10f) {
-            return EggType.COMMAND;
-        }
-        if (roll < 0.45f) {
-            return EggType.HUNTER;
-        }
-        return EggType.WORKER;
-    }
-
     private CocoonEntity.CocoonType toCocoonType(EggType eggType) {
         return switch (eggType) {
             case COMMAND -> CocoonEntity.CocoonType.MASTER;
@@ -343,11 +351,7 @@ public class BroodMotherEntity extends AnimalEntity {
     }
 
     public void feedMother(float nutrition) {
-        saturationSystem.feed(nutrition);
-    }
-
-    public SaturationSystem getSaturationSystem() {
-        return saturationSystem;
+        feed(nutrition);
     }
 
     public TaskManager getTaskManager() {

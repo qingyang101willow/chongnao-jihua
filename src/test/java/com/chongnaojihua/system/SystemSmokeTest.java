@@ -2,6 +2,8 @@ package com.chongnaojihua.system;
 
 import com.chongnaojihua.agent.Task;
 import com.chongnaojihua.agent.TaskManager;
+import com.chongnaojihua.brain.ReproductionPolicy;
+import com.chongnaojihua.brain.SensoryFrame;
 import com.chongnaojihua.brain.Intent;
 import com.chongnaojihua.brain.IntentType;
 import net.minecraft.util.math.BlockPos;
@@ -13,9 +15,11 @@ public final class SystemSmokeTest {
     public static void main(String[] args) {
         testEggCosts();
         testSaturationConsumption();
+        testSaturationFeedingBoundaries();
         testRelationAndCustomFactors();
         testRelationModeEffects();
         testTaskDispatchDeduplication();
+        testReproductionPolicy();
         System.out.println("System smoke tests passed");
     }
 
@@ -58,6 +62,36 @@ public final class SystemSmokeTest {
         assertEquals(0.0f, manager.size(), "completed task must be removed");
     }
 
+    private static void testReproductionPolicy() {
+        SensoryFrame initialColony = new SensoryFrame(
+                1L, null, new float[64], new float[12], new float[8], new float[6],
+                0, 0.0f, 0.0f, 0.95f, 0, 0, 0, 0, true, BlockPos.ORIGIN, BlockPos.ORIGIN
+        );
+        assertEquals(EggType.WORKER, ReproductionPolicy.decide(initialColony).orElseThrow(),
+                "new colony should deterministically prioritize workers");
+
+        SensoryFrame threatened = new SensoryFrame(
+                1L, null, new float[64], new float[12], new float[8], new float[6],
+                0, 0.5f, 0.0f, 1.0f, 0, 0, 0, 8, true, BlockPos.ORIGIN, BlockPos.ORIGIN
+        );
+        assertTrue(ReproductionPolicy.decide(threatened).isEmpty(),
+                "mother should defer reproduction under threat");
+
+        SensoryFrame wellStockedColony = new SensoryFrame(
+                1L, null, new float[64], new float[12], new float[8], new float[6],
+                0, 0.0f, 0.0f, 0.8f, 8, 0, 0, 8, true, BlockPos.ORIGIN, BlockPos.ORIGIN
+        );
+        assertEquals(EggType.COMMAND, ReproductionPolicy.decide(wellStockedColony).orElseThrow(),
+                "colony composition should deterministically select a command egg");
+
+        SensoryFrame noHiveSpace = new SensoryFrame(
+                1L, null, new float[64], new float[12], new float[8], new float[6],
+                0, 0.0f, 0.0f, 1.0f, 0, 0, 0, 8, false, BlockPos.ORIGIN, BlockPos.ORIGIN
+        );
+        assertTrue(ReproductionPolicy.decide(noHiveSpace).isEmpty(),
+                "mother should defer reproduction without room");
+    }
+
     private static void testRelationModeEffects() {
         SaturationSystem symbiotic = new SaturationSystem();
         symbiotic.feed(10.0f);
@@ -94,6 +128,18 @@ public final class SystemSmokeTest {
         saturation.setSaturation(25.0f);
         assertTrue(saturation.consumeEgg(EggType.HUNTER), "hunter egg should be affordable at 25 saturation");
         assertEquals(10.0f, saturation.getSaturation(), "hunter egg should consume 15 saturation");
+    }
+
+    private static void testSaturationFeedingBoundaries() {
+        SaturationSystem saturation = new SaturationSystem();
+        assertEquals(0.0f, saturation.feed(4.0f), "full insect should not gain saturation");
+        assertEquals(100.0f, saturation.getSaturation(), "feeding at capacity should not exceed capacity");
+
+        saturation.setSaturation(98.0f);
+        assertEquals(2.0f, saturation.feed(8.0f), "feeding should report only actual saturation gained");
+        assertEquals(100.0f, saturation.getSaturation(), "feeding should clamp at capacity");
+        assertEquals(0.0f, saturation.feed(Float.NaN), "invalid nutrition should not alter saturation");
+        assertEquals(100.0f, saturation.getSaturation(), "invalid nutrition should preserve saturation");
     }
 
     private static void testRelationAndCustomFactors() {

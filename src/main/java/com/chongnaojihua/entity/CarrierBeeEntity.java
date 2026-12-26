@@ -13,11 +13,11 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class CarrierBeeEntity extends AnimalEntity {
+public class CarrierBeeEntity extends InsectEntity {
     private int buildCooldown = 100;
 
     public CarrierBeeEntity(EntityType<? extends AnimalEntity> type, World world) {
-        super(type, world);
+        super(type, world, 0.004f);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -28,6 +28,7 @@ public class CarrierBeeEntity extends AnimalEntity {
 
     @Override
     protected void initGoals() {
+        this.goalSelector.add(0, new EatDroppedFoodGoal(this));
         this.goalSelector.add(1, new WanderAroundFarGoal(this, 0.9));
     }
 
