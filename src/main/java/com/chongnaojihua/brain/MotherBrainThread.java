@@ -7,6 +7,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.UUID;
 
 import com.chongnaojihua.ModMain;
+import com.chongnaojihua.system.EggType;
 import net.minecraft.util.math.Vec3d;
 
 public final class MotherBrainThread implements AutoCloseable {
@@ -96,6 +97,7 @@ public final class MotherBrainThread implements AutoCloseable {
     private static BrainSnapshot createSnapshot(SensoryFrame frame) {
         Intent intent;
         MotorCommand command;
+        java.util.Optional<EggType> reproductionDecision = ReproductionPolicy.decide(frame);
 
         if (frame.threatLevel() >= 0.5f) {
             float yaw = frame.proprioception()[3] * 360.0f + 180.0f;
@@ -115,6 +117,21 @@ public final class MotherBrainThread implements AutoCloseable {
                     ActionType.FLEE,
                     frame.threatLevel()
             );
+        } else if (reproductionDecision.isPresent()) {
+            EggType eggType = reproductionDecision.orElseThrow();
+            intent = new Intent(
+                    IntentType.REPRODUCE,
+                    frame.motherPos(),
+                    null,
+                    frame.saturationRatio(),
+                    Map.of(
+                            "egg", (double) eggType.ordinal(),
+                            "colonySize", (double) (
+                                    frame.workerCount() + frame.hunterCount() + frame.masterCount()
+                            )
+                    )
+            );
+            command = MotorCommand.idle();
         } else if (frame.resourceDensity() >= 0.25f) {
             float[] spatial = frame.spatial();
             Vec3d resourceDirection = new Vec3d(spatial[2], 0.0, spatial[3]);

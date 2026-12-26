@@ -13,9 +13,9 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class CommonWormEntity extends AnimalEntity {
+public class CommonWormEntity extends InsectEntity {
     public CommonWormEntity(EntityType<? extends AnimalEntity> type, World world) {
-        super(type, world);
+        super(type, world, 0.004f);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -27,6 +27,7 @@ public class CommonWormEntity extends AnimalEntity {
 
     @Override
     protected void initGoals() {
+        this.goalSelector.add(0, new EatDroppedFoodGoal(this));
         this.goalSelector.add(1, new WanderAroundFarGoal(this, 0.8));
         this.goalSelector.add(2, new LookAtEntityGoal(this, PlayerEntity.class, 6.0f));
     }

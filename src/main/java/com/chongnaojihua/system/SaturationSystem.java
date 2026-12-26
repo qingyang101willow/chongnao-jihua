@@ -21,9 +21,9 @@ public final class SaturationSystem {
             float decayPerTick,
             RelationMode relationMode
     ) {
-        this.capacity = Math.max(1.0f, capacity);
+        this.capacity = Float.isFinite(capacity) ? Math.max(1.0f, capacity) : DEFAULT_CAPACITY;
         this.saturation = clamp(saturation);
-        this.decayPerTick = Math.max(0.0f, decayPerTick);
+        this.decayPerTick = Float.isFinite(decayPerTick) ? Math.max(0.0f, decayPerTick) : 0.0f;
         this.relationMode = relationMode == null ? RelationMode.SYMBIOTIC : relationMode;
         this.foodConversionRate = 1.0f;
         this.influenceStrength = 1.0f;
@@ -33,11 +33,13 @@ public final class SaturationSystem {
         saturation = clamp(saturation - decayPerTick);
     }
 
-    public void feed(float nutrition) {
-        if (nutrition <= 0.0f) {
-            return;
+    public float feed(float nutrition) {
+        if (!Float.isFinite(nutrition) || nutrition <= 0.0f) {
+            return 0.0f;
         }
+        float before = saturation;
         saturation = clamp(saturation + nutrition * foodConversionRate * influenceStrength);
+        return saturation - before;
     }
 
     public boolean canReproduce(EggType eggType) {
@@ -72,7 +74,7 @@ public final class SaturationSystem {
     }
 
     public void setDecayPerTick(float decayPerTick) {
-        this.decayPerTick = Math.max(0.0f, decayPerTick);
+        this.decayPerTick = Float.isFinite(decayPerTick) ? Math.max(0.0f, decayPerTick) : 0.0f;
     }
 
     public RelationMode getRelationMode() {
@@ -111,10 +113,16 @@ public final class SaturationSystem {
     }
 
     private float clamp(float value) {
+        if (!Float.isFinite(value)) {
+            return 0.0f;
+        }
         return Math.max(0.0f, Math.min(capacity, value));
     }
 
     private static float clampFactor(float value) {
+        if (!Float.isFinite(value)) {
+            return 0.0f;
+        }
         return Math.max(0.0f, Math.min(3.0f, value));
     }
 }

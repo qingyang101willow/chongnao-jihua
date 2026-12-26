@@ -14,6 +14,12 @@ public record SensoryFrame(
         int nearbyEntityCount,
         float threatLevel,
         float resourceDensity,
+        float saturationRatio,
+        int workerCount,
+        int hunterCount,
+        int masterCount,
+        int foodReserve,
+        boolean hiveSpaceAvailable,
         BlockPos motherPos,
         BlockPos hivePos
 ) {
@@ -28,6 +34,12 @@ public record SensoryFrame(
                 0,
                 0.0f,
                 0.0f,
+                1.0f,
+                0,
+                0,
+                0,
+                0,
+                false,
                 BlockPos.ORIGIN,
                 BlockPos.ORIGIN
         );

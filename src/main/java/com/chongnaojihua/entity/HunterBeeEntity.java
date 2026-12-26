@@ -14,9 +14,9 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class HunterBeeEntity extends AnimalEntity {
+public class HunterBeeEntity extends InsectEntity {
     public HunterBeeEntity(EntityType<? extends AnimalEntity> type, World world) {
-        super(type, world);
+        super(type, world, 0.004f);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -29,6 +29,7 @@ public class HunterBeeEntity extends AnimalEntity {
 
     @Override
     protected void initGoals() {
+        this.goalSelector.add(0, new EatDroppedFoodGoal(this));
         this.goalSelector.add(1, new MeleeAttackGoal(this, 1.25, true));
         this.goalSelector.add(2, new WanderAroundFarGoal(this, 1.0));
         this.targetSelector.add(1, new RevengeGoal(this));

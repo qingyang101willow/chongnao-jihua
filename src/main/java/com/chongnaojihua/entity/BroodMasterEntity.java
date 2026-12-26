@@ -15,11 +15,11 @@ import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class BroodMasterEntity extends AnimalEntity {
+public class BroodMasterEntity extends InsectEntity {
     private int summonCooldown = 400;
 
     public BroodMasterEntity(EntityType<? extends AnimalEntity> type, World world) {
-        super(type, world);
+        super(type, world, 0.006f);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -31,6 +31,7 @@ public class BroodMasterEntity extends AnimalEntity {
 
     @Override
     protected void initGoals() {
+        this.goalSelector.add(0, new EatDroppedFoodGoal(this));
         this.goalSelector.add(1, new WanderAroundFarGoal(this, 0.7));
         this.goalSelector.add(2, new LookAtEntityGoal(this, PlayerEntity.class, 12.0f));
     }

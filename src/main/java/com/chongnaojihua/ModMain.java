@@ -116,11 +116,31 @@ public final class ModMain implements ModInitializer {
                                                     + " 活跃任务=" + finalTotalTasks),
                                             false);
                                     return 1;
-                                }))));
+                                }))
+                        .then(CommandManager.literal("repair")
+                                .requires(source -> source.hasPermissionLevel(2))
+                                .executes(context -> repairMotherRegistration(context.getSource(), false))
+                                .then(CommandManager.literal("force")
+                                        .executes(context -> repairMotherRegistration(context.getSource(), true))))));
 
         ServerWorldEvents.LOAD.register((server, world) ->
                 LOGGER.info("虫族生态世界已加载: {}", world.getRegistryKey().getValue()));
 
-        LOGGER.info("虫巢计划模组 1.1.0.7 已加载");
+        LOGGER.info("虫巢计划模组 1.1.0.8 已加载");
+    }
+
+    private static int repairMotherRegistration(
+            net.minecraft.server.command.ServerCommandSource source,
+            boolean force
+    ) {
+        MotherRegistry.RepairResult result = MotherRegistry.get(source.getServer()).repair(
+                source.getServer(),
+                force
+        );
+        source.sendFeedback(() -> Text.literal(result.message()), false);
+        return switch (result.status()) {
+            case ACTIVE, CLEARED_DEAD, CLEARED_MISSING, FORCED -> 1;
+            case EMPTY, UNLOADED, LEGACY_UNKNOWN, DIMENSION_UNAVAILABLE -> 0;
+        };
     }
 }

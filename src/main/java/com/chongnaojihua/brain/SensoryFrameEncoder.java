@@ -4,6 +4,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.HostileEntity;
+import com.chongnaojihua.entity.InsectFood;
+import com.chongnaojihua.entity.ModEntities;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -26,7 +28,8 @@ public final class SensoryFrameEncoder {
             ServerWorld world,
             Entity mother,
             UUID entityUuid,
-            BlockPos hivePos
+            BlockPos hivePos,
+            float saturationRatio
     ) {
         long sampleStartedNanos = System.nanoTime();
         long tick = world.getTime();
@@ -38,15 +41,25 @@ public final class SensoryFrameEncoder {
         Box range = mother.getBoundingBox().expand(16.0);
         int nearbyCount = world.getOtherEntities(mother, range).size();
         int hostileCount = world.getEntitiesByClass(HostileEntity.class, range, entity -> true).size();
+        Box colonyRange = mother.getBoundingBox().expand(64.0);
+        int workerCount = world.getEntitiesByType(
+                ModEntities.CARRIER_BEE, colonyRange, entity -> true
+        ).size() + world.getEntitiesByType(ModEntities.COMMON_WORM, colonyRange, entity -> true).size();
+        int hunterCount = world.getEntitiesByType(
+                ModEntities.HUNTER_BEE, colonyRange, entity -> true
+        ).size();
+        int masterCount = world.getEntitiesByType(
+                ModEntities.BROOD_MASTER, colonyRange, entity -> true
+        ).size();
 
         float threat = clamp(hostileCount / 8.0f);
         float density = clamp(nearbyCount / 32.0f);
+        int foodReserve = 0;
 
         vision[0] = threat;
         vision[1] = density;
         proprioception[0] = (float) mother.getVelocity().length();
         proprioception[1] = mother.isOnGround() ? 1.0f : 0.0f;
-        chemical[0] = density;
         spatial[0] = clamp((float) mother.getX() / 30_000_000.0f);
         spatial[1] = clamp((float) mother.getZ() / 30_000_000.0f);
 
@@ -62,6 +75,10 @@ public final class SensoryFrameEncoder {
             nearestHostileDistance = Math.min(nearestHostileDistance, distance);
         }
         for (ItemEntity item : world.getEntitiesByClass(ItemEntity.class, extendedRange, entity -> true)) {
+            if (InsectFood.nutrition(item.getStack()) <= 0.0f) {
+                continue;
+            }
+            foodReserve += item.getStack().getCount();
             float distance = (float) Math.sqrt(item.squaredDistanceTo(mother));
             if (distance < nearestResourceDistance) {
                 nearestResourcePos = item.getBlockPos();
@@ -75,7 +92,8 @@ public final class SensoryFrameEncoder {
                 ? living.getHealth() / Math.max(1.0f, living.getMaxHealth())
                 : 1.0f;
         proprioception[3] = (float) mother.getYaw() / 360.0f;
-        chemical[1] = clamp((float) world.getEntitiesByClass(ItemEntity.class, range, entity -> true).size() / 16.0f);
+        chemical[0] = clamp(foodReserve / 8.0f);
+        chemical[1] = chemical[0];
         chemical[2] = threat;
         spatial[2] = clampSigned((float) (nearestResourcePos.getX() - motherPos.getX()) / 32.0f);
         spatial[3] = clampSigned((float) (nearestResourcePos.getZ() - motherPos.getZ()) / 32.0f);
@@ -91,7 +109,13 @@ public final class SensoryFrameEncoder {
                 spatial,
                 nearbyCount,
                 threat,
-                density,
+                chemical[0],
+                clamp(saturationRatio),
+                workerCount,
+                hunterCount,
+                masterCount,
+                foodReserve,
+                world.isAir(motherPos.up()) && world.isAir(motherPos.up(2)),
                 motherPos,
                 hivePos
         );

@@ -33,6 +33,7 @@ public final class MotherSpawner {
         if (!registry.tryClaim(mother.getUuid(), world)) {
             return SpawnResult.rejected("A brood mother was registered while spawning.");
         }
+        registry.updateLocation(mother.getUuid(), world, mother.getBlockPos());
 
         if (!world.spawnEntity(mother)) {
             registry.release(mother.getUuid());
